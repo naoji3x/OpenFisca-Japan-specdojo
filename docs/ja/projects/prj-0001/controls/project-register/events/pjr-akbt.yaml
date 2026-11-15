@@ -41,3 +41,19 @@
     - field: commit_scope
       from: ""
       to: devcontainer
+- v: 1
+  id: reg_1e17e2429a234556a5dfe64e7bde2bea
+  ts: "2026-11-15T11:15:58Z"
+  action: update
+  actor: naoji
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決定
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-11-30"
+  previous_event_id: reg_eb98174aecf541dbbf872b83da32a77b

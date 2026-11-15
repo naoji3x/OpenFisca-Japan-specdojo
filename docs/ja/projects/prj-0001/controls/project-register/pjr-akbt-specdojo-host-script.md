@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: easy
+  owner: DEV
   registered_at: "2026-11-15T11:12:14Z"
+  due_on: "2026-11-30"
   commit_type: chore
   commit_scope: devcontainer
 ---
