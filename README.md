@@ -73,7 +73,7 @@ openfisca-japan-workspace/
 | 2. ビルドの道具を上げ、Storybook を入れたとき（PJR-DFWV の close の後）                        | PJR-PP9D・DFWV                         | `218046f`     | `feature/frontend-vite8-storybook`       |
 | 2.5. 区切り 3 の前に画面のテストを足したとき（6 件の close の後）                              | PJR-8307・NPC4・N0FE・R4TH・0P60・7KAY | `bdce692`     | `feature/frontend-ui-tests`              |
 | 3. 依存の更新が終わったとき（PJR-BSXA の close の後）                                          | PJR-2CSW・0HYV・BSXA                   | `31a88bc`     | `feature/frontend-react-chakra-upgrade`  |
-| 4. a11y と人数の入力の不具合を直したとき（PJR-14RN の close の後）                             | PJR-4SM2・14RN                         | `0134bda`     | `feature/frontend-a11y-person-num`       |
+| 4. a11y と人数の入力の不具合を直したとき（PJR-14RN の close の後）                             | PJR-4SM2・14RN                         | `4972ca4`     | `feature/frontend-a11y-person-num`       |
 | 5. E2E を 3 つのブラウザーで流し、網羅率を測れるようにしたとき（PJR-1WNM・MS7F の close の後） | PJR-1WNM・MS7F                         | `7d4d632`     | `feature/frontend-e2e-browsers-coverage` |
 | 6. テストのレポートを自動で作れるようにしたとき（PJR-67TM・DT1Q・F70A の close の後）          | PJR-67TM・DT1Q・F70A                   | `d9fa763`     | `feature/frontend-test-report`           |
 
@@ -84,6 +84,8 @@ openfisca-japan-workspace/
 区切り 2.5 は、区切り 3（React・Chakra UI などの更新）の前に、画面を描いて確かめるテストを足す区切りである（2026-11-14 に追加）。`develop`（区切り 2 の #509 の merge、`dbfa6ae`）から作り、項目は `--integration-branch openfisca-japan=feature/frontend-ui-tests` で流す。区切り 2.5 が merge されたら、区切り 3〜6 と統合のためのブランチに `develop` を merge し、足したテストが期待値を変えずに通ることを確かめる。
 
 区切り 3 は、PR の前に `develop`（#510 まで）を merge し（`0c07398`）、区切り 2.5 のテストの lint の直し（`b339ec6`）と、Chakra UI 2.10 でトーストの `region` が消えたことに合わせた画面の構造の期待値の撮り直し（`31a88bc`）を積んだ。
+
+区切り 4 は、PR の前に `develop`（#511 まで）を merge し（`2e635b8`。`questionTemplates.stories.tsx` の衝突は区切り 4 の側を採った）、人数の入力の直しで「失敗しなくなった」区切り 2.5 の `it.fails` 3 件を `it` に戻す commit（`4972ca4`）を積んだ。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 
