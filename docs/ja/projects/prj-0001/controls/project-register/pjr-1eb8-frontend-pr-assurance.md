@@ -33,7 +33,7 @@ specdojo:
 
 保証できていないこと: なし（アプリのコードを変えていないため）。取り込みのあとの開発版のページの確認は記録していない。
 
-### 区切り 2: Vite 8 への更新と Storybook の導入（PR #509、2026-11-13 に提出、`feature/frontend-vite8-storybook` の `218046f`）
+### 区切り 2: Vite 8 への更新と Storybook の導入（#509、2026-11-13 に提出、2026-11-14 に merge、`feature/frontend-vite8-storybook` の `218046f`）
 
 変わったこと: Vite 2.9 → 8.3、`@vitejs/plugin-react` 1.3 → 6.1、Vitest 3.2 → 5.0、`@types/node` 18 → 22。`vite.config.ts` → `vite.config.mts`、`tsconfig.json` の `moduleResolution` を `Bundler`。GitHub Pages の workflow の Node.js を 18 → 26.4.0。Storybook 10.6 と Vitest の Browser Mode の導入（jsdom のテストの一部を story に移した）。`dashboard/netlify.toml` の削除。`develop` の merge（`vite.config.mts` の衝突は区切り 2 の側を採った）。
 
@@ -62,7 +62,7 @@ specdojo:
 - Cloudflare Pages での実際の build と配信（取り込む前にはプレビューがない）。取り込んだあとに開発版のページで確かめる。
 - a11y: story の検査で全 story に違反がある（Chakra UI のトーストのランドマークの重複、コントラスト、リンクの名前）。前からあったもので、区切り 4 と [[prj-0001:pjr-bn8w-a11y-contrast-landmark\|PJR-BN8W]] で扱う。
 
-### 区切り 2.5: 区切り 3 の前に画面のテストを足す（PR #510、2026-11-15 に提出、`feature/frontend-ui-tests` の `bdce692`、`develop` の `dbfa6ae` から）
+### 区切り 2.5: 区切り 3 の前に画面のテストを足す（#510、2026-11-15 に提出・merge、`feature/frontend-ui-tests` の `bdce692`、`develop` の `dbfa6ae` から）
 
 変わること: 画面を描いて確かめるテストを足す。対象は [[prj-0001:pjr-8307-frontend-question-screen-tests\|PJR-8307]]（質問の画面と状態の機械のつなぎ目）、[[prj-0001:pjr-npc4-frontend-result-share-tests\|PJR-NPC4]]（結果の画面の共有）、[[prj-0001:pjr-n0fe-frontend-helpdesk-benefit-loan-tests\|PJR-N0FE]]（窓口・給付・貸付の出し分け）、[[prj-0001:pjr-r4th-frontend-applicable-tests\|PJR-R4TH]]（フロントエンドだけで決める制度の判定と表示）、[[prj-0001:pjr-0p60-frontend-top-terms-entry-tests\|PJR-0P60]]（トップ・同意・画面の入口）、[[prj-0001:pjr-7kay-frontend-input-template-device-tests\|PJR-7KAY]]（入力テンプレートの端末による分岐）。アプリのコードは変えない。
 
@@ -88,7 +88,7 @@ specdojo:
 | （気づき）`helpDesk.tsx` の `HelpDeskTemplate` が、どの窓口の判定にもハローワークのデータを使う。今の窓口のデータは埼玉県富士見市だけなので画面には出ないが、ハローワークのデータにない市区町村の窓口を足すと表示されず、都道府県もなければ例外になる | PJR-N0FE     | 起票していない（今は画面に影響しない。窓口のデータを足すときに要る）                                                                                                        |
 | （気づき）社会福祉協議会と拠点病院の窓口は、描画のあとの `useEffect` で居住地を読むため、最初の描画で一瞬「社会福祉協議会の調べ方」が出る                                                                                                             | PJR-N0FE     | 起票していない（テストは描画が落ち着いてから確かめている）                                                                                                                  |
 
-### 区切り 3: TypeScript・ESLint と、React・Chakra UI などの更新（PR #511、2026-11-15 に提出、`feature/frontend-react-chakra-upgrade` の `31a88bc`）
+### 区切り 3: TypeScript・ESLint と、React・Chakra UI などの更新（#511、2026-11-15 に提出、2026-11-16 に merge、`feature/frontend-react-chakra-upgrade` の `31a88bc`）
 
 変わったこと: TypeScript 5.0 → 6.0、ESLint 8 → 9（flat config）、`typescript-eslint` への移行、React・React DOM 18.0 → 18.3、React Router 6.13 → 6.30（future flags の `v7_startTransition`・`v7_relativeSplatPath`）、Chakra UI 2.7 → 2.10、framer-motion 10 → 11、react-icons 4 → 5、qrcode.react 3 → 4。アプリのコードは、新しい lint の規則に合わせた小さな直し（要らない型の指定など）と、React Router の future flags だけ。見送った更新: ESLint 10（eslint-plugin-react が未対応）、React 19（Recoil が未対応）、Chakra UI 3（破壊的な変更が多い）。
 
