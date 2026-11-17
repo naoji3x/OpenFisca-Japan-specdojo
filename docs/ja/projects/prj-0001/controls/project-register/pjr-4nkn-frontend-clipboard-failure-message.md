@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4nkn-frontend-clipboard-failure-message
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-14T22:41:23Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-17T16:53:56Z"
+  conclusion: clipBoard が成否を返し、拒まれたときは「クリップボードにコピーできませんでした」を表示するようにした（18f58e4）
   derived_from:
     - PJR-NPC4
   commit_type: fix

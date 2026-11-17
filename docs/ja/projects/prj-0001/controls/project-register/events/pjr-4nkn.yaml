@@ -93,3 +93,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_53ab568439cb45e9959c23ae50a6edd4
+- v: 1
+  id: reg_7bd40326f39d4af3a13941fef312b82e
+  ts: "2026-11-17T16:53:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・検査・直しを戻したときのテストの失敗を orchestrator が確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-17"
+    - field: conclusion
+      from: "-"
+      to: clipBoard が成否を返し、拒まれたときは「クリップボードにコピーできませんでした」を表示するようにした（18f58e4）
+  previous_event_id: reg_b48167c809054d39aae1c2223404b400
