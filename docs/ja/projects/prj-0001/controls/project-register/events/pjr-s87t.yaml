@@ -83,3 +83,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b8b8772dddd749b994662633046340d0
+- v: 1
+  id: reg_2832ec2876bd443f8df90857accc53d7
+  ts: "2026-11-17T16:54:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・検査・直しを戻したときのテストの失敗を orchestrator が確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-17"
+    - field: conclusion
+      from: "-"
+      to: location.state がないときは空の状態として扱い、再入力の案内と /calculate への「戻る」を出すようにした（a4bf8c1）
+  previous_event_id: reg_f87ad2c09a194be9b36c70ef462b4ba7

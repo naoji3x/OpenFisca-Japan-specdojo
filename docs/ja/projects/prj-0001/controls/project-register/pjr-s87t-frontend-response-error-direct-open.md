@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-s87t-frontend-response-error-direct-open
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-14T23:16:17Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-17T16:54:01Z"
+  conclusion: location.state がないときは空の状態として扱い、再入力の案内と /calculate への「戻る」を出すようにした（a4bf8c1）
   derived_from:
     - PJR-0P60
   commit_type: fix
