@@ -57,6 +57,14 @@ specdojo:
 - 検証: `openfisca-japan` の `dashboard/` で `npm run test`（8 ファイル・1,087 件）、`npm run lint`、`npm run pretty:check`、`npm run build` が成功した。ビルドではバンドルサイズの警告が出たが終了コードは 0。変更した製品ファイルを Prettier で整形した。
 - 申し送り: `dashboard/` の `npm run test:ui` は、sandbox 内で Storybook がネットワーク情報を取得する際に `uv_interface_addresses` エラーで起動できず、ブラウザーテストは未実行。`requires_human` とし、sandbox 外で同じコマンドを実行して、今回変更したテストを含む全件の成功を確認する必要がある。製品コードと上流文書には登録簿 ID を追加していない。
 
+### orchestrator の確認（2026-11-17、specdojo-orchestrator）
+
+- 最初の実行（gemma-executor、opencode）は、プロダクトリポジトリの worktree への編集が `external_directory` の権限で 20 回拒まれ、何も変えないまま「直した」と報告した。runner は「変更なし」で統合を飛ばして `review` にした。sol-executor（reporter は luna-reporter）で `--force-restart` で流し直し、`feature/frontend-a11y-person-num` に統合された（`18f58e4`）。
+- 差分を読み、`clipBoard` が成否を返すこと、共有リンクと環境の情報の両方で失敗の文言を出すこと、`console.error('Failed to copy text:', …)` が残ること、`.fails` を外したテストの期待値が変わっていないこと、ほかの `it.fails` が変わっていないことを確かめた。
+- `18f58e4` を一時的な worktree に取り出し、`npm ci`・`npm run test`（1,087 件）・`lint`・`pretty:check`・`build` が通り、`test:ui` は 132 件が通り `it.fails` 4 件が期待どおりに失敗した（executor が sandbox で流せなかった分）。
+- `result.tsx` を直す前に戻すと、`resultShare.browser.test.tsx` の 2 件（元の `it.fails` と足した環境の情報のテスト）が失敗した。足したテストはこの不具合を検出できる。確認のあと元に戻した。
+- 区切り 4 の先端（`a4bf8c1`、PJR-S87T のあと）でも、unit 1,087 件・`test:ui` 3 回（133 件が通り `it.fails` 3 件）・`lint`・`pretty:check`・`build`・`build-storybook`・E2E 2 回が通った。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-npc4-frontend-result-share-tests|PJR-NPC4]]

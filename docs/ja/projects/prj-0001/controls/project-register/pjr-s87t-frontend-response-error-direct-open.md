@@ -57,6 +57,13 @@ FormResponseError.tsx が null の location.state から値を取り出すため
 - 検証: `dashboard` の `npm run test`（8 ファイル・1,087 テスト）、`npm run lint`、`npm run pretty`、`npm run pretty:check`、`npm run build` が成功した。個票の Prettier 整形・markdownlint も成功した。登録簿の検証・生成は `npx specdojo register build --project prj-0001 --dry-run` で成功し、登録簿の行・個票のステータス・result ファイルは変更していない。
 - UI テストの申し送り: `npm --prefix ../openfisca-japan/dashboard run test:ui` は、Storybook の設定読込時にサンドボックスの制限による `uv_interface_addresses` のエラーで停止し、テスト本体を実行できなかった。ホスト環境で同じコマンドを再実行し、直接アクセスの回帰テストと既存の戻り先・優先順位の Storybook テストの成功を確認する。
 
+### orchestrator の確認（2026-11-17、specdojo-orchestrator）
+
+- sol-executor（reporter は luna-reporter）で流し、`feature/frontend-a11y-person-num` に統合された（`a4bf8c1`）。PJR-4NKN の最初の実行で easy の振り分け先（opencode）がプロダクトリポジトリを編集できなかったため、初めから sol-executor を指定した。
+- 差分を読み、`location.state` が `null` のときに空の状態として扱い `/calculate` へ戻すこと、状態を渡す遷移の戻り先の優先順位が変わっていないこと、`.fails` を外したテストの期待値が変わっていないこと、ほかの `it.fails` が変わっていないことを確かめた。
+- `a4bf8c1` を一時的な worktree に取り出し、`npm ci`・`npm run test`（1,087 件）・`lint`・`pretty:check`・`build`・`build-storybook` が通り、`test:ui` を 3 回流して 3 回とも 133 件が通り `it.fails` 3 件が期待どおりに失敗し、E2E 5 件が 2 回とも通った。出力の JS は ES2019 として読めた（executor が sandbox で `test:ui` を流せなかった分を含む）。
+- `FormResponseError.tsx` を直す前に戻すと、`App.browser.test.tsx` の直接開くテストが失敗した。確認のあと元に戻した。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-0p60-frontend-top-terms-entry-tests|PJR-0P60]]
