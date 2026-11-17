@@ -36,3 +36,19 @@ specdojo:
 ## 4. 進め方
 
 クリップボード書き込み失敗時の表示処理を修正し、回帰テストを更新しました。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-4NKN` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                 | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ---------------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-4NKN` | `openfisca-japan` | `feature/frontend-a11y-person-num` | `feature/frontend-clipboard-failure-message` | merged | not applicable | `18f58e48686e98295aab05aa3891e8cb4a8483a4` | 2026-11-17T16:43:12.195Z |
+
+<!-- markdownlint-enable MD013 -->
