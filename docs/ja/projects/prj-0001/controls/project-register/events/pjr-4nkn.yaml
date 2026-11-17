@@ -41,3 +41,16 @@
     - field: commit_type
       from: ""
       to: fix
+- v: 1
+  id: reg_f5f9eb96c3cd4e75978de97a36578872
+  ts: "2026-11-17T13:45:46Z"
+  action: start
+  actor: gemma-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3627c627e47a461e85fc7420507eb2d4
