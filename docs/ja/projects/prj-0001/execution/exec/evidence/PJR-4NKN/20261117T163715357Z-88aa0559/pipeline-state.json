@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4NKN",
+  "run_id": "20261117T163715357Z-88aa0559",
+  "updated_at": "2026-11-17T16:43:03.235Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-11-17T16:39:02.848Z",
+      "completed_at": "2026-11-17T16:42:54.932Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-4NKN/20261117T163715357Z-88aa0559/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "luna-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-17T16:42:54.938Z",
+      "completed_at": "2026-11-17T16:43:03.198Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/exec/results/pjr-4nkn-20261117T163715Z-3becfea7-result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-11-17T16:43:03.235Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/exec/plans/pjr-4nkn-20261117T163715Z-3becfea7-plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/exec/results/pjr-4nkn-20261117T163715Z-3becfea7-result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-a11y-person-num"
+  }
+}

@@ -51,7 +51,11 @@ specdojo:
 
 ## 5. 対応結果
 
--
+- `openfisca-japan:dashboard/src/components/result/result.tsx` の `clipBoard` が成功時に `true`、例外時に `false` を返すよう変更した。共有リンクと環境情報の両方で、戻り値に応じて成功・失敗の表示を切り替える。例外時の `console.error('Failed to copy text:', …)` は維持した。
+- 失敗文言は「クリップボードにコピーできませんでした」とし、`openfisca-japan:dashboard/src/config/app_config.json` に追加した。権限拒否や API が使えない場合など、原因を断定せずコピーに失敗したことを伝えるため、この文言を採用した。成功・失敗の表示はいずれも 3 秒後に元のボタンの文言へ戻り、再試行できる。
+- `openfisca-japan:dashboard/src/components/result/resultShare.browser.test.tsx` のクリップボード拒否テストの `.fails` を外し、失敗文言の表示も検証する形にした。環境情報のコピー拒否、成功表示が出ないこと、エラーログ、コピー内容、成功する再試行、元の文言への復帰の回帰テストを追加した。ほかの `it.fails` は変更していない。
+- 検証: `openfisca-japan` の `dashboard/` で `npm run test`（8 ファイル・1,087 件）、`npm run lint`、`npm run pretty:check`、`npm run build` が成功した。ビルドではバンドルサイズの警告が出たが終了コードは 0。変更した製品ファイルを Prettier で整形した。
+- 申し送り: `dashboard/` の `npm run test:ui` は、sandbox 内で Storybook がネットワーク情報を取得する際に `uv_interface_addresses` エラーで起動できず、ブラウザーテストは未実行。`requires_human` とし、sandbox 外で同じコマンドを実行して、今回変更したテストを含む全件の成功を確認する必要がある。製品コードと上流文書には登録簿 ID を追加していない。
 
 ## 6. 関連ドキュメント
 

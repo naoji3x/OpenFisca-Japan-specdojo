@@ -1,0 +1,73 @@
+<specdojo_executor_evidence>
+{
+  "completion_status": "complete",
+  "final_message": "共有リンクと環境情報のコピー失敗時に失敗文言を表示するよう修正しました。該当の `.fails` を外し、環境情報の拒否・再試行テストを追加しました。製品3ファイルと個票を更新しました。",
+  "handoff": [
+    "`openfisca-japan` の `dashboard/` で `npm run test:ui` を sandbox 外から実行してください。sandbox 内では Storybook のネットワーク情報取得が `uv_interface_addresses` エラーとなり、ブラウザーテストを実行できませんでした。今回変更した回帰テストを含む全件の成功確認が必要です。"
+  ],
+  "validations": [
+    {
+      "command": "npm run test",
+      "status": "passed",
+      "summary": "製品 dashboard/: 8ファイル・1,087件成功。"
+    },
+    {
+      "command": "npm run test:ui",
+      "status": "requires_human",
+      "summary": "製品 dashboard/: sandbox のネットワーク情報取得制限で起動不可。sandbox 外で実行が必要。"
+    },
+    {
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "製品 dashboard/: ESLint 成功。"
+    },
+    {
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "製品 dashboard/: 全対象の整形確認成功。"
+    },
+    {
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "製品 dashboard/: TypeScript・Vite ビルド成功。バンドルサイズ警告あり。"
+    },
+    {
+      "command": "npx prettier --write src/components/result/result.tsx src/components/result/resultShare.browser.test.tsx src/config/app_config.json",
+      "status": "passed",
+      "summary": "製品 dashboard/: 変更ファイルを整形。"
+    },
+    {
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-4nkn-frontend-clipboard-failure-message.md",
+      "status": "passed",
+      "summary": "個票の整形成功。"
+    },
+    {
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-4nkn-frontend-clipboard-failure-message.md",
+      "status": "passed",
+      "summary": "個票の Markdown 検査成功。"
+    },
+    {
+      "command": "npx specdojo register build --project prj-0001 --dry-run > /tmp/pjr-4nkn-register-build-dry-run.log",
+      "status": "passed",
+      "summary": "登録簿の検証・生成確認成功。一覧への書き込みなし。一時ログ削除済み。"
+    },
+    {
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "not_applicable",
+      "summary": "カタログ検証は適用外。",
+      "reason": "対象プロジェクトに `catalog_path` の設定がない。"
+    },
+    {
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "スキーマ検証は適用外。",
+      "reason": "今回 YAML を編集しておらず、検証 script もない。"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "プロジェクト・製品の両リポジトリで差分の空白検査成功。"
+    }
+  ]
+}
+</specdojo_executor_evidence>
