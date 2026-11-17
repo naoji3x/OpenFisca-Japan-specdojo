@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: low
   difficulty: easy
   owner: DEV
@@ -52,7 +52,10 @@ FormResponseError.tsx が null の location.state から値を取り出すため
 
 ## 5. 対応結果
 
--
+- `FormResponseError.tsx` で `location.state` が `null` または `undefined` のときに空の状態を使うようにし、各フィールドの型を省略可能にした。直接アクセス時にも既存の再入力案内と `/calculate` への「戻る」を表示する。状態を渡す遷移では、かんたん見積もり・地震被災者支援見積もり・指定された戻り先の優先順位を維持した。
+- `App.browser.test.tsx` の直接アクセスの回帰テストを `it.fails` から通常の `it` に戻し、不具合を説明する古いコメントを削除した。ほかの `it.fails` は変更していない。製品側のコード・コメントに登録簿の ID は追加していない。
+- 検証: `dashboard` の `npm run test`（8 ファイル・1,087 テスト）、`npm run lint`、`npm run pretty`、`npm run pretty:check`、`npm run build` が成功した。個票の Prettier 整形・markdownlint も成功した。登録簿の検証・生成は `npx specdojo register build --project prj-0001 --dry-run` で成功し、登録簿の行・個票のステータス・result ファイルは変更していない。
+- UI テストの申し送り: `npm --prefix ../openfisca-japan/dashboard run test:ui` は、Storybook の設定読込時にサンドボックスの制限による `uv_interface_addresses` のエラーで停止し、テスト本体を実行できなかった。ホスト環境で同じコマンドを再実行し、直接アクセスの回帰テストと既存の戻り先・優先順位の Storybook テストの成功を確認する。
 
 ## 6. 関連ドキュメント
 
