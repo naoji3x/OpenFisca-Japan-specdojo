@@ -54,3 +54,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_3627c627e47a461e85fc7420507eb2d4
+- v: 1
+  id: reg_59ce8e120e154ff5a1713fff94559c30
+  ts: "2026-11-17T16:34:32Z"
+  action: review
+  actor: gemma-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f5f9eb96c3cd4e75978de97a36578872
