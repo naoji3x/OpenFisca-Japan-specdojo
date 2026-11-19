@@ -41,16 +41,27 @@ easy の振り分け先の opencode-executor は external_directory が deny で
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | specdojo 0.7.0 は exec の opencode に追加の root を渡さず、`.opencode/agents/opencode-executor.md` の `external_directory` が deny のため                                                   |
+| 対応策   | `.opencode/agents/` の opencode-executor と opencode-review-executor の frontmatter に、exec の worktree の中のプロダクトの worktree だけを許す権限を足す（naoji の判断、2026-11-19、案 A） |
+| 依存事項 | runner が空振りを成功として扱う点と、exec の opencode への権限の注入は本家の specdojo の対応を待つ                                                                                          |
+| 完了条件 | opencode の executor で `exec run --register` を 1 回流し、プロダクトの worktree に差分が入って統合されることを確かめる                                                                     |
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- `ba93c30`（`project/prj-0001/develop` へ `23820cf` で merge）で、次の権限を足した。
+  - opencode-executor: `edit` に `"../OpenFisca-Japan/**": allow`、`external_directory` に `"*": deny` と `"*/OpenFisca-Japan-specdojo-worktrees/*/OpenFisca-Japan/**": allow`。本文の実行環境の制約にも、プロダクトの worktree を編集できることを書いた。
+  - opencode-review-executor: `external_directory` だけを同じく許す。`edit` は deny のまま。
+- opencode 1.19.5 で分かったこと（`opencode debug agent` と、gemma4 26b に実際に編集させて確認した）。
+  - opencode.json の `agent.<name>.permission` は、`.opencode/agents/<name>.md` の frontmatter に上書きされる。そのため opencode.json ではなく .md を変えた。
+  - `external_directory` は対象のディレクトリの絶対パスで、`edit` は起動場所（project の worktree）からの相対パス（`../OpenFisca-Japan/a.txt`）で照合される。`edit` に絶対パスのパターンを足しても拒まれた。
+- 確認結果（scratchpad に worktree と同じ配置を作って確認した）。
+  - worktree の中の project から、隣のプロダクトの worktree のファイルを編集できた。
+  - 普段の checkout から、隣の OpenFisca-Japan 相当のファイルの編集は `external_directory` で拒まれた。
+  - review-executor は、プロダクトの worktree のファイルを読めた。
+- 未確認: 実際の `exec run --register` を opencode で流しての確認（完了条件）。
+- 残る問題: executor が編集を拒まれたまま完了と報告しても、runner が成功として review にする点。本家の specdojo へ起票する。
 
 ## 6. 関連ドキュメント
 
