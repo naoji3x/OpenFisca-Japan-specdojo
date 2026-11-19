@@ -28,7 +28,9 @@ permission:
   task: deny
   webfetch: allow
   websearch: allow
-  external_directory: deny
+  external_directory:
+    "*": deny
+    "*/OpenFisca-Japan-specdojo-worktrees/*/OpenFisca-Japan/**": allow
   question: deny
 ---
 
