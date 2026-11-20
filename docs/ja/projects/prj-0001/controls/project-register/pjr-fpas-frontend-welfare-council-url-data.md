@@ -32,6 +32,10 @@ specdojo:
 - 原因: `dashboard/src/config/社会福祉協議会.ts` の東京都羽村市と利島村の `WebサイトURL` に、URL ではなく施設の名前（「羽村市社会福祉協議会」「利島村社会福祉協議会」）が入っている。
 - 区切り 2.5 の `dashboard/src/components/result/resultDetails.browser.test.tsx` に、正しい期待値（URL のときだけ名前をリンクにする）で書いた `it.fails` が 2 件ある（`does not link the facility name to a non-URL value (hamura)`・`(toshima)`）。データを直したら、ふつうの `it` に戻す。
 - 担当は BA、期限は 2026-11-30（naoji が決めた）。正しい URL の確かめは、社会福祉協議会の公式の情報による。
+- 正しい URL（specdojo-orchestrator が 2026-11-20 に確かめた。executor は Web の検索をせず、この値を使う）。
+  - 東京都羽村市: `https://www.hamurashakyo.jp/`。公式サイト（<https://www.hamurashakyo.jp/>）と、福ナビの事業所情報（社会福祉法人羽村市社会福祉協議会）のホームページの欄で確かめた。
+  - 東京都利島村: 社会福祉協議会の専用の Web サイトは見つからなかった。福ナビの利島村のページ（<https://www.fukunavi.or.jp/fukunavi/anata/55_tosimamura.html>）にも記載がない。対応策のとおり `WebサイトURL` を空（`''`）にする。
+- 1 回目の run（2026-11-20、opencode-executor）は、executor が Web の検索を 1 時間ほど繰り返したまま編集に進まなかったため、specdojo-orchestrator が止めた。
 
 ## 3. 影響範囲
 
