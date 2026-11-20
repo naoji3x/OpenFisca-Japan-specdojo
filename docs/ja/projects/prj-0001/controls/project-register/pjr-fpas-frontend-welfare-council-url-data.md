@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-14T23:51:32Z"
   due_on: "2026-11-30"
-  block_reason: "agent exited with non-zero code: Terminated"
   derived_from:
     - PJR-N0FE
   commit_type: fix
