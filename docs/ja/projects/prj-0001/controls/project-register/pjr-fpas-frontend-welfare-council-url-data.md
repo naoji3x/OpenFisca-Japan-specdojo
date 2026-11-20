@@ -13,7 +13,7 @@ specdojo:
   owner: BA
   registered_at: "2026-11-14T23:51:32Z"
   due_on: "2026-11-30"
-  block_reason: "agent exited with non-zero code: Terminated"
+  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Traili…"
   derived_from:
     - PJR-N0FE
   commit_type: fix
