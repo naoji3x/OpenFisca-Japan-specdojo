@@ -37,13 +37,13 @@ permission:
     "src/**": allow
     "tests/**": allow
     "docs/ja/projects/**/execution/exec/results/**": deny
-    "../OpenFisca-Japan/**": allow
+    "../openfisca-japan/**": allow
   task: deny
   webfetch: allow
   websearch: allow
   external_directory:
     "*": deny
-    "*/OpenFisca-Japan-specdojo-worktrees/*/OpenFisca-Japan/**": allow
+    "*/OpenFisca-Japan-specdojo-worktrees/*/openfisca-japan/**": allow
   question: deny
 ---
 
@@ -59,6 +59,6 @@ Markdown で自由記述するときは、`depends_on` のように `_` を含�
 
 - シェルは許可リスト方式で、git の読み取り系・`npm run` 系・`specdojo` などだけが実行できる。任意のワンライナーや一時スクリプトの作成・実行はできない。
 - ファイルの作成・編集は Edit ツールで `docs/`、`src/`、`tests/` 配下に限定し、`docs/ja/projects/**/execution/exec/results/**` は変更しない。
-- 項目がプロダクトリポジトリを対象にする場合は、plan に示されたプロダクトの worktree（project の worktree の隣の `../OpenFisca-Japan/`）も Edit ツールで編集できる。それ以外の外部ディレクトリは編集しない。
+- 項目がプロダクトリポジトリを対象にする場合は、plan に示されたプロダクトの worktree（project の worktree の隣の `../openfisca-japan/`）も Edit ツールで編集できる。それ以外の外部ディレクトリは編集しない。
 - YAML / JSON / Frontmatter / スキーマの検証はプロジェクト標準スクリプトを使う。
 - 検証を完了できない場合は成功を装わず、理由、必要な次のアクション、参照パスを最終応答へ明記して非ゼロ終了する。

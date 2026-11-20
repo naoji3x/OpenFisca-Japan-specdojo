@@ -30,7 +30,7 @@ permission:
   websearch: allow
   external_directory:
     "*": deny
-    "*/OpenFisca-Japan-specdojo-worktrees/*/OpenFisca-Japan/**": allow
+    "*/OpenFisca-Japan-specdojo-worktrees/*/openfisca-japan/**": allow
   question: deny
 ---
 
