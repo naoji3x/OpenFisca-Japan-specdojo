@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-14T23:51:32Z"
   due_on: "2026-11-30"
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Traili…"
   derived_from:
     - PJR-N0FE
   commit_type: fix
@@ -58,7 +57,10 @@ specdojo:
 
 ## 5. 対応結果
 
--
+- 東京都羽村市社会福祉協議会の `WebサイトURL` を `https://www.hamurashakyo.jp/` に修正した。
+- 東京都利島村社会福祉協議会の `WebサイトURL` を空（`''`）に修正した。
+- `dashboard/src/components/result/resultDetails.browser.test.tsx` の当該 2 件のテストを `it.fails` から `it` に戻し、パスすることを確認した。
+- `npm run test:browser`、`lint`、`pretty:check`、`build` が通ることを確認した。
 
 ## 6. 関連ドキュメント
 

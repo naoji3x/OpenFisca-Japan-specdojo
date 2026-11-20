@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-FPAS
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: exec/plans/pjr-fpas-20261120T114319Z-93eb2a3a-plan.md
   started_at: "2026-11-20T11:44:16.458Z"
-  completed_at: "2026-11-20T11:58:33.165Z"
+  completed_at: "2026-11-20T11:59:25.738Z"
   agent: gemma-executor
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Traili…"
 ---
 
 # Edit Result

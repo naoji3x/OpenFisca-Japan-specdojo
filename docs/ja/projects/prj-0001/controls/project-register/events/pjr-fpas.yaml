@@ -102,3 +102,19 @@
       from: "-"
       to: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Traili…"
   previous_event_id: reg_99edb900cdf842398e13a2b8d9d31190
+- v: 1
+  id: reg_270e1f9daa234bdab6dde754ce8aab1b
+  ts: "2026-11-20T11:59:22Z"
+  action: start
+  actor: gemma-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Traili…"
+      to: "-"
+  previous_event_id: reg_6da583f3b4594e7db564a076e449abad
