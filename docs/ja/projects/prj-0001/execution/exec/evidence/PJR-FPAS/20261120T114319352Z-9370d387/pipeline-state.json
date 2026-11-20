@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-FPAS",
   "run_id": "20261120T114319352Z-9370d387",
-  "updated_at": "2026-11-20T11:59:25.928Z",
+  "updated_at": "2026-11-20T11:59:40.548Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,18 +21,22 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/exec/results/pjr-fpas-20261120T114319Z-93eb2a3a-result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opencode-reporter",
       "attempts": 2,
       "started_at": "2026-11-20T11:59:25.928Z",
-      "completed_at": null,
+      "completed_at": "2026-11-20T11:59:40.548Z",
       "artifact_ref": null,
       "repos": {
         "project": {
-          "status": "failed",
+          "status": "merged",
           "commit": null,
-          "merged_at": null,
-          "error": "git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md:59:1 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]"
+          "merged_at": "2026-11-20T11:59:37.498Z"
+        },
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "9b26fb66860d68532736433be1d6ad71767f0730",
+          "merged_at": "2026-11-20T11:59:37.493Z"
         }
       }
     }
