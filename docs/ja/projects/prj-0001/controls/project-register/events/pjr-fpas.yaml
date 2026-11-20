@@ -131,3 +131,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_270e1f9daa234bdab6dde754ce8aab1b
+- v: 1
+  id: reg_cc8ae480e7094a47bff82846d6ffa641
+  ts: "2026-11-20T12:13:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run（opencode-executor）で直し、specdojo-orchestrator が統合後のブランチで完了条件とテスト一式を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-20"
+    - field: conclusion
+      from: "-"
+      to: 羽村市の WebサイトURL を公式サイトの https://www.hamurashakyo.jp/ に、専用の Web サイトがない利島村を空にした。it.fails 2 件を it に戻した（OpenFisca-Japan 9b26fb6、feature/frontend-a11y-person-num）
+  previous_event_id: reg_54d340dabb634a87a467c175679a6e86

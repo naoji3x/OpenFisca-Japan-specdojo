@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fpas-frontend-welfare-council-url-data
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-14T23:51:32Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-20T12:13:20Z"
+  conclusion: 羽村市の WebサイトURL を公式サイトの https://www.hamurashakyo.jp/ に、専用の Web サイトがない利島村を空にした。it.fails 2 件を it に戻した（OpenFisca-Japan 9b26fb6、feature/frontend-a11y-person-num）
   derived_from:
     - PJR-N0FE
   commit_type: fix
