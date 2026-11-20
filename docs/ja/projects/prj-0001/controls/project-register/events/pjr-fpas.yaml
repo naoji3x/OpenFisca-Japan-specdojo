@@ -41,3 +41,32 @@
     - field: commit_type
       from: ""
       to: fix
+- v: 1
+  id: reg_8d7a69b0d24d4754bceb4762b165f747
+  ts: "2026-11-20T10:32:21Z"
+  action: start
+  actor: gemma-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ba1bbab6896e46a9bb74a4fd75730798
+- v: 1
+  id: reg_b1400eabead04c979870d82169030244
+  ts: "2026-11-20T11:39:30Z"
+  action: wait
+  actor: gemma-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: Terminated"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: Terminated"
+  previous_event_id: reg_8d7a69b0d24d4754bceb4762b165f747
