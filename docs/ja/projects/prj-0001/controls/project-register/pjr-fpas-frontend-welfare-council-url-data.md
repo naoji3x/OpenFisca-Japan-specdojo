@@ -61,6 +61,10 @@ specdojo:
 - 東京都利島村社会福祉協議会の `WebサイトURL` を空（`''`）に修正した。
 - `dashboard/src/components/result/resultDetails.browser.test.tsx` の当該 2 件のテストを `it.fails` から `it` に戻し、パスすることを確認した。
 - `npm run test:browser`、`lint`、`pretty:check`、`build` が通ることを確認した。
+- specdojo-orchestrator の確認（2026-11-20）。OpenFisca-Japan の `feature/frontend-a11y-person-num` に `9b26fb6` で統合された。
+  - 差分は `社会福祉協議会.ts` の 2 件の `WebサイトURL` と、`resultDetails.browser.test.tsx` の `it.fails` 2 件を `it` に戻したところだけで、期待値は変わっていない。コードに登録簿の ID はない。
+  - 統合したあとのブランチで、`npm ci`、`npm run test`（1,087 件がすべて通る）、`lint`、`pretty:check`、`build` が通った。`test:ui` は 3 回とも 135 件が通り、PJR-93NG の `it.fails` 1 件が期待どおりに失敗した。`test:e2e`（5 件）と `bash e2e/visual/docker.sh compare`（終了コード 0）も通った。
+  - executor は opencode-executor（gemma4 31b）。1 回目の run は Web の検索を繰り返して編集に進まなかったため止め、確かめた URL を入力に書いて流し直した。2 回目は、executor が書いた対応結果の行末の空白で統合の commit が markdownlint に止まり、`--resume` で再開した。
 
 ## 6. 関連ドキュメント
 
