@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-17T22:45:30Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-20T12:13:45Z"
+  conclusion: opencode-executor と opencode-review-executor の .md に、exec の worktree の中のプロダクトの worktree だけを許す権限を足した（051a993）。PJR-FPAS の run でプロダクトの差分が統合されることを確かめた
   derived_from:
     - PJR-4NKN
 ---
