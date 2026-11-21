@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-hhgf-frontend-toshima-council-url
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-21T05:54:07Z"
+  completed_at: "2026-11-21T05:56:05Z"
+  conclusion: 利島村の WebサイトURL を https://toshimamura-csw.main.jp/ にした（OpenFisca-Japan db5d5bb、feature/frontend-a11y-person-num）
   derived_from:
     - PJR-FPAS
 ---

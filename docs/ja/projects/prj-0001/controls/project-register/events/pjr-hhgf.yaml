@@ -35,3 +35,22 @@
     - field: derived_from
       from: ""
       to: '["PJR-FPAS"]'
+- v: 1
+  id: reg_8ed520d5d1de49a192e50c8e968a0f7c
+  ts: "2026-11-21T05:56:05Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: "#512 のレビューで示された URL を specdojo-orchestrator が直接設定し、テストが通ることを確かめた"
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-21"
+    - field: conclusion
+      from: "-"
+      to: 利島村の WebサイトURL を https://toshimamura-csw.main.jp/ にした（OpenFisca-Japan db5d5bb、feature/frontend-a11y-person-num）
+  previous_event_id: reg_737c099c540747a28c9d51112249853b
