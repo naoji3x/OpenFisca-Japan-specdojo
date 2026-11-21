@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_13b277de2c4f41089233ea03dfeade90
+  ts: "2026-11-21T04:14:38Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: ワークスペースのディレクトリ名を OpenFisca-Japan-workspace にそろえる
+    - field: description
+      from: ""
+      to: Mac の側のフォルダーとコンテナの中のパス（devcontainer.json）の openfisca-japan-workspace を、同時に OpenFisca-Japan-workspace にそろえる。フロントエンドの PR（区切り 4〜6）がすべて merge され、作業中の run がないときに行う
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-21"
+    - field: due
+      from: ""
+      to: "2026-12-31"
