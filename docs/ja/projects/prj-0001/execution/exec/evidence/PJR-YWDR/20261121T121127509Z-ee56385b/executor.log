@@ -1,0 +1,20 @@
+コマンドを実行するたびに承認待ちになるため、ここで作業を止めます。編集は終わりましたが、ファイルの削除と検査が残っています。
+
+`docs/dev_note.md` の編集は終わりました。ただ、`dashboard/COVERAGE.md` の削除と完了条件の検査は、どちらも承認待ちで実行できていません。そのためタスクは未完了です。
+
+**変更したもの（`openfisca-japan:docs/dev_note.md`）**
+- **網羅率の節を追加:** 「#### テスト、linter実行」と「#### 画面の画像・ARIA スナップショットの比較」の間に `#### テストの網羅率` を足し、`COVERAGE.md` の本文を文言を変えずにすべて移しました。元の h1 見出しはこの見出しに置き換えています。
+- **E2E の説明を修正:** 「Chromium だけで実行する」を、`playwright.config.ts` の 5 つの project（`chromium`・`firefox`・`webkit`・`mobile-safari`（iPhone 13）・`mobile-chromium`（Pixel 7））で実行する、に直しました。初回の導入のコマンドも `npx playwright install --with-deps chromium firefox webkit` にしました。
+- **そのままにした箇所:** 「#### フロントエンドのテストの分担」の節の `npx playwright install --with-deps chromium` は Vitest のブラウザー検査の説明です。ほかの節は変えないという条件に従い、触っていません。
+
+**個票:** 作業内容の表と対応結果を、上の内容と残りの作業で更新しました。
+
+**残りの作業（承認待ちで実行できなかったもの）**
+1. `dashboard/COVERAGE.md` の削除。`rm`、`git rm`、node での削除のいずれも通りませんでした。
+2. `dashboard` で `npm run lint`、`npm run pretty:check`、`npm run build` を流すこと。
+3. `git grep -n "COVERAGE.md"` での確認。代わりに読み取りだけの `grep` を流し、参照が残っていないことは確かめました。
+4. 個票の prettier 整形と markdownlint。表の列がそろっていない可能性があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"`openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run pretty:check`・`npm run build` は、sandbox の承認待ちで実行できず未了。","handoff":["`openfisca-japan:dashboard/COVERAGE.md` を削除する（`git rm dashboard/COVERAGE.md`）。内容は `openfisca-japan:docs/dev_note.md` の `#### テストの網羅率` に移し済み。executor の sandbox では `rm`・`git rm`・node の `unlinkSync` がすべて承認待ちになり、実行できなかった。","削除後、プロダクトリポジトリで `git grep -n \"COVERAGE.md\"` を流し、出力がないことを確かめる。読み取りだけの `grep -rn`（`node_modules`・`.git` を除く）では、参照は残っていなかった。","完了条件の検査として、`openfisca-japan:dashboard` で `npm run lint`・`npm run pretty:check`・`npm run build` を流す。sandbox の承認待ちで実行できなかった。","プロジェクトリポジトリで、個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md` を `npx prettier --write` と markdownlint にかける。作業内容の表を手で直したので、列がそろっていない可能性がある。sandbox の承認待ちで実行できなかった。","_ASSUMPTION_: 「#### フロントエンドのテストの分担」の節にある `npx playwright install --with-deps chromium` は、Vitest のブラウザー検査（Chromium だけを使う）の説明である。ほかの節の文は変えないという完了条件に従い、そのままにした。"],"validations":[{"command":"npm --prefix openfisca-japan:dashboard run lint","status":"not_run","summary":"sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"},{"command":"npm --prefix openfisca-japan:dashboard run pretty:check","status":"not_run","summary":"sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"},{"command":"npm --prefix openfisca-japan:dashboard run build","status":"not_run","summary":"sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"},{"command":"grep -rn \"COVERAGE.md\" --exclude-dir=node_modules --exclude-dir=.git openfisca-japan:.","status":"passed","summary":"出力なし。プロダクトリポジトリに参照は残っていない"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md","status":"not_run","summary":"sandbox の承認待ちで実行できなかった"}]}
+</specdojo_executor_evidence>

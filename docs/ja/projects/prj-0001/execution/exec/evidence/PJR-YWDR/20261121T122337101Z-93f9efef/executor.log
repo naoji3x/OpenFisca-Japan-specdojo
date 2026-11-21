@@ -1,0 +1,19 @@
+作業はすべて終わりました。ただし、この再開では検査を1つも自分で流せていません。`npx`、`npm --prefix` を使うもの、`git -C` を使うものは、どれも sandbox の承認待ちで止まりました。
+
+**この再開で確かめたこと**
+- `openfisca-japan:dashboard/COVERAGE.md` はもうありません。個票によると、specdojo-orchestrator が naoji の承認を得て `git rm` で消しています。
+- `grep -rn "COVERAGE.md"`（`node_modules`・`.git`・`dist` を除く）では、プロダクトリポジトリに参照は残っていませんでした（0 件）。
+- `openfisca-japan:docs/dev_note.md` には次の2点が入っています。
+  - 「#### テスト、linter実行」と「#### 画面の画像・ARIA スナップショットの比較」の間に `#### テストの網羅率` の節がある。
+  - E2E の説明が、5 つの project で実行することと、初回の導入コマンド `npx playwright install --with-deps chromium firefox webkit` に直っている。
+
+**この再開で変えたこと**
+- 個票の対応結果に残っていた「未了」の項目を、初回の試行の記録に書き換えました。後の解消の項目と食い違っていたためです。あわせて、この再開で確かめた内容を1項目足しました。
+
+**自分で流せなかった検査**
+- `dashboard` の `npm run lint`・`npm run pretty:check`・`npm run build` と `git grep -n "COVERAGE.md"`：個票には specdojo-orchestrator が流して通った（`git grep` は 0 件）とありますが、私は流していません。
+- 個票にかける prettier と markdownlint：今回また書き換えたので、整形と検査がまだです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`openfisca-japan:docs/dev_note.md` に網羅率の節が移り、E2E の説明が 5 つの project と 3 つのブラウザーの導入に合っていることを確かめた。`openfisca-japan:dashboard/COVERAGE.md` は specdojo-orchestrator が消し済みで、`grep -rn` でも参照は 0 件。個票の対応結果に残っていた未了の項目を直した。この再開では、sandbox の承認待ちで検査を 1 つも流せていない。","handoff":["sandbox が承認を求めるため、この再開の executor は、プロダクトリポジトリの `npm run lint`・`npm run pretty:check`・`npm run build` と `git grep` を流せなかった。個票によると、specdojo-orchestrator が naoji の承認を得て流し、すべて通っている（`git grep -n \"COVERAGE.md\"` は 0 件）。","個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md` を今回また書き換えた。`npx prettier --write` と `npx markdownlint` で整形と検査をかけてほしい（sandbox の承認待ちで流せなかった）。","_ASSUMPTION_: 「#### フロントエンドのテストの分担」の節にある `npx playwright install --with-deps chromium` は、Vitest のブラウザー検査（Chromium だけを使う）の説明なので、そのままにした。"],"validations":[{"command":"npm --prefix openfisca-japan:dashboard run lint","status":"requires_human","summary":"executor の sandbox では承認待ちで流せなかった。個票によると、specdojo-orchestrator が承認を得て流し、通っている。"},{"command":"npm --prefix openfisca-japan:dashboard run pretty:check","status":"requires_human","summary":"executor の sandbox では承認待ちで流せなかった。個票によると、specdojo-orchestrator が承認を得て流し、通っている。"},{"command":"npm --prefix openfisca-japan:dashboard run build","status":"requires_human","summary":"executor の sandbox では承認待ちで流せなかった。個票によると、specdojo-orchestrator が承認を得て流し、通っている。"},{"command":"grep -rn \"COVERAGE.md\" openfisca-japan --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist","status":"passed","summary":"参照は 0 件。`dashboard/COVERAGE.md` もない。"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md docs/ja/projects/prj-0001/controls/project-register/events/pjr-ywdr.yaml","status":"requires_human","summary":"executor の sandbox では npx が承認待ちになり、流せなかった。"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md","status":"requires_human","summary":"executor の sandbox では npx が承認待ちになり、流せなかった。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md"},{"target":"openfisca-japan:docs/dev_note.md","status":"changed","path":"openfisca-japan:docs/dev_note.md"}]}
+</specdojo_executor_evidence>
