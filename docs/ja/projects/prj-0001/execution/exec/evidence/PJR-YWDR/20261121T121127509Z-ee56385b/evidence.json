@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-YWDR",
+  "run_id": "20261121T121127509Z-ee56385b",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-21T12:13:38.992Z",
+    "completed_at": "2026-11-21T12:15:26.233Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-ywdr.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../project-register/pjr-ywdr-frontend-coverage-doc-move.md   | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)\n[openfisca-japan]\ndocs/dev_note.md | 35 +++++++++++++++++++++++++++++++++--\n 1 file changed, 33 insertions(+), 2 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run lint",
+      "status": "not_run",
+      "summary": "sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run pretty:check",
+      "status": "not_run",
+      "summary": "sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run build",
+      "status": "not_run",
+      "summary": "sandbox の承認待ちで実行できなかった。人間か runner が流す必要がある"
+    },
+    {
+      "source": "executor",
+      "command": "grep -rn \"COVERAGE.md\" --exclude-dir=node_modules --exclude-dir=.git openfisca-japan:.",
+      "status": "passed",
+      "summary": "出力なし。プロダクトリポジトリに参照は残っていない"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md",
+      "status": "not_run",
+      "summary": "sandbox の承認待ちで実行できなかった"
+    }
+  ],
+  "final_message": "`openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run pretty:check`・`npm run build` は、sandbox の承認待ちで実行できず未了。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "`openfisca-japan:dashboard/COVERAGE.md` を削除する（`git rm dashboard/COVERAGE.md`）。内容は `openfisca-japan:docs/dev_note.md` の `#### テストの網羅率` に移し済み。executor の sandbox では `rm`・`git rm`・node の `unlinkSync` がすべて承認待ちになり、実行できなかった。",
+    "削除後、プロダクトリポジトリで `git grep -n \"COVERAGE.md\"` を流し、出力がないことを確かめる。読み取りだけの `grep -rn`（`node_modules`・`.git` を除く）では、参照は残っていなかった。",
+    "完了条件の検査として、`openfisca-japan:dashboard` で `npm run lint`・`npm run pretty:check`・`npm run build` を流す。sandbox の承認待ちで実行できなかった。",
+    "プロジェクトリポジトリで、個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-ywdr-frontend-coverage-doc-move.md` を `npx prettier --write` と markdownlint にかける。作業内容の表を手で直したので、列がそろっていない可能性がある。sandbox の承認待ちで実行できなかった。",
+    "_ASSUMPTION_: 「#### フロントエンドのテストの分担」の節にある `npx playwright install --with-deps chromium` は、Vitest のブラウザー検査（Chromium だけを使う）の説明である。ほかの節の文は変えないという完了条件に従い、そのままにした。"
+  ],
+  "block_reason": "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run pretty:check`・`npm run build` は、sandbox の承認待ちで実行できず未了。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-YWDR/20261121T121127509Z-ee56385b/executor.log",
+      "bytes": 5002,
+      "truncated": false
+    }
+  ]
+}

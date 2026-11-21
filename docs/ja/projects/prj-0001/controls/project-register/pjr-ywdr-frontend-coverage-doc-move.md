@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-21T11:42:40Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run…"
   derived_from:
     - PJR-MS7F
   commit_type: docs
@@ -46,18 +45,20 @@ PR #513 のレビューを受け、`dashboard/COVERAGE.md` の内容を `docs/de
 
 ## 4. 作業内容
 
-| No  | 作業                                                              | 担当 | 状態 | メモ |
-| --- | ----------------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | `COVERAGE.md` の内容を `dev_note.md` に移し、`COVERAGE.md` を消す | DEV  | open | 転記済み。削除は executor の権限で実行できず未了 |
-| 2   | `dev_note.md` の E2E の説明を 5 つの project に合わせる           | DEV  | done | -    |
-| 3   | 検査を流す                                                        | DEV  | open | executor の権限で `npm` を実行できず未了 |
+| No  | 作業                                                              | 担当 | 状態 | メモ                                          |
+| --- | ----------------------------------------------------------------- | ---- | ---- | --------------------------------------------- |
+| 1   | `COVERAGE.md` の内容を `dev_note.md` に移し、`COVERAGE.md` を消す | DEV  | done | 転記は executor、削除は specdojo-orchestrator |
+| 2   | `dev_note.md` の E2E の説明を 5 つの project に合わせる           | DEV  | done | -                                             |
+| 3   | 検査を流す                                                        | DEV  | done | specdojo-orchestrator が流した                |
 
 ## 5. 対応結果
 
 - `openfisca-japan:docs/dev_note.md` の「#### テスト、linter実行」の後、「#### 画面の画像・ARIA スナップショットの比較」の前に `#### テストの網羅率` を足し、`openfisca-japan:dashboard/COVERAGE.md` の本文を文言を変えずにすべて転記した（元の h1 見出しは `####` の見出しに置き換えた）。
 - 同じファイルの E2E の説明を `openfisca-japan:dashboard/playwright.config.ts` に合わせ、5 つの project（`chromium`・`firefox`・`webkit`・`mobile-safari`（iPhone 13）・`mobile-chromium`（Pixel 7））で実行する、とした。初回の導入のコマンドを `npx playwright install --with-deps chromium firefox webkit` にした。「#### フロントエンドのテストの分担」の節にある `npx playwright install --with-deps chromium` は Vitest のブラウザー検査のための記述なので、ほかの節は変えないという条件に従ってそのままにした。
 - 読み取り専用の `grep -rn "COVERAGE.md"`（`node_modules`・`.git` を除く）で、プロダクトリポジトリにほかの参照はなかった。
-- 未了: executor の sandbox では、`openfisca-japan:dashboard/COVERAGE.md` の削除（`rm`・`git rm`・node のいずれも）と、`dashboard` での `npm run lint`・`npm run pretty:check`・`npm run build`、`git grep` が承認待ちで実行できなかった。人間または runner が、ファイルの削除と 3 つの検査を行う必要がある。
+- executor の初回の試行では、sandbox の承認待ちで `openfisca-japan:dashboard/COVERAGE.md` の削除（`rm`・`git rm`・node のいずれも）と、`dashboard` での `npm run lint`・`npm run pretty:check`・`npm run build`、`git grep` を実行できなかった（次の項目で解消）。
+- specdojo-orchestrator が、naoji の承認のもと exec の worktree で残りを行った（2026-11-21）。`git rm` で `openfisca-japan:dashboard/COVERAGE.md` を消し、`git grep -n "COVERAGE.md"` で参照がないことを確かめた（0 件）。`dashboard` で `npm run lint`・`npm run pretty:check`・`npm run build` が通った。
+- 再開した executor で、`openfisca-japan:dashboard/COVERAGE.md` がないこと、`grep -rn "COVERAGE.md"`（`node_modules`・`.git`・`dist` を除く）で参照が 0 件であること、`openfisca-japan:docs/dev_note.md` に `#### テストの網羅率` と 5 つの project・3 つのブラウザーの導入の説明があることを確かめた。
 
 ## 6. 関連ドキュメント
 
