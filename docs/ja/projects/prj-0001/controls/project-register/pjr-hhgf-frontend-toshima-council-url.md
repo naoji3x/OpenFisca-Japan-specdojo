@@ -52,7 +52,10 @@ PJR-FPAS で専用の Web サイトがないとして空にした利島村の We
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- specdojo-orchestrator が直接直した（2026-11-21）。OpenFisca-Japan の `feature/frontend-a11y-person-num`（#512）の `db5d5bb`。
+  - 差分は `dashboard/src/config/社会福祉協議会.ts` の利島村の `WebサイトURL` の 1 行（`''` から `https://toshimamura-csw.main.jp/`）だけ。コードに登録簿の ID はない。
+  - `npm run lint`・`pretty:check`・`test`（1,087 件がすべて通る）・`build` が通った。`test:ui` は 135 件が通り、PJR-93NG の `it.fails` 1 件が期待どおりに失敗した。`resultDetails.browser.test.tsx` の利島村のテストは、URL へのリンクでも、リンクではない文字でも通る書き方なので、変えていない。
+- 電話番号（`04992-9-0018`）の気づきは、この項目では扱っていない。
 
 ## 6. 関連ドキュメント
 
