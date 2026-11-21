@@ -85,7 +85,7 @@ openfisca-japan-workspace/
 
 区切り 3 は、PR の前に `develop`（#510 まで）を merge し（`0c07398`）、区切り 2.5 のテストの lint の直し（`b339ec6`）と、Chakra UI 2.10 でトーストの `region` が消えたことに合わせた画面の構造の期待値の撮り直し（`31a88bc`）を積んだ。
 
-区切り 4 は、PR の前に `develop`（#511 まで）を merge し（`2e635b8`。`questionTemplates.stories.tsx` の衝突は区切り 4 の側を採った）、人数の入力の直しで「失敗しなくなった」区切り 2.5 の `it.fails` 3 件を `it` に戻す commit（`4972ca4`）を積んだ。そのあと（2026-11-17、naoji の判断）、区切り 2.5 で見つかった不具合のうち PJR-4NKN（`18f58e4`）と PJR-S87T（`a4bf8c1`）を `--integration-branch openfisca-japan=feature/frontend-a11y-person-num` で流して直し、トップへ戻るリンクの名前に合わせて画面の構造の期待値を撮り直した（`eddd919`）。PR を出す前に（2026-11-20、naoji の判断）、PJR-FPAS も同じ指定で流して直した（`9b26fb6`）。
+区切り 4 は、PR の前に `develop`（#511 まで）を merge し（`2e635b8`。`questionTemplates.stories.tsx` の衝突は区切り 4 の側を採った）、人数の入力の直しで「失敗しなくなった」区切り 2.5 の `it.fails` 3 件を `it` に戻す commit（`4972ca4`）を積んだ。そのあと（2026-11-17、naoji の判断）、区切り 2.5 で見つかった不具合のうち PJR-4NKN（`18f58e4`）と PJR-S87T（`a4bf8c1`）を `--integration-branch openfisca-japan=feature/frontend-a11y-person-num` で流して直し、トップへ戻るリンクの名前に合わせて画面の構造の期待値を撮り直した（`eddd919`）。PR を出す前に（2026-11-20、naoji の判断）、PJR-FPAS も同じ指定で流して直した（`9b26fb6`）。PR は #512（2026-11-21 に提出）。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 
