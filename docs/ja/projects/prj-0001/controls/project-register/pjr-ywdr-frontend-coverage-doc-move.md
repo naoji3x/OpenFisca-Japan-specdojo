@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-21T11:42:40Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run…"
   derived_from:
     - PJR-MS7F
   commit_type: docs

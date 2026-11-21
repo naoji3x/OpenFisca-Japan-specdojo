@@ -41,3 +41,32 @@
     - field: commit_type
       from: ""
       to: docs
+- v: 1
+  id: reg_e6e0cc238ae04794a3ee86dbfd484a51
+  ts: "2026-11-21T11:43:44Z"
+  action: start
+  actor: luna-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e858a86cb37d4257946c00f1ab9276b1
+- v: 1
+  id: reg_f741f8f99b74452b8901048951f56da6
+  ts: "2026-11-21T12:15:29Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run…"
+  previous_event_id: reg_e6e0cc238ae04794a3ee86dbfd484a51
