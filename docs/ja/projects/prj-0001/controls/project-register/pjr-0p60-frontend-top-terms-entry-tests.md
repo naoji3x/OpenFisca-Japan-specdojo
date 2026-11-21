@@ -70,11 +70,11 @@ App.tsx・topPage.tsx・TermsModal.tsx は網羅率 0%。同意の取り消し�
 
 ## 4. 作業内容
 
-| No  | 作業                                                  | 担当 | 状態     | メモ                                                             |
-| --- | ----------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------- |
-| 1   | 今の Browser Mode と E2E で確かめていることを洗い出す | DEV  | done     | かんたん・くわしく見積もりの同意後の一連の操作は既存 E2E         |
-| 2   | Browser Mode のテストを足す                           | DEV  | done     | 実際の App とルートを描画する 15 ケースを追加                    |
-| 3   | 網羅率を測り直して記録する                            | DEV  | deferred | 区切り 2.5 の前提により、区切り 5 の PR 後に orchestrator が計測 |
+| No  | 作業                                                  | 担当 | 状態 | メモ                                                                               |
+| --- | ----------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------- |
+| 1   | 今の Browser Mode と E2E で確かめていることを洗い出す | DEV  | done | かんたん・くわしく見積もりの同意後の一連の操作は既存 E2E                           |
+| 2   | Browser Mode のテストを足す                           | DEV  | done | 実際の App とルートを描画する 15 ケースを追加                                      |
+| 3   | 網羅率を測り直して記録する                            | DEV  | done | 2026-11-21 に orchestrator が `7d4d632` と `1975f54` で測り、5. 対応結果に追記した |
 
 ## 5. 対応結果
 
@@ -108,6 +108,11 @@ App.tsx・topPage.tsx・TermsModal.tsx は網羅率 0%。同意の取り消し�
 - `feature/frontend-ui-tests`（`b8c5756`）で、`npm run test`（937 件）・`lint`・`pretty:check`・`build` と E2E（5 件を 2 回）が通った。`test:ui` は 3 回とも 75 件が通り、`it.fails` の 2 件（PJR-NPC4 の 1 件と、この項目の 1 件）が期待どおりに失敗した（77 件）。1 回目の run で通った（PJR-NPC4 のあとに書き足した書き方の注意に沿っている）。
 - **テストが不具合を見つけるかを確かめた**: 一時的な worktree の中で `src/App.tsx` の `path: '/privacypolicy'` を別の経路に変えると、個人情報の扱いのページを開く 2 件が失敗した。元に戻した。
 - 見つかった不具合は [[prj-0001:pjr-s87t-frontend-response-error-direct-open|PJR-S87T]] で起票した（担当と期限は naoji に確かめる）。
+- 網羅率（specdojo-orchestrator、2026-11-21）。`dashboard/COVERAGE.md` の手順で、unit は `npm run test:unit -- --coverage`、UI（story と Browser Mode）は `npm run test:ui -- --coverage` で測った。足す前は区切り 5 の元の先端 `7d4d632`（区切り 2.5 のテストを含まない）、足した後は区切り 5 に区切り 4 を merge した `1975f54`。値は Lines / Branches（%）。
+  - `App.tsx`: unit 0 / 100 → 0 / 100、UI 0 / 100 → 100 / 100
+  - `components/top/topPage.tsx`: unit 0 / 0 → 0 / 0、UI 0 / 0 → 96.42 / 71.42
+  - `components/TermsModal.tsx`: unit 0 / 0 → 0 / 0、UI 80.95 / 50 → 95.23 / 100
+  - 前と後の間には、区切り 3・4 の変更（React・Chakra UI などの更新、人数の入力の直しとそのテスト、クリップボードの失敗のテストなど）も入っている。差のすべてが、この項目で足したテストによるものではない。
 
 ## 6. 関連ドキュメント
 
