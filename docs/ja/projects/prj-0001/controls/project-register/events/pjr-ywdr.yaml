@@ -86,3 +86,16 @@
       from: "executor reported incomplete: `openfisca-japan:docs/dev_note.md` に網羅率の節を移し、E2E の説明を 5 つの project と 3 つのブラウザーの導入に合わせた。`openfisca-japan:dashboard/COVERAGE.md` の削除と、`dashboard` での `npm run lint`・`npm run…"
       to: "-"
   previous_event_id: reg_f741f8f99b74452b8901048951f56da6
+- v: 1
+  id: reg_4407af82301a473f84a5fe9ca6c99bf1
+  ts: "2026-11-21T12:25:00Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_05248332844b4059afc98a2bec09c14b
