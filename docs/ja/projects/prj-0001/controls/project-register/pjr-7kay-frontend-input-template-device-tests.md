@@ -68,11 +68,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当 | 状態     | メモ                                                                   |
-| --- | ---------------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------------- |
-| 1   | story・Browser Mode の網羅率を測り、未検証の分岐を洗い出す | DEV  | deferred | 区切り 2.5 の前提に従い計測は区切り 5 後へ延期。実装と既存テストを照合 |
-| 2   | jsdom と Browser Mode のテストを足す                       | DEV  | done     | jsdom 121 件（うち期待失敗 3 件）、Browser Mode 6 件を追加             |
-| 3   | 網羅率を測り直して記録する                                 | DEV  | deferred | 計測依存を追加せず、orchestrator の計測へ申し送り                      |
+| No  | 作業                                                       | 担当 | 状態     | メモ                                                                               |
+| --- | ---------------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------------------------- |
+| 1   | story・Browser Mode の網羅率を測り、未検証の分岐を洗い出す | DEV  | deferred | 区切り 2.5 の前提に従い計測は区切り 5 後へ延期。実装と既存テストを照合             |
+| 2   | jsdom と Browser Mode のテストを足す                       | DEV  | done     | jsdom 121 件（うち期待失敗 3 件）、Browser Mode 6 件を追加                         |
+| 3   | 網羅率を測り直して記録する                                 | DEV  | done     | 2026-11-21 に orchestrator が `7d4d632` と `1975f54` で測り、5. 対応結果に追記した |
 
 ## 5. 対応結果
 
@@ -117,6 +117,12 @@ orchestrator はこの有効性更新の不具合を別項目として起票し�
 - `feature/frontend-ui-tests`（`c4f8694`）で、`npm run test`（1,082 件が通り、`it.fails` の 3 件が期待どおりに失敗）・`lint`・`pretty:check`・`build` と E2E（5 件を 2 回）が通った。`test:ui` は 3 回とも 114 件が通り、`it.fails` の 5 件が期待どおりに失敗した（119 件）。
 - **見つかった不具合は、区切り 4 の [[prj-0001:pjr-14rn-person-num-validity\|PJR-14RN]] で直してあるものだった**。区切り 2.5 の土台（`develop`）にはまだ入っていない。一時的な worktree の中で、PJR-14RN の直し（`0134bda` の `personNumQuestionTemplate.tsx` の 1 行）だけを当てると、`questionTemplates.device.test.tsx` の `it.fails` の 3 件（「invalidates a restored person count as soon as it is cleared」など）だけが「失敗しなくなった」と知らせ、ほかはすべて通った。元に戻した。新しくは起票しない。区切り 4 を取り込むときに、この 3 件の `.fails` を外す。
 - executor は、前からある `questionTemplates.stories.tsx`（区切り 2 で足したもの）の人数の story から、「クリアした直後も有効」という誤った期待値を消した。区切り 4 の PJR-14RN も同じ story のファイルを変えているため、区切り 4 に `develop` を merge するときに衝突しうる。
+- 網羅率（specdojo-orchestrator、2026-11-21）。`dashboard/COVERAGE.md` の手順で、unit は `npm run test:unit -- --coverage`、UI（story と Browser Mode）は `npm run test:ui -- --coverage` で測った。足す前は区切り 5 の元の先端 `7d4d632`（区切り 2.5 のテストを含まない）、足した後は区切り 5 に区切り 4 を merge した `1975f54`。値は Lines / Branches（%）。
+  - `ageQuestionTemplate.tsx`（年齢）: unit 57.14 / 41.46 → 65.71 / 65.85、UI 58.33 / 34.14 → 83.33 / 60.97
+  - `amountOfMoneyQuestionTemplate.tsx`（金額）: unit 58.97 / 39.47 → 66.66 / 65.78、UI 25 / 7.89 → 70 / 52.63
+  - `childrenAgeQuestionTemplate.tsx`（子どもの年齢）: unit 79.76 / 56.62 → 85.71 / 80.72、UI 45.88 / 27.71 → 78.82 / 56.62
+  - `personNumQuestionTemplate.tsx`（人数）: unit 76.27 / 63.04 → 79.66 / 84.78、UI 75 / 65.21 → 90 / 71.73
+  - 前と後の間には、区切り 3・4 の変更（React・Chakra UI などの更新、人数の入力の直しとそのテスト、クリップボードの失敗のテストなど）も入っている。差のすべてが、この項目で足したテストによるものではない。
 
 ## 6. 関連ドキュメント
 

@@ -71,7 +71,7 @@ helpDesk.tsx・benefit.tsx・loan.tsx は網羅率 0%。居住地・URL の有�
 | --- | ---------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------- |
 | 1   | story・Browser Mode の網羅率を測り、足りない条件を洗い出す | DEV  | open | 区切り 2.5 の前提により計測は延期。実装・設定・既存 story を読んで未検証の条件を洗い出した。                      |
 | 2   | 固定のデータの story とテストを足す                        | DEV  | done | 9 stories と Browser Mode 14 件（うち既知のデータ不具合の `it.fails` 2 件）を追加。描画待ちと静的検査を確認した。 |
-| 3   | 網羅率を測り直して記録する                                 | DEV  | open | 区切り 5 の PR 後に orchestrator が計測し、本票に追記する。                                                       |
+| 3   | 網羅率を測り直して記録する                                 | DEV  | done | 2026-11-21 に orchestrator が `7d4d632` と `1975f54` で測り、5. 対応結果に追記した                                |
 
 ## 5. 対応結果
 
@@ -116,6 +116,11 @@ helpDesk.tsx・benefit.tsx・loan.tsx は網羅率 0%。居住地・URL の有�
 - `feature/frontend-ui-tests`（`616d748`）で、`npm run test`（937 件）・`lint`・`pretty:check`・`build` と E2E（5 件を 2 回）が通った。`test:ui` は 3 回とも 96 件が通り、`it.fails` の 4 件（PJR-NPC4・0P60 の 1 件ずつと、この項目の 2 件）が期待どおりに失敗した（100 件）。
 - **テストが不具合を見つけるかを確かめた**: 一時的な worktree の中で `src/components/result/helpDesk.tsx` の `tel:` を別の文字に変えると、story 6 件が失敗した。元に戻した。
 - 見つかったデータの不具合は [[prj-0001:pjr-fpas-frontend-welfare-council-url-data|PJR-FPAS]] で起票した（担当 BA、期限 2026-11-30）。executor の気づき（`HelpDeskTemplate` がどの窓口の判定にもハローワークのデータを使う）は、[[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8]] に記録した。
+- 網羅率（specdojo-orchestrator、2026-11-21）。`dashboard/COVERAGE.md` の手順で、unit は `npm run test:unit -- --coverage`、UI（story と Browser Mode）は `npm run test:ui -- --coverage` で測った。足す前は区切り 5 の元の先端 `7d4d632`（区切り 2.5 のテストを含まない）、足した後は区切り 5 に区切り 4 を merge した `1975f54`。値は Lines / Branches（%）。
+  - `components/result/helpDesk.tsx`: unit 0 / 0 → 0 / 0、UI 53.65 / 42.3 → 82.11 / 100
+  - `components/result/benefit.tsx`: unit 0 / 0 → 0 / 0、UI 91.11 / 84.37 → 97.77 / 93.75
+  - `components/result/loan.tsx`: unit 0 / 0 → 0 / 0、UI 88 / 94.44 → 88 / 94.44（足す前から既存の story でほとんど通っていて、変わらなかった）
+  - 前と後の間には、区切り 3・4 の変更（React・Chakra UI などの更新、人数の入力の直しとそのテスト、クリップボードの失敗のテストなど）も入っている。差のすべてが、この項目で足したテストによるものではない。
 
 ## 6. 関連ドキュメント
 

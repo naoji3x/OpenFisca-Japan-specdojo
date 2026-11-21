@@ -68,12 +68,12 @@ calculate/calculate.ts は困りごとの答えから結果に出す制度を決
 
 ## 4. 作業内容
 
-| No  | 作業                                                     | 担当 | 状態     | メモ                                                                   |
-| --- | -------------------------------------------------------- | ---- | -------- | ---------------------------------------------------------------------- |
-| 1   | `calculate.ts` の分岐と期待する制度を洗い出す            | DEV  | done     | 困りごと8項目、全国・埼玉県・富士見市の制度を整理                      |
-| 2   | unit のテストを足す                                      | DEV  | done     | jsdom・実際のRecoil状態による27件を追加                                |
-| 3   | `applicable.tsx` の story か Browser Mode のテストを足す | DEV  | done     | ChromiumのBrowser Modeに13件を追加。実行確認は統合後に必要             |
-| 4   | 網羅率を測り直して記録する                               | DEV  | deferred | 区切り2.5では計測しない。区切り5のPR後にorchestratorが計測して追記する |
+| No  | 作業                                                     | 担当 | 状態 | メモ                                                                               |
+| --- | -------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------- |
+| 1   | `calculate.ts` の分岐と期待する制度を洗い出す            | DEV  | done | 困りごと8項目、全国・埼玉県・富士見市の制度を整理                                  |
+| 2   | unit のテストを足す                                      | DEV  | done | jsdom・実際のRecoil状態による27件を追加                                            |
+| 3   | `applicable.tsx` の story か Browser Mode のテストを足す | DEV  | done | ChromiumのBrowser Modeに13件を追加。実行確認は統合後に必要                         |
+| 4   | 網羅率を測り直して記録する                               | DEV  | done | 2026-11-21 に orchestrator が `7d4d632` と `1975f54` で測り、5. 対応結果に追記した |
 
 ## 5. 対応結果
 
@@ -106,6 +106,10 @@ calculate/calculate.ts は困りごとの答えから結果に出す制度を決
 - `feature/frontend-ui-tests`（`d11b0fb`）で、`npm run test`（964 件。`calculate.test.tsx` の 27 件が増えた）・`lint`・`pretty:check`・`build` と E2E（5 件を 2 回）が通った。`test:ui` は 3 回とも 108 件が通り、`it.fails` の 5 件が期待どおりに失敗した（113 件）。
 - **テストが不具合を見つけるかを確かめた**: 一時的な worktree の中で `src/components/calculate/calculate.ts` の「仕事について」で雇用保険（失業手当）を `true` にする行を `false` にすると、`calculate.test.tsx` の 4 件が失敗した。元に戻した。
 - **`it.fails` の「refreshes programs when only the frontend calculation changes」について**: `applicable.tsx` の該当の `useEffect` には、元の作者のコメント「NOTE: frontendHouseholdResultを指定するとuseEffectが無限ループするためresultのみ指定」があり、依存を `result` だけにしたのは意図した選択である。一時的に依存に `frontendHouseholdResult` を足すと、テストの中では無限ループにならず、この `it.fails` は「失敗しなくなった」と知らせ、ほかの 12 件は通った。実際のアプリでは `frontendHouseholdResult` は Recoil の状態（`result.tsx` の `frontendHousehold`）から渡され、共有 URL から開いたときは状態をあとから入れ直している（`result.tsx` の 109 行目）。フロントエンドの結果だけが変わる場面が実際に起き、一覧が古いまま残るのかは、ここまでの確かめでは決めきれない（PJR-NPC4 の古い形式の共有 URL の story では、フロントエンドの制度も正しく表示された）。naoji の判断（2026-11-15、案 A）で、要調査の issue [[prj-0001:pjr-93ng-frontend-applicable-refresh|PJR-93NG]]（DEV、2026-11-30）として起票した。`it.fails` は、調べた結果に合わせて残すか消す。
+- 網羅率（specdojo-orchestrator、2026-11-21）。`dashboard/COVERAGE.md` の手順で、unit は `npm run test:unit -- --coverage`、UI（story と Browser Mode）は `npm run test:ui -- --coverage` で測った。足す前は区切り 5 の元の先端 `7d4d632`（区切り 2.5 のテストを含まない）、足した後は区切り 5 に区切り 4 を merge した `1975f54`。値は Lines / Branches（%）。
+  - `components/calculate/calculate.ts`: unit 0 / 0 → 100 / 100、UI 0 / 0 → 32.83 / 30.76
+  - `components/result/applicable.tsx`: unit 0 / 0 → 0 / 0、UI 54.83 / 26.66 → 96.77 / 96.66
+  - 前と後の間には、区切り 3・4 の変更（React・Chakra UI などの更新、人数の入力の直しとそのテスト、クリップボードの失敗のテストなど）も入っている。差のすべてが、この項目で足したテストによるものではない。
 
 ## 6. 関連ドキュメント
 
