@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_05248332844b4059afc98a2bec09c14b
+- v: 1
+  id: reg_caf255074a7d49aa82f1c80564d394f9
+  ts: "2026-11-21T12:34:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された差分を specdojo-orchestrator が完了条件に照らして確かめた。削除と検査は executor の権限で止まったため、naoji の承認のもと specdojo-orchestrator が worktree で行った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-21"
+    - field: conclusion
+      from: "-"
+      to: 網羅率の説明を docs/dev_note.md に移して dashboard/COVERAGE.md を消し、E2E の説明を 5 つの project に合わせた（OpenFisca-Japan 1736140、feature/frontend-e2e-browsers-coverage）
+  previous_event_id: reg_4407af82301a473f84a5fe9ca6c99bf1

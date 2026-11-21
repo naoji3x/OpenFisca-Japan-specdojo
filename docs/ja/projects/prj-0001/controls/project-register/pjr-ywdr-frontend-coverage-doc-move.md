@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ywdr-frontend-coverage-doc-move
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-21T11:42:40Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-21T12:34:02Z"
+  conclusion: 網羅率の説明を docs/dev_note.md に移して dashboard/COVERAGE.md を消し、E2E の説明を 5 つの project に合わせた（OpenFisca-Japan 1736140、feature/frontend-e2e-browsers-coverage）
   derived_from:
     - PJR-MS7F
   commit_type: docs
