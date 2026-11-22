@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_13214187292a492ebc6f60abaa501550
+  ts: "2026-11-22T13:00:54Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストのレポートで、新しいテストのファイルの対象を import から推す
+    - field: description
+      from: ""
+      to: viewpoints.yaml の bindings に書かなくても、テストのファイルが直接 import する実装から確かめる対象を推し、YAML には推せないものと例外だけを書けばよいようにする（区切り 6.5）
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-7WPD"]'
