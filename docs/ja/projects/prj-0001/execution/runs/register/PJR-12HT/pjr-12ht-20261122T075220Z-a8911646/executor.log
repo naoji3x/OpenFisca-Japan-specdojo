@@ -1,0 +1,38 @@
+I've finished round 2. The summary is now at the top of `frontend.md`, the composition table is folded, and the CSV rows come out in a fixed order. The pytest suite passes (54 tests), `make test-report` still finds 0 未分類, and the dashboard `npm run lint` and `npm run pretty:check` pass. I couldn't run flake8/ruff or markdownlint: the sandbox wouldn't allow them.
+
+**What changed in `frontend.md`** (`openfisca-japan:tools/test_report/report.py`)
+- **Summary first:** a 「集計」 section now sits right after the title and its one paragraph. It holds the old 「概要」 table (counts per stage and project), plus a short table with one row each for:
+  - 未分類のテスト
+  - 理由のない空きのます (total and per viewpoint)
+  - 成功・失敗 per stage, or 未実行
+  - 網羅率の全体 (4 metrics)
+  - files below the coverage threshold
+  - 状態機械の遷移: passed, not passed and undecidable, out of the total
+
+  Each row names the section and CSV that hold the details.
+- **What stays in the later sections:** the counts you don't need before deciding whether to act (filled and excluded cells, per-group counts, skips, file counts, probe counts). The 未分類 list and the commands to collect missing results or coverage also stay there. I removed two lines that just repeated summary numbers.
+- **Composition table:** folded with `<details>`/`<summary>`; the summary line shows 25 files and 1,248 tests. The two description columns are gone, replaced by one sentence pointing to `docs/test_note.md`. Files with no description are listed above the table instead of showing 「説明なし」.
+- **Nothing lost from the two columns:** both still come from `test_descriptions` and appear in the evidence tables in `test_note.md`. An existing pytest check confirms every file's two descriptions are there.
+- **Length:** 180 lines, up from 167 in round 1, because of the summary table and the folding lines.
+
+**CSV order**
+- `tests.csv` is sorted by stage, file, line, test name, project. Tests in a 埋めたテスト cell, tests in `通過したテスト`, and the Markdown 未分類 list use the same kind of fixed order. The other CSVs keep their existing fixed order; the order for each one is in the README.
+- Results are matched to tests before sorting, so the sort can't change which result a test gets.
+- Against the output of the old code from the same input, every CSV has the same header and the same set of rows. Only the order changed.
+- I collected the test list twice. The `unit` list came back in a different order, but `frontend.md` and all 6 CSVs were byte-identical. A new pytest checks this by rendering the same input in 4 different orders.
+
+**Docs and ticket**
+- `README.md` and the 「レポートの読み方」 section of `docs/test_note.md` (outside the generated region) are updated to match. No register IDs went into the upstream repo.
+- In the ticket I set row 4 to `done` and added the round-2 results: what moved where, where the dropped columns' information lives, the row comparison, and the checks.
+
+Scratch files are left under `openfisca-japan:tmp/`: `before-12ht/`, `collect2-12ht/`, and `pjr12ht_*_test.py`.
+
+**Still needs a person**
+- Run `make check-style` (flake8/ruff) and markdownlint on the ticket.
+- Open and close the folded table in GitHub and VS Code preview. Pytest only checks the blank lines GitHub needs around `<details>`.
+- Look at the output once with real coverage JSON; there's no `dashboard/coverage` here.
+- The ticket's `conclusion` field still describes round 1 (171 lines, `b583aa6`). I left it alone because I don't edit status fields.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Round 2 of PJR-12HT is done. frontend.md now opens with a 集計 section (counts per stage/project, 未分類, gaps in total and per viewpoint, results, overall coverage and files below the threshold, transitions passed). The composition table is folded with <details>/<summary> and its two description columns are replaced by a pointer to docs/test_note.md. CSV rows come out in a fixed order: the same input gives byte-identical output, confirmed on two separate real collections. The set of rows and the columns did not change. pytest (54 passed), make test-report (0 未分類), dashboard lint and pretty:check all pass. README, the test_note.md report-reading section and the ticket are updated.","handoff":["flake8 and ruff check (make check-style) were denied by the executor sandbox in both runs. A person should run `make check-style` in openfisca-japan.","markdownlint on the ticket (pjr-12ht-frontend-test-report-summary.md) was denied by the sandbox (npx markdownlint-cli and tools/specdojo-pre-commit.mjs both need approval). prettier --check passed. A person or the parent runner should run markdownlint.","Opening and closing the folded composition table was not checked in real GitHub or VS Code previews. pytest only checks the blank lines around <details> that GitHub needs. A person should check the preview.","Output with real coverage JSON was not checked because dashboard/coverage is missing here. Small pytest inputs check the coverage rows of the top summary against coverage.csv.","The ticket frontmatter `conclusion` still describes round 1 (171 lines, b583aa6). The executor left it unchanged; the reporter, runner or a person should update it to the round-2 outcome.","Scratch files are left under openfisca-japan:tmp/ (before-12ht/, collect2-12ht/, pjr12ht_compare.py, pjr12ht_compare_test.py, pjr12ht_bytes_test.py). They are excluded from commits.","frontend.md is now 180 lines (167 in round 1). The extra lines come from the summary table and the <details> wrapper."],"validations":[{"command":"python -m pytest tools/test_report","status":"passed","summary":"openfisca-japan: 54 passed (new determinism test, top-summary/fold/column checks, assert_csv_match_markdown extended to the summary table)"},{"command":"make test-report","status":"passed","summary":"openfisca-japan: 1248 tests, 153 targets, 0 unavailable lists, 未分類 0; frontend.md 180 lines; two separate collections gave byte-identical frontend.md and 6 CSVs"},{"command":"npm run lint","status":"passed","summary":"openfisca-japan/dashboard: eslint src passed"},{"command":"npm run pretty:check","status":"passed","summary":"openfisca-japan/dashboard: All matched files use Prettier code style"},{"command":"make check-style","status":"requires_human","summary":"flake8/ruff were denied by the executor sandbox; a person should run make check-style in openfisca-japan"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md","status":"passed","summary":"Ticket formatted; prettier check passed"},{"command":"npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md","status":"requires_human","summary":"markdownlint was denied by the executor sandbox (both direct and via tools/specdojo-pre-commit.mjs); run it on the ticket"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script not defined","reason":"The project package.json has no validate:history-links script"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"no catalog_path","reason":".specdojo/specdojo.config.json does not set catalog_path for prj-0001"},{"command":"npm test","status":"not_applicable","summary":"placeholder test script","reason":"The project package.json test script is the npm init placeholder"}]}
+</specdojo_executor_evidence>
