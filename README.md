@@ -67,15 +67,15 @@ openfisca-japan-workspace/
 
 区切りは次を目安にします。
 
-| 区切り                                                                                         | PR に入る項目                          | 最後の commit | PR 用のブランチ                          |
-| ---------------------------------------------------------------------------------------------- | -------------------------------------- | ------------- | ---------------------------------------- |
-| 1. テストの基盤がそろったとき（PJR-1RJE の close の後）                                        | PJR-49V3・BZGG・1RJE                   | `d3475d0`     | `feature/frontend-test-foundation`       |
-| 2. ビルドの道具を上げ、Storybook を入れたとき（PJR-DFWV の close の後）                        | PJR-PP9D・DFWV                         | `218046f`     | `feature/frontend-vite8-storybook`       |
-| 2.5. 区切り 3 の前に画面のテストを足したとき（6 件の close の後）                              | PJR-8307・NPC4・N0FE・R4TH・0P60・7KAY | `bdce692`     | `feature/frontend-ui-tests`              |
-| 3. 依存の更新が終わったとき（PJR-BSXA の close の後）                                          | PJR-2CSW・0HYV・BSXA                   | `31a88bc`     | `feature/frontend-react-chakra-upgrade`  |
-| 4. a11y と人数の入力の不具合を直したとき（PJR-14RN の close の後）                             | PJR-4SM2・14RN・4NKN・S87T・FPAS・HHGF | `db5d5bb`     | `feature/frontend-a11y-person-num`       |
-| 5. E2E を 3 つのブラウザーで流し、網羅率を測れるようにしたとき（PJR-1WNM・MS7F の close の後） | PJR-1WNM・MS7F・YWDR                   | `1736140`     | `feature/frontend-e2e-browsers-coverage` |
-| 6. テストのレポートを自動で作れるようにしたとき（PJR-67TM・DT1Q・F70A の close の後）          | PJR-67TM・DT1Q・F70A                   | `d9fa763`     | `feature/frontend-test-report`           |
+| 区切り                                                                                                                    | PR に入る項目                                            | 最後の commit | PR 用のブランチ                          |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | ---------------------------------------- |
+| 1. テストの基盤がそろったとき（PJR-1RJE の close の後）                                                                   | PJR-49V3・BZGG・1RJE                                     | `d3475d0`     | `feature/frontend-test-foundation`       |
+| 2. ビルドの道具を上げ、Storybook を入れたとき（PJR-DFWV の close の後）                                                   | PJR-PP9D・DFWV                                           | `218046f`     | `feature/frontend-vite8-storybook`       |
+| 2.5. 区切り 3 の前に画面のテストを足したとき（6 件の close の後）                                                         | PJR-8307・NPC4・N0FE・R4TH・0P60・7KAY                   | `bdce692`     | `feature/frontend-ui-tests`              |
+| 3. 依存の更新が終わったとき（PJR-BSXA の close の後）                                                                     | PJR-2CSW・0HYV・BSXA                                     | `31a88bc`     | `feature/frontend-react-chakra-upgrade`  |
+| 4. a11y と人数の入力の不具合を直したとき（PJR-14RN の close の後）                                                        | PJR-4SM2・14RN・4NKN・S87T・FPAS・HHGF                   | `db5d5bb`     | `feature/frontend-a11y-person-num`       |
+| 5. E2E を 3 つのブラウザーで流し、網羅率を測れるようにしたとき（PJR-1WNM・MS7F の close の後）                            | PJR-1WNM・MS7F・YWDR                                     | `1736140`     | `feature/frontend-e2e-browsers-coverage` |
+| 6. テストのレポートを自動で作れるようにしたとき（PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD の close の後） | PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD | `491e9d6`     | `feature/frontend-test-report`           |
 
 区切り 1 は PR #507 で merge 済み（2026-11-10、merge commit）。`d3475d0` は、その PR のレビューの間に積んだ直しである（`vite.config.ts` が Vitest を型だけ読み込み、Node.js 18 でも build できるようにした）。区切り 2 で設定を `vite.config.mts`（Vite 8、Node.js 20.19 以上が必要）に作り直すため、`feature/frontend-test-upgrade` には取り込まない。区切り 2 のブランチに `develop` を merge するときは、`vite.config.ts` の衝突を区切り 2 の側で解く。
 
@@ -88,6 +88,8 @@ openfisca-japan-workspace/
 区切り 4 は、PR の前に `develop`（#511 まで）を merge し（`2e635b8`。`questionTemplates.stories.tsx` の衝突は区切り 4 の側を採った）、人数の入力の直しで「失敗しなくなった」区切り 2.5 の `it.fails` 3 件を `it` に戻す commit（`4972ca4`）を積んだ。そのあと（2026-11-17、naoji の判断）、区切り 2.5 で見つかった不具合のうち PJR-4NKN（`18f58e4`）と PJR-S87T（`a4bf8c1`）を `--integration-branch openfisca-japan=feature/frontend-a11y-person-num` で流して直し、トップへ戻るリンクの名前に合わせて画面の構造の期待値を撮り直した（`eddd919`）。PR を出す前に（2026-11-20、naoji の判断）、PJR-FPAS も同じ指定で流して直した（`9b26fb6`）。PR は #512（2026-11-21 に提出・merge）。レビューで利島村の社会福祉協議会の Web サイトが示されたので、PJR-HHGF として設定した（`db5d5bb`）。
 
 区切り 5 は、#512 の merge の前の準備として、区切り 4 の先端（`9b26fb6`）を merge した（`1975f54`、2026-11-21、naoji の判断）。PJR-HHGF の直しも merge した（`bfd0aa4`）。#512 の merge のあと、`develop` を merge し直して（`55dae4f`）確かめた。PR は #513（2026-11-21 に提出・merge）。レビューで、網羅率の説明を `docs/dev_note.md` に移した（PJR-YWDR、`1736140`）。区切り 2.5 の 6 件の網羅率は、このブランチで測ってそれぞれの個票に書いた。
+
+区切り 6 は、#513 の merge のあと `develop` を merge し（`5adae63`）、区切り 2.5 のテストの分類（PJR-BPCC、`bcd50c0`）、テストで何を保証しているかのまとめ（PJR-DX50）、テストの一覧の CSV（PJR-SSBD、`cf569f3`）、レポートのサマリー化と詳細の CSV（PJR-12HT、`4ae1587`）、定義の YAML のスキーマ（PJR-SYK3、`10589df`）、テストの文書の改名と全体の入口（PJR-7WPD、`491e9d6`）を積んだ（2026-11-22、naoji の判断で範囲を広げた）。runner が commit のタイトルに付けた `\_` は、push の前に naoji が直した。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 
