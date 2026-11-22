@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0deed3c5019749a5a565d277f5e78a01
+  ts: "2026-11-22T11:36:46Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストの文書を frontend\_test\_note.md に改め、全体の状況と残りを書いた test\_note.md を置く
+    - field: description
+      from: ""
+      to: フロントエンドのテストの文書を docs/frontend\_test\_note.md に改名し、バックエンド・フロントエンド・道具・契約テストの今の状況と残っていることを書いた全体の入口 docs/test\_note.md を新しく置く（区切り 6）
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-DX50"]'
