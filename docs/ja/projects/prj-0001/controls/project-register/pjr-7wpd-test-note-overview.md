@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7wpd-test-note-overview
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T11:36:46Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T12:28:25Z"
+  conclusion: docs/test_note.md を docs/frontend_test_note.md に改め、バックエンド・フロントエンド・道具・契約テストの今の状況と残りを書いた全体の入口の docs/test_note.md を置いた。数え方は PyYAML の Python のコマンドにした（OpenFisca-Japan 47b9ec7・92bb8f1、feature/frontend-test-report）
   derived_from:
     - PJR-DX50
 ---

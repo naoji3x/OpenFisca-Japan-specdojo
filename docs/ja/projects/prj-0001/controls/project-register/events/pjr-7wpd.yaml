@@ -122,3 +122,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_15756ca7d76540408edabb6beb2c0552
+- v: 1
+  id: reg_4f3e1bf8a42e40f5a454cc8b274c409c
+  ts: "2026-11-22T12:28:25Z"
+  action: close
+  actor: naoji
+  from_status: review
+  to_status: done
+  reason: 統合したあとのブランチで specdojo-orchestrator が数え方のコマンドの数・GNU grep での結果・pytest 56 件・生成の差なし・lint を確かめ、naoji が close を承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: docs/test_note.md を docs/frontend_test_note.md に改め、バックエンド・フロントエンド・道具・契約テストの今の状況と残りを書いた全体の入口の docs/test_note.md を置いた。数え方は PyYAML の Python のコマンドにした（OpenFisca-Japan 47b9ec7・92bb8f1、feature/frontend-test-report）
+  previous_event_id: reg_2a6da173f35f4c4389c31289e3c65bf7
