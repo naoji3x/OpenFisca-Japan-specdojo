@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T07:06:45Z"
   due_on: "2026-11-30"
-  completed_at: "2026-11-22T07:24:42Z"
   conclusion: frontend.md を件数の集計と CSV の案内だけ（1,380 行 → 171 行）にし、詳細を tests・cells・transitions・representatives・coverage・targets の 6 つの CSV に分けた（OpenFisca-Japan b583aa6、feature/frontend-test-report）
   derived_from:
     - PJR-SSBD

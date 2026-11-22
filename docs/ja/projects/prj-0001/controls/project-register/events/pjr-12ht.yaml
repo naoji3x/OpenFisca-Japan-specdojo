@@ -102,3 +102,19 @@
       from: "-"
       to: frontend.md を件数の集計と CSV の案内だけ（1,380 行 → 171 行）にし、詳細を tests・cells・transitions・representatives・coverage・targets の 6 つの CSV に分けた（OpenFisca-Japan b583aa6、feature/frontend-test-report）
   previous_event_id: reg_90ddd0d4f88a4fb7860ac2e67071c031
+- v: 1
+  id: reg_b06266901d684d7095905b76f63441d7
+  ts: "2026-11-22T07:33:06Z"
+  action: reopen
+  actor: naoji
+  from_status: done
+  to_status: open
+  reason: frontend.md の冒頭のテストの構成の表が長いため、集計を先に置き、表を折りたたみ、test_note.md と重なる 2 列を外す手直しを足す
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-11-22"
+      to: "-"
+  previous_event_id: reg_1c198b110dfc4e29821f0d628d04901b
