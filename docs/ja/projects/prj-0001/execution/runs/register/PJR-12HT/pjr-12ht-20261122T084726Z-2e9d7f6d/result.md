@@ -49,3 +49,19 @@ specdojo:
 ## 4. 進め方
 
 executor が報告した変更ファイルと検証結果だけを根拠に、4 回目の条件（報告の文章への書き直し）に対応する変更内容を各ファイルごとにまとめた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-12HT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                            | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | -------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-12HT` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-summary` | merged | not applicable | `4ae1587df0177760818739ac34e2b3c44903c94e` | 2026-11-22T09:08:36.351Z |
+
+<!-- markdownlint-enable MD013 -->
