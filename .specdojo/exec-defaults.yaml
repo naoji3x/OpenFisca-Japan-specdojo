@@ -18,8 +18,8 @@ routing:
     executor_by: opencode-executor
     reporter_by: opencode-reporter
     on_rate_limit: fallback
-    fallback_executor_by: agy-executor
-    fallback_reporter_by: agy-reporter
+    fallback_executor_by: luna-executor
+    fallback_reporter_by: luna-reporter
 rate_limit_detection:
   exit_codes: []
   stderr_patterns:
