@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zbg0-test-report-maintenance-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-22T13:00:44Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T13:13:44Z"
+  conclusion: テストを足す・名前を変える・消すときに viewpoints.yaml で直すところと、直さないときの動きを docs/dev_note.md にまとめ、tools/test_report/README.md から案内した（OpenFisca-Japan 62df2ad、feature/frontend-test-report）
   derived_from:
     - PJR-7WPD
 ---

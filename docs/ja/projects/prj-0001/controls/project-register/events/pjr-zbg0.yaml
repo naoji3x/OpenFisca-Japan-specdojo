@@ -80,3 +80,22 @@
       from: _TODO_
       to: "2026-11-30"
   previous_event_id: reg_1f8e4c2c3a9041c9bda316b92be4470d
+- v: 1
+  id: reg_33c72903ae9646489baba6e33aacb657
+  ts: "2026-11-22T13:13:44Z"
+  action: close
+  actor: naoji
+  from_status: review
+  to_status: done
+  reason: 統合したあとのブランチで specdojo-orchestrator が検査と YAML の直し忘れの動きを確かめ、commit の type を docs に直したうえで naoji が close を承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: テストを足す・名前を変える・消すときに viewpoints.yaml で直すところと、直さないときの動きを docs/dev_note.md にまとめ、tools/test_report/README.md から案内した（OpenFisca-Japan 62df2ad、feature/frontend-test-report）
+  previous_event_id: reg_b1933339975b4963b37e844eb93e6613
