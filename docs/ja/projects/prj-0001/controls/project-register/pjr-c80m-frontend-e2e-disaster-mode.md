@@ -30,7 +30,7 @@ specdojo:
 
 - `openfisca-japan:docs/test_note.md`（PJR-DX50）の「テストがすべて通っても、本番では次のことが起こりうる」の 3 に、「地震被災者支援のモードで、同意から結果までの通しの操作が壊れる。E2E はかんたん見積もりとくわしく見積もりしか通さない」とある。`dashboard/e2e/` にあるのは `Homepage.spec.ts`・`SimpleCalculation.spec.ts`・`DetailedCalculation.spec.ts` だけ。
 - 3 つのモードの画面を直接開いて始めることは `src/App.browser.test.tsx` が、最後の質問のあとに結果へ移ることは `src/components/questions/question.browser.test.tsx` が確かめている（Browser Mode）。通しの操作は確かめていない。
-- naoji の判断（2026-11-22）: 区切り 6.5（質問の流れと通しを固める）に入れる。難しさは medium（specdojo-orchestrator の推奨を naoji が採った）。担当と期限は未定。
+- naoji の判断（2026-11-22）: 区切り 6.5（質問の流れと通しを固める）に入れる。難しさは medium（specdojo-orchestrator の推奨を naoji が採った）。担当は DEV、期限は 2026-11-30（naoji が決めた）。
 
 ## 3. 完了条件
 
@@ -43,9 +43,9 @@ specdojo:
 
 | No  | 作業                                        | 担当 | 状態 | メモ |
 | --- | ------------------------------------------- | ---- | ---- | ---- |
-| 1   | 災害モードの E2E を足す                     | -    | open | -    |
-| 2   | レポートの分類と説明、`test_note.md` を直す | -    | open | -    |
-| 3   | E2E を 2 回流し、検査を流す                 | -    | open | -    |
+| 1   | 災害モードの E2E を足す                     | DEV  | open | -    |
+| 2   | レポートの分類と説明、`test_note.md` を直す | DEV  | open | -    |
+| 3   | E2E を 2 回流し、検査を流す                 | DEV  | open | -    |
 
 ## 5. 対応結果
 

@@ -32,7 +32,7 @@ specdojo:
 
 - `openfisca-japan:docs/test_note.md`（PJR-DX50）の「起こりうること」の 5 に、「a11y の違反がある。自動の検査は違反を警告として報告するだけで、テストは失敗しない」とある。`openfisca-japan:dashboard/.storybook/preview.ts` は `a11y: { test: 'todo' }`。
 - [[prj-0001:pjr-bn8w-a11y-contrast-landmark|PJR-BN8W]] で見つかった違反（ボタンと外部リンクのコントラスト不足、トーストの入れ物のランドマークの重複）は、Chakra UI 3（PJR-ERDK）のあとで直す計画。違反が残ったまま `error` にすると、テストが失敗する。
-- naoji の判断（2026-11-22）: 区切り 9.5（a11y の違反を直し、検査を合否にする）に入れ、BN8W の後に流す（`depends_on`）。難しさは medium（specdojo-orchestrator の推奨を naoji が採った）。担当と期限は未定。
+- naoji の判断（2026-11-22）: 区切り 9.5（a11y の違反を直し、検査を合否にする）に入れ、BN8W の後に流す（`depends_on`）。難しさは medium（specdojo-orchestrator の推奨を naoji が採った）。担当は DEV、期限は 2026-11-30（naoji が決めた）。
 
 ## 3. 完了条件
 
@@ -46,9 +46,9 @@ specdojo:
 
 | No  | 作業                             | 担当 | 状態 | メモ |
 | --- | -------------------------------- | ---- | ---- | ---- |
-| 1   | 違反が 0 件であることを確かめる  | -    | open | -    |
-| 2   | `a11y.test` を `error` にする    | -    | open | -    |
-| 3   | 失敗することを確かめ、検査を流す | -    | open | -    |
+| 1   | 違反が 0 件であることを確かめる  | DEV  | open | -    |
+| 2   | `a11y.test` を `error` にする    | DEV  | open | -    |
+| 3   | 失敗することを確かめ、検査を流す | DEV  | open | -    |
 
 ## 5. 対応結果
 
