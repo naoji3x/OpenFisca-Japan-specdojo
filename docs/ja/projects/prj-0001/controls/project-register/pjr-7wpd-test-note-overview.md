@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T11:36:46Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSI…"
   derived_from:
     - PJR-DX50
 ---
@@ -64,12 +63,12 @@ specdojo-orchestrator が 1 回目の統合（`openfisca-japan:47b9ec7`）のあ
 
 ## 4. 作業内容
 
-| No  | 作業                                                        | 担当 | 状態 | メモ                                                                                                                                                                                                                    |
-| --- | ----------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `frontend_test_note.md` に改名し、参照をすべて直す          | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照）                                                                          |
-| 2   | 層ごとの数を数え直し、数え方を決める                        | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                                                                                         |
-| 3   | 全体の入口の `test_note.md` を書き、案内を足す              | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                                                                                                     |
-| 4   | 数え方を Python に置き換え、外へのリンクを絶対の URL にする | DEV  | open | 2 回目。文書の書き換えは済み。executor の環境では product リポジトリでのコマンドの実行（`python -`・`grep`・pytest）が承認待ちで止まり、Python のコマンドで数が一致するかと、残りの検証を流せていない（対応結果を参照） |
+| No  | 作業                                                        | 担当 | 状態 | メモ                                                                                                                                           |
+| --- | ----------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `frontend_test_note.md` に改名し、参照をすべて直す          | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照） |
+| 2   | 層ごとの数を数え直し、数え方を決める                        | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                |
+| 3   | 全体の入口の `test_note.md` を書き、案内を足す              | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                            |
+| 4   | 数え方を Python に置き換え、外へのリンクを絶対の URL にする | DEV  | done | 2 回目。文書の書き換えは executor、検証は specdojo-orchestrator が流した（対応結果を参照）                                                     |
 
 ## 5. 対応結果
 
@@ -87,6 +86,15 @@ specdojo-orchestrator が 1 回目の統合（`openfisca-japan:47b9ec7`）のあ
 - リンク: `docs/test_note.md` の `../tools/test_report/README.md` の 2 か所を `https://github.com/project-inclusive/OpenFisca-Japan/blob/main/tools/test_report/README.md` にした。`docs/` の中のリンクは変えていない。
 - 未検証（人か runner が流す）: executor の環境では product リポジトリでのコマンドの実行が承認待ちで止まり、次を流せていない。`docs/test_note.md` の Python のコマンド（出力が `files 95`・`generated files 3`・`cases 1829`・`generated cases 319`・`variables 301`・`output 151`・`input only 80`・`not in tests 70` になるか）、契約テストの `grep -rlE`（何も出ないか）、`python -m pytest tools/test_report`、`python tools/test_report/report.py --write-test-note` のあとの `docs/frontend_test_note.md` の差、`dashboard` での `npm run lint`・`npm run pretty:check`。今回変えたのは `docs/test_note.md` だけで、`frontend_test_note.md`・道具・`dashboard` は変えていない。数がずれたら、Python のコマンドか文書の数を直す。
 - 消し忘れ: 確かめるために置いた `openfisca-japan:tmp/backend-count.sh` と `tmp/backend_count.py` が残っている（`tmp/` はコミットされない）。
+
+### 2 回目の specdojo-orchestrator の確かめ（2026-11-22）
+
+executor の環境で流せなかった検証を、exec の worktree の `openfisca-japan` で specdojo-orchestrator が流した。
+
+- `docs/test_note.md` の Python のコマンドを取り出して流し、`files 95`・`generated files 3`・`cases 1829`・`generated cases 319`・`variables 301`・`output 151`・`input only 80`・`not in tests 70` と、文書の数と一致した。
+- 契約テストを探す `grep -rlE` は、devcontainer の ugrep 7.8.4 と、Debian のコンテナの GNU grep 3.11 のどちらでも何も出さなかった（終了コード 1）。GNU grep で `/spec` を含む小さなファイルには一致することも確かめた。
+- `python -m pytest tools/test_report` は 56 件すべて通った。`python tools/test_report/report.py --write-test-note` のあと、`docs/frontend_test_note.md` に差は出なかった。`dashboard` で `npm run lint`・`npm run pretty:check` が通った。`docs/test_note.md` に登録簿の ID はない。
+- executor が残した `openfisca-japan:tmp/backend-count.sh`・`tmp/backend_count.py` を消した。
 
 ## 6. 関連ドキュメント
 

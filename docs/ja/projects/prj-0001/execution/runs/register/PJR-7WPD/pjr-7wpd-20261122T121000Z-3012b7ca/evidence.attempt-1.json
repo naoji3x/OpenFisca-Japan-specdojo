@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-7WPD",
+  "run_id": "pjr-7wpd-20261122T121000Z-3012b7ca",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T12:11:12.589Z",
+    "completed_at": "2026-11-22T12:14:00.428Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-7wpd.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../project-register/pjr-7wpd-test-note-overview.md  | 20 ++++++++++++++------\n 1 file changed, 14 insertions(+), 6 deletions(-)\n[openfisca-japan]\ndocs/test_note.md | 64 ++++++++++++++++++++++++++++++++++++++-----------------\n 1 file changed, 44 insertions(+), 20 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "passed",
+      "summary": "Formatted the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 openfisca-japan:docs/test_note.md",
+      "status": "passed",
+      "summary": "0 issues (run with the project repo's markdownlint)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json has no validate:history-links script (npm: Missing script)"
+    },
+    {
+      "source": "executor",
+      "command": "python - <<'EOF' (backend counting command in openfisca-japan:docs/test_note.md)",
+      "status": "requires_human",
+      "summary": "Running Python in the product repo needs approval in the executor sandbox; a person needs to run it and check the numbers"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "requires_human",
+      "summary": "Has to run from the openfisca-japan root; cd and PYTHONPATH need approval in the executor sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "requires_human",
+      "summary": "Running Python in the product repo needs approval in the executor sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "requires_human",
+      "summary": "Has to run in openfisca-japan/dashboard; running there needs approval in the executor sandbox (no dashboard files changed this round)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "requires_human",
+      "summary": "Has to run in openfisca-japan/dashboard; running there needs approval in the executor sandbox (no dashboard files changed this round)"
+    }
+  ],
+  "final_message": "Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSIX ERE, and the tools/test_report/README.md links are absolute GitHub URLs. The ticket has the second-round results and row 4 stays open. None of the required checks ran, because every command in the product repo (python, grep, pytest) needs approval in this sandbox.",
+  "completion_status": "incomplete",
+  "handoff": [
+    "Run the Python heredoc in the backend section of openfisca-japan:docs/test_note.md from the repo root. Expected output: files 95, generated files 3, cases 1829, generated cases 319, variables 301, output 151, input only 80, not in tests 70. If any number differs, fix the command or the document's numbers.",
+    "Run `grep -rlE '/spec([^A-Za-z0-9_]|$)|SituationInput|SituationOutput' dashboard/src dashboard/e2e tools .github` with GNU grep in openfisca-japan and confirm it prints nothing.",
+    "In openfisca-japan, check that `python -m pytest tools/test_report` passes and that `python tools/test_report/report.py --write-test-note` leaves `docs/frontend_test_note.md` unchanged. In `dashboard`, check that `npm run lint` and `npm run pretty:check` pass. This round changed only `docs/test_note.md`.",
+    "Delete the scratch files openfisca-japan:tmp/backend-count.sh and tmp/backend_count.py. They are under `tmp/`, so they won't be committed.",
+    "Once the checks pass, mark ticket row 4 as `done`."
+  ],
+  "block_reason": "executor reported incomplete: Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSIX ERE, and the tools/test_report/README.md links are absolute GitHub URLs. The ticket has the second-round results and row 4 stays open. None of the required checks ran, because every command in the product repo (python, grep, pytest) needs approval in this sandbox.",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7WPD/pjr-7wpd-20261122T121000Z-3012b7ca/executor.attempt-1.log",
+      "bytes": 4830,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-7WPD",
+  "run_id": "pjr-7wpd-20261122T121000Z-3012b7ca",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T12:16:32.903Z",
+    "completed_at": "2026-11-22T12:17:13.895Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-7wpd.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../controls/project-register/events/pjr-7wpd.yaml | 18 +++++++++++++++-\n .../pjr-7wpd-test-note-overview.md                 | 24 ++++++++++++++--------\n .../pjr-7wpd-20261122T121000Z-3012b7ca/plan.md     |  6 ++++++\n 3 files changed, 39 insertions(+), 9 deletions(-)\n[openfisca-japan]\ndocs/test_note.md | 64 ++++++++++++++++++++++++++++++++++++++-----------------\n 1 file changed, 44 insertions(+), 20 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "python - <<'EOF' (backend count heredoc in openfisca-japan:docs/test_note.md)",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator in the exec worktree, not by the executor: files 95, generated files 3, cases 1829, generated cases 319, variables 301, output 151, input only 80, not in tests 70. These match the document."
+    },
+    {
+      "source": "executor",
+      "command": "grep -rlE '/spec([^A-Za-z0-9_]|$)|SituationInput|SituationOutput' dashboard/src dashboard/e2e tools .github",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator, not by the executor: prints nothing under both GNU grep 3.11 and ugrep 7.8.4"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator, not by the executor: 56 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator, not by the executor: docs/frontend_test_note.md unchanged"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix dashboard run lint",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator, not by the executor: passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix dashboard run pretty:check",
+      "status": "passed",
+      "summary": "Run by specdojo-orchestrator, not by the executor: passed"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:docs/test_note.md",
+      "status": "changed",
+      "path": "openfisca-japan:docs/test_note.md",
+      "reason": ""
+    }
+  ],
+  "final_message": "No additional edits were needed. The second-round rewrite of openfisca-japan:docs/test_note.md (one PyYAML heredoc for the backend counts, POSIX ERE for the contract grep, absolute GitHub URLs for the README links) and the ticket (row 4 done, orchestrator's check results recorded) were already complete. The executor re-read both. It ran Prettier and markdownlint on the ticket, and both passed. The product-repo checks were run and passed by specdojo-orchestrator, as the ticket records; the executor did not re-run them because product-repo commands need approval in this sandbox.",
+  "completion_status": "complete",
+  "handoff": [
+    "The executor could not list openfisca-japan:tmp/ (product-repo commands need approval in this sandbox), so it did not confirm that the scratch files are gone. The ticket records that specdojo-orchestrator deleted tmp/backend-count.sh and tmp/backend_count.py. The files are under tmp/ and are not committed either way."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7WPD/pjr-7wpd-20261122T121000Z-3012b7ca/executor.log",
+      "bytes": 4277,
+      "truncated": false
+    }
+  ]
+}
