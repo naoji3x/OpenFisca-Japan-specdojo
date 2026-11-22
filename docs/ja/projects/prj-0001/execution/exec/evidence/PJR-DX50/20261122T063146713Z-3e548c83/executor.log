@@ -1,0 +1,23 @@
+3 回目の完了条件は満たしました。生成区間の最初と最後に、プレビューでも見える文が出るようになりました。目印のコメント（`begin`・`end`）は残してあり、機械が区間を探すのは引き続きこのコメントだけです。flake8 と ruff は承認待ちで実行できず、残りの検査は通っています。
+
+**変えたこと**
+- **`report.py`**: 区間の最初にあった見えない HTML コメントを、引用のブロック（`>` と太字）に替えました。
+  - 最初の文: 区間が「品質の観点」から「（最後の機能）」の節までであること、正本が `tools/test_report/viewpoints.yaml` であること、作り直すコマンド、手で直さないこと。最後の機能の名前は生成のたびに `features` から取るので、機能が増えてもずれません。
+  - 最後の文: 「生成した区間はここまで。ここから下は人が書く。」
+  - 見出しにしなかったのは、目次や見出しの並びを変えないためです。
+- **`docs/test_note.md`**: 「機能ごとに保証していること」の説明に、生成区間がこの節のどの見出しからどの見出しまでかを 1 文で足しました。この文には最後の機能の名前を書いていません。機能が増えたときに人が書いた文だけが古くなるのを避けるためで、具体の名前は生成側の最初の文に任せています。区間は生成し直しました。
+- **`test_report.py`**: テストを 1 件足しました。区間の最初と最後に見える文が出ること、最初の文の「どこまで」が最後の機能の名前と区間の最後の見出しに一致すること、機能を足すと「どこまで」も変わることを確かめます。生成し直して差が出ないかは、既存のテストが引き続き確かめています。
+- **`tools/test_report/README.md`**: 見える文の中身と、コメントが機械用の区切りであることを足しました。
+- **個票**: 作業 6 を done にし、3 回目の実施内容と検証を書きました。
+
+**検証**
+- `python -m pytest tools/test_report`: 35 件すべて通りました。
+- `make test-report`: 1,248 件・対象 153 で、未分類は 0 件のままです。
+- `dashboard` の `npm run lint` と `npm run pretty:check`: 通りました。
+- 個票: prettier と markdownlint-cli2 は通りました。プロジェクトが依存に持つ `markdownlint`（markdownlint-cli）は承認待ちで実行できていません。
+- 上流の `docs/` と `tools/test_report/` に登録簿の ID はありません。
+- 実行できなかった flake8 と ruff は、specdojo-orchestrator に worktree で流してもらう必要があります。代わりに `setup.cfg` を確認し、行の長さの検査（E501）は無視される設定で、import も既存の並び順に合わせてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目の完了条件に対応した。report.py が生成区間の最初と最後に、プレビューでも見える引用の文を出す。最初の文は features の最後の機能から「どこまで」を作り、正本・作り直すコマンド・手で直さないことを含む。test_note.md の人が書く説明に区間の範囲の 1 文を足し、区間を生成し直した。pytest を 1 件足し（計 35 件が通る）、README も更新した。make test-report は未分類 0 件、dashboard の lint と pretty:check も通る。flake8 と ruff は承認待ちで実行できなかった。","handoff":["実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report`（openfisca-japan の worktree で、承認待ちで実行できなかった）。specdojo-orchestrator が worktree で流してほしい。`setup.cfg` で E501 は無視されており、import は既存の並び順に合わせた。","プロジェクトの依存にある `npx markdownlint`（markdownlint-cli）は承認待ちで実行できなかった。個票には `npx markdownlint-cli2` と `npx prettier --check` を流し、どちらも通った。","変更ファイル: `openfisca-japan:tools/test_report/report.py`・`openfisca-japan:tools/test_report/test_report.py`・`openfisca-japan:tools/test_report/README.md`・`openfisca-japan:docs/test_note.md`、プロジェクト側は個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md`（作業 6 と 3 回目の対応結果）。","設計の判断: 見える文は見出しではなく引用のブロックにして、目次や見出しの並びを変えないようにした。人が書く説明の文には最後の機能の名前を書かず（機能が増えたときに古くならないように）、具体の名前は生成側の最初の文に任せた。"],"validations":[{"command":"python tools/test_report/report.py --write-test-note","status":"passed","summary":"docs/test_note.md の生成区間を生成し直した"},{"command":"python -m pytest tools/test_report","status":"passed","summary":"35 件が通った（追加 1 件を含む）"},{"command":"make test-report","status":"passed","summary":"1248 件、対象 153、未取得 0、未分類 0 件"},{"command":"npm run lint (openfisca-japan:dashboard)","status":"passed","summary":"eslint の指摘なし"},{"command":"npm run pretty:check (openfisca-japan:dashboard)","status":"passed","summary":"All matched files use Prettier code style"},{"command":"python -m flake8 tools/test_report/report.py tools/test_report/test_report.py","status":"requires_human","summary":"sandbox で承認待ちになり実行できなかった。specdojo-orchestrator が worktree で実行する必要がある"},{"command":"python -m ruff check tools/test_report","status":"requires_human","summary":"sandbox で承認待ちになり実行できなかった。specdojo-orchestrator が worktree で実行する必要がある"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md","status":"passed","summary":"個票が prettier の形式に合っている"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md","status":"passed","summary":"0 issues"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md","status":"requires_human","summary":"sandbox で承認待ちになり実行できなかった。同じファイルに markdownlint-cli2 を流し 0 issues。人が実行して確かめる必要がある"}]}
+</specdojo_executor_evidence>

@@ -78,7 +78,7 @@ specdojo:
 | 3   | `dev_note.md`・`index.md` から案内する                             | DEV  | done | -                                 |
 | 4   | 生成の食い違いを確かめる pytest を足し、検査を流す                 | DEV  | done | pytest 33 件                      |
 | 5   | 2 回目: 軸をアプリの機能にし、結論と保証していないことを書き直す   | DEV  | done | 7 機能・4 観点、pytest 34 件      |
-| 6   | 3 回目: 生成の区間の始まりと終わりを、プレビューでも見える文で示す | DEV  | open | -                                 |
+| 6   | 3 回目: 生成の区間の始まりと終わりを、プレビューでも見える文で示す | DEV  | done | 引用の文 2 つ、pytest 35 件       |
 
 ## 5. 対応結果
 
@@ -164,6 +164,23 @@ specdojo:
 - `dashboard` で `npm run lint`・`npm run pretty:check` が通る。
 - 上流の変えたファイルに登録簿の ID がないことを grep で確かめた。
 - 実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report` は、1 回目と同じく承認待ちで実行できなかった。specdojo-orchestrator が worktree で流す。
+
+### 3 回目の実施内容（2026-11-22、opus-executor）
+
+- `openfisca-japan:tools/test_report/report.py`: 生成の区間の最初にあった HTML のコメントを、プレビューでも見える引用のブロックに替えた。最初の文は `note_start` で作り、「ここから生成した区間（「品質の観点」から「<最後の機能>」の節まで）」、正本が `tools/test_report/viewpoints.yaml` であること、作り直すコマンド（`python tools/test_report/report.py --write-test-note`）、手で直さないことを書く。最後の機能の名前は生成のときに `features[-1]` から取るので、機能が増えてもずれない。区間の最後には `NOTE_FINISH`（「生成した区間はここまで。ここから下は人が書く。」）を出す。目印のコメント（`begin`・`end`）は残し、機械が区間を見つけるのは引き続きこれだけである。
+- 書き方は引用のブロック（`>` と太字）にした。HTML のコメントと違ってプレビューで見え、見出しや表と見分けやすい。また見出しにしないので、`index.md` の目次やページ内の見出しの並びを変えない。
+- `openfisca-japan:docs/test_note.md`: 「機能ごとに保証していること」の人が書く説明に、「この節のうち、「品質の観点」の見出しから最後の機能の見出しの節までが生成の区間」である旨の 1 文を足した。人が書く文には最後の機能の名前を書かず（機能が増えたときに人の文だけ古くならないように）、具体の名前は生成の最初の文に任せた。区間は `--write-test-note` で生成し直した。
+- `openfisca-japan:tools/test_report/test_report.py`: `test_test_note_region_shows_visible_start_and_finish` を足した。区間の最初と最後の行が見える文（`>` で始まる）であること、最初の文の「どこまで」が `features` の最後の機能の名前と一致し、その名前が区間の最後の見出しであること、正本・コマンド・「手で直さない」を含むこと、commit 済みの `docs/test_note.md` の区間でも最初と最後がその文であること、機能を足すと「どこまで」が新しい最後の機能に変わることを確かめる。生成し直して差が出ないことは既存の `test_test_note_region_matches_definitions` が引き続き確かめる。
+- `openfisca-japan:tools/test_report/README.md`: 「機能ごとの説明の文書」の節に、見える文の中身と、目印のコメントが機械のための区切りであることを足した。
+
+### 3 回目の検証
+
+- `python tools/test_report/report.py --write-test-note` で区間を生成し直した。
+- `python -m pytest tools/test_report`: 35 件が通る（2 回目の 34 件と追加 1 件）。
+- `make test-report`: 1,248 件・対象 153・未取得 0、未分類 0 件。
+- `dashboard` で `npm run lint`・`npm run pretty:check` が通る。
+- 上流の `docs/`・`tools/test_report/` に登録簿の ID がないことを grep で確かめた。
+- 実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report` は、承認待ちで実行できなかった。`setup.cfg` で E501 は無視されており、import の並びは既存の順に合わせた。specdojo-orchestrator が worktree で流す。
 
 ## 6. 関連ドキュメント
 
