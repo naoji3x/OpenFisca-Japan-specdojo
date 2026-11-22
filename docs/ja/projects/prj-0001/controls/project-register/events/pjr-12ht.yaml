@@ -83,3 +83,22 @@
       from: _TODO_
       to: "2026-11-30"
   previous_event_id: reg_e12698f72c5a4ffab32a0c47af1c18cd
+- v: 1
+  id: reg_1c198b110dfc4e29821f0d628d04901b
+  ts: "2026-11-22T07:24:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された差分を specdojo-orchestrator が完了条件に照らして確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: frontend.md を件数の集計と CSV の案内だけ（1,380 行 → 171 行）にし、詳細を tests・cells・transitions・representatives・coverage・targets の 6 つの CSV に分けた（OpenFisca-Japan b583aa6、feature/frontend-test-report）
+  previous_event_id: reg_90ddd0d4f88a4fb7860ac2e67071c031
