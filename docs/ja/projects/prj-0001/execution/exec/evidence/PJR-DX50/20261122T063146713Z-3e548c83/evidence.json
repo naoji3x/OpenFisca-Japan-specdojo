@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-DX50",
+  "run_id": "20261122T063146713Z-3e548c83",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T06:32:38.753Z",
+    "completed_at": "2026-11-22T06:35:41.051Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-dx50.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 6,
+    "summary": ".../project-register/pjr-dx50-frontend-test-note.md   | 19 ++++++++++++++++++-\n 1 file changed, 18 insertions(+), 1 deletion(-)\n[openfisca-japan]\ndocs/test_note.md                |  5 ++++-\n tools/test_report/README.md      |  2 +-\n tools/test_report/report.py      | 14 +++++++++++---\n tools/test_report/test_report.py | 25 +++++++++++++++++++++++++\n 4 files changed, 41 insertions(+), 5 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "docs/test_note.md の生成区間を生成し直した"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "35 件が通った（追加 1 件を含む）"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "1248 件、対象 153、未取得 0、未分類 0 件"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "eslint の指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "python -m flake8 tools/test_report/report.py tools/test_report/test_report.py",
+      "status": "requires_human",
+      "summary": "sandbox で承認待ちになり実行できなかった。specdojo-orchestrator が worktree で実行する必要がある"
+    },
+    {
+      "source": "executor",
+      "command": "python -m ruff check tools/test_report",
+      "status": "requires_human",
+      "summary": "sandbox で承認待ちになり実行できなかった。specdojo-orchestrator が worktree で実行する必要がある"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "passed",
+      "summary": "個票が prettier の形式に合っている"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "requires_human",
+      "summary": "sandbox で承認待ちになり実行できなかった。同じファイルに markdownlint-cli2 を流し 0 issues。人が実行して確かめる必要がある"
+    }
+  ],
+  "final_message": "3 回目の完了条件に対応した。report.py が生成区間の最初と最後に、プレビューでも見える引用の文を出す。最初の文は features の最後の機能から「どこまで」を作り、正本・作り直すコマンド・手で直さないことを含む。test_note.md の人が書く説明に区間の範囲の 1 文を足し、区間を生成し直した。pytest を 1 件足し（計 35 件が通る）、README も更新した。make test-report は未分類 0 件、dashboard の lint と pretty:check も通る。flake8 と ruff は承認待ちで実行できなかった。",
+  "completion_status": "complete",
+  "handoff": [
+    "実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report`（openfisca-japan の worktree で、承認待ちで実行できなかった）。specdojo-orchestrator が worktree で流してほしい。`setup.cfg` で E501 は無視されており、import は既存の並び順に合わせた。",
+    "プロジェクトの依存にある `npx markdownlint`（markdownlint-cli）は承認待ちで実行できなかった。個票には `npx markdownlint-cli2` と `npx prettier --check` を流し、どちらも通った。",
+    "変更ファイル: `openfisca-japan:tools/test_report/report.py`・`openfisca-japan:tools/test_report/test_report.py`・`openfisca-japan:tools/test_report/README.md`・`openfisca-japan:docs/test_note.md`、プロジェクト側は個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md`（作業 6 と 3 回目の対応結果）。",
+    "設計の判断: 見える文は見出しではなく引用のブロックにして、目次や見出しの並びを変えないようにした。人が書く説明の文には最後の機能の名前を書かず（機能が増えたときに古くならないように）、具体の名前は生成側の最初の文に任せた。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-DX50/20261122T063146713Z-3e548c83/executor.log",
+      "bytes": 6855,
+      "truncated": false
+    }
+  ]
+}
