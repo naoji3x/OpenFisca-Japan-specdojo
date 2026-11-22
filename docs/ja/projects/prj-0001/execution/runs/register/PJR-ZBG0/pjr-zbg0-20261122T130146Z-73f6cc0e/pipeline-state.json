@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ZBG0",
+  "run_id": "pjr-zbg0-20261122T130146Z-73f6cc0e",
+  "updated_at": "2026-11-22T13:06:45.085Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-22T13:03:00.825Z",
+      "completed_at": "2026-11-22T13:06:35.675Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZBG0/pjr-zbg0-20261122T130146Z-73f6cc0e/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-22T13:06:35.682Z",
+      "completed_at": "2026-11-22T13:06:45.033Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZBG0/pjr-zbg0-20261122T130146Z-73f6cc0e/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-22T13:06:45.085Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZBG0/pjr-zbg0-20261122T130146Z-73f6cc0e/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZBG0/pjr-zbg0-20261122T130146Z-73f6cc0e/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-test-report"
+  }
+}

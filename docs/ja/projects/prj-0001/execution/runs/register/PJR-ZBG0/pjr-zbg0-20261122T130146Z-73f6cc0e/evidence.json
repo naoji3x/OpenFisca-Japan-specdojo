@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ZBG0",
+  "run_id": "pjr-zbg0-20261122T130146Z-73f6cc0e",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T13:03:00.825Z",
+    "completed_at": "2026-11-22T13:06:35.318Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-zbg0.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../pjr-zbg0-test-report-maintenance-guide.md        | 20 +++++++++++++++-----\n 1 file changed, 15 insertions(+), 5 deletions(-)\n[openfisca-japan]\ndocs/dev_note.md            | 23 +++++++++++++++++++++++\n tools/test_report/README.md |  2 ++\n 2 files changed, 25 insertions(+)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md",
+      "status": "passed",
+      "summary": "Formatted with --write, then check passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md",
+      "status": "requires_human",
+      "summary": "Sandbox denied running markdownlint; a human or the runner should lint the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "requires_human",
+      "summary": "Sandbox denied running python in openfisca-japan; a human should run it (only Markdown changed)"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "requires_human",
+      "summary": "Sandbox denied running python; a human should confirm docs/frontend_test_note.md has no diff (the file and its generated region were not edited)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan dashboard; sandbox denied execution; no dashboard files changed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan dashboard; sandbox denied execution; no dashboard files changed"
+    }
+  ],
+  "final_message": "Added the subsection on what to fix in viewpoints.yaml when adding/renaming/removing tests to openfisca-japan:docs/dev_note.md (after the test/linter section) and a one-line pointer from openfisca-japan:tools/test_report/README.md. Facts were verified by reading README.md and report.py (`check_definitions`, `build_matrix`, `feature_lines`); differences from the ticket input are recorded in the ticket. Sandbox denied python/mkdir/markdownlint, so the tmp/ experiment and product validations could not be run.",
+  "completion_status": "complete",
+  "handoff": [
+    "`tmp/` での試しの実行（コピーした `viewpoints.yaml` で、古いパス・知らないタグがエラーで止まること）は sandbox で `python`・`mkdir` が許可されず、できなかった。`report.py` を読んで判断した。必要なら人が確かめる。",
+    "`openfisca-japan` で `python -m pytest tools/test_report` と、`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` に差が出ないこと、`dashboard` での `npm run lint`・`npm run pretty:check` を確かめる（executor の sandbox では実行できなかった。変えたのは `docs/dev_note.md` と `tools/test_report/README.md` の Markdown だけ）。",
+    "入力の事実との違い（文書には確かめた事実のほうを書いた）: `bindings` のない新しいファイルのテストは「未分類」に出る（状態機械の質問と E2E の端末は除く）。タグが対象の期待する条件に合わないときも「未分類」になる。`--write-tags` を忘れると `Tag definition drift` で止まる。`test_descriptions`・`features` の古いパスは `make test-report` ではなく `--write-test-note` で止まる。",
+    "案内は `frontend_test_note.md` ではなく `tools/test_report/README.md` の冒頭に置いた。理由: YAML を直す人が最初に開くのが README で、`frontend_test_note.md` は保証を読む人向けの公開文書だから。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZBG0/pjr-zbg0-20261122T130146Z-73f6cc0e/executor.log",
+      "bytes": 6769,
+      "truncated": false
+    }
+  ]
+}
