@@ -36,6 +36,7 @@ specdojo:
 - 統合先は `--integration-branch openfisca-japan=feature/frontend-test-report`。executor は opus-executor。担当は DEV、期限は 2026-11-30（naoji が決めた）。
 - 1 回目の run（2026-11-22、opus-executor、`b583aa6`）のあと、naoji の指摘: `frontend.md` の最初の「テストの構成」の表が長い。集計を最初に置き、表は折りたたみでよいのではないか。naoji の判断（2026-11-22）で、specdojo-orchestrator の推奨を採り、この項目を開き直して 2 回目の完了条件を足す。PJR-SYK3（`report.py`・README を触る）の後に流す。
 - 今の冒頭: 「テストの構成」の表（25 ファイル × 7 列。「確かめていること」「確かめていないこと」の 2 列は 1 行が長い）がいちばん上にあり、件数の「概要」はその後に来る。2 つの列は `docs/test_note.md` の表と同じ `test_descriptions` から作っている。
+- 2 回目の run（2026-11-22、`f330c8f`）のあと、naoji の質問: 集計の「状態機械の遷移」が「通過 0 / 330（判定不能 330）」になるのはなぜか。specdojo-orchestrator の確かめ: 遷移の通過は、`tools/test_report/trace.config.mjs` で unit を流したときだけ `tmp/test-report/transitions.trace.json` に記録され、README の「実行結果と網羅率の追加」の手順はふつうの設定で unit を流すため、記録がなく全部が判定不能になる。trace の設定で流すと、unit は同じ 1,087 件がすべて通り、集計は「通過 269 / 330（未通過 61・判定不能 0）」になった。naoji の判断（2026-11-22）: 3 回目の条件として、はじめから trace の設定で流す形にする。
 
 ## 3. 完了条件
 
@@ -55,14 +56,23 @@ specdojo:
 - pytest を、冒頭の集計・折りたたみ・列の変更に合わせて直し、すべて通る。CSV の行の集合と列は変えない（並びだけを変える）。README と `docs/test_note.md` の「レポートの読み方」を新しい形に合わせる。
 - 1 回目の完了条件と、PJR-SYK3 で足した形の検査は、引き続き満たす。`npm run lint`・`npm run pretty:check` が通る。上流のコードと文書に登録簿の ID を書かない。
 
+### 3 回目の完了条件（2026-11-22 に追加）
+
+- `openfisca-japan:tools/test_report/README.md` の「実行結果と網羅率の追加」の手順で、unit の結果を、はじめから trace の設定（`npm run test -- --config ../tools/test_report/trace.config.mjs --reporter=json --outputFile=../tmp/test-report/unit.results.json`）で取る形にする。「状態機械の分岐と通過の記録」の節は、同じコマンドを繰り返さず、手順への案内と、記録の仕組み（SHA-256 の一致など）の説明にする。
+- `report.py` が「未実行」や「判定不能」のときに出す再取得のコマンドも、unit は trace の設定のコマンドにする。
+- `docs/test_note.md` の「レポートの読み方」など、ほかに unit の結果の取り方を書いた箇所があれば合わせる（生成の区間は `--write-test-note` で作り直す）。
+- 手順のとおりに流すと、集計の「状態機械の遷移」の判定不能が 0 になることを確かめ、対応結果に数を書く。pytest がすべて通る。`dashboard/package.json` は変えない。
+- 1 回目と 2 回目の完了条件は、引き続き満たす。`npm run lint`・`npm run pretty:check` が通る。上流のコードと文書に登録簿の ID を書かない。
+
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当          | 状態 | メモ                                                                                                           |
-| --- | ------------------------------------------------------ | ------------- | ---- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | 詳細を種類ごとの CSV に出す                            | opus-executor | done | `cells.csv`・`transitions.csv`・`representatives.csv`・`coverage.csv`・`targets.csv` を `tests.csv` の隣に出す |
-| 2   | Markdown をサマリーと集計にする                        | opus-executor | done | `frontend.md` は 1,238 行から 167 行（網羅率の JSON なし）                                                     |
-| 3   | pytest と README・`test_note.md` を直す                | opus-executor | done | `python -m pytest tools/test_report` は 38 件成功                                                              |
-| 4   | 2 回目: 冒頭に集計を置き、テストの構成の表を折りたたむ | opus-executor | done | 冒頭の「集計」、`<details>` の折りたたみ、説明の 2 列の削除、CSV の行の順。pytest は 54 件成功                 |
+| No  | 作業                                                         | 担当          | 状態 | メモ                                                                                                           |
+| --- | ------------------------------------------------------------ | ------------- | ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | 詳細を種類ごとの CSV に出す                                  | opus-executor | done | `cells.csv`・`transitions.csv`・`representatives.csv`・`coverage.csv`・`targets.csv` を `tests.csv` の隣に出す |
+| 2   | Markdown をサマリーと集計にする                              | opus-executor | done | `frontend.md` は 1,238 行から 167 行（網羅率の JSON なし）                                                     |
+| 3   | pytest と README・`test_note.md` を直す                      | opus-executor | done | `python -m pytest tools/test_report` は 38 件成功                                                              |
+| 4   | 2 回目: 冒頭に集計を置き、テストの構成の表を折りたたむ       | opus-executor | done | 冒頭の「集計」、`<details>` の折りたたみ、説明の 2 列の削除、CSV の行の順。pytest は 54 件成功                 |
+| 5   | 3 回目: unit の結果をはじめから trace の設定で取る手順にする | DEV           | open | -                                                                                                              |
 
 ## 5. 対応結果
 
