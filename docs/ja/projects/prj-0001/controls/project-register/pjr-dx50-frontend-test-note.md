@@ -68,7 +68,7 @@ specdojo:
 | 2   | `test_note.md` を書き、生成の区間を差し込む                      | DEV  | done | 9 機能                            |
 | 3   | `dev_note.md`・`index.md` から案内する                           | DEV  | done | -                                 |
 | 4   | 生成の食い違いを確かめる pytest を足し、検査を流す               | DEV  | done | pytest 33 件                      |
-| 5   | 2 回目: 軸をアプリの機能にし、結論と保証していないことを書き直す | DEV  | open | -                                 |
+| 5   | 2 回目: 軸をアプリの機能にし、結論と保証していないことを書き直す | DEV  | done | 7 機能・4 観点、pytest 34 件      |
 
 ## 5. 対応結果
 
@@ -108,6 +108,52 @@ specdojo:
 ### 残課題
 
 - `docs/` は prettier の対象外（`dashboard` の `pretty` だけ）のため、生成の表は桁をそろえない。`docs/` に整形をかけると生成の区間と差が出て pytest が失敗するので、その場合は `--write-test-note` で戻す。
+
+### 2 回目の実施内容（2026-11-22、opus-executor）
+
+- `openfisca-japan:tools/test_report/viewpoints.yaml` の `features` をアプリの機能を軸に作り直し、品質の観点の `qualities`（`compatibility`・`a11y`・`visual`・`journey`）を足した。各機能は `name`・`guarantees`・`risks`・`files` を持つ。`files` の要素が文字列なら機能の振る舞いを確かめるファイル、`{file, qualities}` ならその機能についてどの観点を確かめるか（振る舞いも確かめるときは `behavior` を並べる）を示す。
+- `openfisca-japan:tools/test_report/report.py` の `feature_lines` を書き直した。生成の区間は、品質の観点の表、段階ごとの受け持ち、機能ごとの観点と層の表（機能 × 振る舞い・互換・a11y・見た目・通しの操作。ますは層、確かめていなければ「なし」）、機能ごとの結論 2 つ（保証していること・保証していないこと）と根拠のファイルの表（層・ファイル・観点・確かめていること・確かめていないこと）である。結論のない機能、知らない観点、`{file, qualities}` の形の誤りは生成エラーにした。
+- `openfisca-japan:docs/test_note.md` の人が書く部分を書き直した。冒頭に「機能と品質の観点」の節を置き、機能を「利用者が画面で使う、アプリの機能である。テストのファイルのまとまりではない」と定義し、7 機能の一覧と観点の分け方の理由を書いた。「保証していないこと・既知の制約」は冒頭に本番の危険の 6 項目の一覧を置き、項目ごとの根拠（ファイルと設定）、テストの作り方による制約の順にした。
+- `openfisca-japan:tools/test_report/test_report.py` に 1 件を足し（機能に結論があり、観点が機能と別の軸であること）、既存の 1 件を新しい形に合わせて直した（`behavior` と観点、結論の文の結合、知らない観点・結論のない機能のエラー）。
+- `openfisca-japan:tools/test_report/README.md`・`docs/dev_note.md`・`docs/index.md` の案内を新しい構成に合わせた（`index.md` に「機能と品質の観点」を足した）。
+
+### 2 回目の機能の分け方と理由
+
+案の 7 つ（トップと同意、質問（3 つの見積もりモード）、入力欄、計算の依頼、結果（給付・貸付・窓口）、共有、エラーの画面）をそのまま使い、足す・分ける・まとめることはしなかった。
+
+- 計算の依頼には、フロントエンドで困りごとから候補にする制度を選ぶこと（`components/calculate/calculate.test.tsx`）も含めた。結果の正しさの前提であり、契約テストがない危険がここに集まるため、結果とは分けた。
+- プライバシーポリシーの画面は `exclusions` で対象外の説明だけの画面なので、別の機能にせずトップと同意に含めた。
+- 1 つのファイルが複数の機能にまたがる場合は、それぞれの機能に置いた（`App.browser.test.tsx`・`uiCompatibility.browser.test.tsx`・`result.stories.tsx`・E2E・見た目の比較など）。
+
+### 品質の観点の示し方と理由
+
+互換・a11y・見た目・通しの操作は `qualities` に分け、機能ではない軸にした。示し方は、機能 × 観点の表を 1 つ（ますは層）と、根拠のファイルの表の「観点」の列の 2 段にした。観点ごとに表を分けると、同じ機能が 4 つの表に散らばり、機能ごとの空き（例: 共有の互換・見た目・通しの操作が「なし」、計算の依頼の a11y が「なし」）が読み取りにくくなるため、列にした。
+
+### 結論の文の置き場所と理由
+
+機能ごとの結論（保証していること・保証していないこと）は `features` の `guarantees`・`risks` を正本にして生成する。結論は機能単位の要約だけを書き、ファイルごとの説明は `test_descriptions` から引くので二重にならない。人が書く区間に置くと、`features` の根拠のファイルを変えたときに結論と表がずれても pytest で見つからないため、生成側に置いた。
+
+### 「保証していないこと」の根拠（2 回目）
+
+冒頭の一覧の 6 項目と根拠は次のとおりで、推測では書いていない。
+
+- 給付・貸付の金額と判定: `src/mocks/calculate/*.response.json` は手作り、`src/mocks/calculateFixtures.ts` のコメント（表示のための固定データで適格性の主張ではない）、結果のファイルの `does_not_verify`。計算は `openfisca_japan/tests` の YAML のテスト（`make test`）に任せる。
+- 本物の API との形の一致（契約テストなし）: `src/testSetup.ts` の `onUnhandledRequest: 'error'`、E2E と `e2e/visual/screens.spec.ts` の `page.route`、`hooks/calculate.test.tsx`・`state/convert.test.ts` の `does_not_verify`、`dev_note.md` の再記録の手順（人の確認）。
+- 地震被災者支援のモードの通し: `e2e/` の spec が 3 つだけであること、`DetailedCalculation.spec.ts` の `does_not_verify`。
+- 実機の端末と OS の IME: `questionTemplates.device.test.tsx`（jsdom で UA）と `does_not_verify`、`playwright.config.ts` の `devices` による模倣。
+- a11y の違反: `.storybook/preview.ts` の `a11y: { test: 'todo' }`。
+- 既知の不具合: `applicable.browser.test.tsx` の `it.fails` の 1 件。
+
+今後の課題の計画は、上流の文書に登録簿の ID を書かないため、`test_note.md` には書かないことにした。
+
+### 2 回目の検証
+
+- `python tools/test_report/report.py --write-test-note` で区間を生成した。
+- `make test-report`: 1,248 件・対象 153・未取得 0、未分類 0 件。
+- `python -m pytest tools/test_report`: 34 件が通る。
+- `dashboard` で `npm run lint`・`npm run pretty:check` が通る。
+- 上流の変えたファイルに登録簿の ID がないことを grep で確かめた。
+- 実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report` は、1 回目と同じく承認待ちで実行できなかった。specdojo-orchestrator が worktree で流す。
 
 ## 6. 関連ドキュメント
 
