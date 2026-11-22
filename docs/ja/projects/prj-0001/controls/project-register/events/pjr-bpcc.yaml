@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_17a2e72851554c8e8cf7cc2214a7e431
+  ts: "2026-11-22T04:04:56Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 区切り 2.5 で足したテストをレポートの観点で分類し、レポートの道具の説明を今の状態に合わせる
+    - field: description
+      from: ""
+      to: 区切り 6 の feature/frontend-test-report に develop を取り込んだあと、make test-report で未分類のテストが 233 件（区切り 2.5 の 10 ファイル）ある。分類と説明を足し、道具の README の切れたリンクと古い件数を直す
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-67TM"]'
+    - field: commit_type
+      from: ""
+      to: test
