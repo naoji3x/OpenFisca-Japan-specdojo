@@ -1,7 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1"
+  },
   "permissions": {
-    "allow": ["Edit(**)"],
+    "allow": [
+      "Edit(**)",
+      "Bash(npm run *)",
+      "Bash(npm test*)",
+      "Bash(npx vitest *)",
+      "Bash(npx playwright test *)",
+      "Bash(npx prettier *)",
+      "Bash(npx markdownlint-cli2 *)",
+      "Bash(npx eslint *)",
+      "Bash(npx tsc *)",
+      "Bash(make test-report*)",
+      "Bash(python -m pytest *)",
+      "Bash(python tools/test_report/report.py *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git grep *)",
+      "Bash(git rm *)"
+    ],
     "deny": [
       "Edit(node_modules/**)",
       "Edit(.specdojo/**)",
@@ -35,7 +57,9 @@
       "Bash(/usr/bin/gh *)",
       "Bash(/usr/local/bin/git push)",
       "Bash(/usr/local/bin/git push *)",
-      "Bash(/usr/local/bin/gh *)"
+      "Bash(/usr/local/bin/gh *)",
+      "Bash(curl *)",
+      "Bash(wget *)"
     ]
   }
 }
