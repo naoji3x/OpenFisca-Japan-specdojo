@@ -46,3 +46,19 @@ specdojo:
 ## 4. 進め方
 
 個票と plan の方針どおり、`frontend.md` は残して CSV を追加した。Markdown の出力は変えず、CSV は `csv.writer` で書き出す。Excel で文字化けしないよう UTF-8 with BOM を採用した。確認できた範囲では pytest と `make test-report` が通っている。lint 系の検査は承認が必要で未実行のため、worktree での実行を申し送りとした。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-SSBD` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                        | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | ---------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-SSBD` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-csv` | merged | not applicable | `cf569f3312e4183c873285acf56a53abac6adbe6` | 2026-11-22T06:48:38.167Z |
+
+<!-- markdownlint-enable MD013 -->

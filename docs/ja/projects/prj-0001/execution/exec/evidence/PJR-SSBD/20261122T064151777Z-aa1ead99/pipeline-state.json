@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-SSBD",
   "run_id": "20261122T064151777Z-aa1ead99",
-  "updated_at": "2026-11-22T06:48:32.835Z",
+  "updated_at": "2026-11-22T06:48:38.168Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,18 +21,22 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/exec/results/pjr-ssbd-20261122T064151Z-6e3f0a4d-result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "claude-reporter",
       "attempts": 2,
       "started_at": "2026-11-22T06:48:32.835Z",
-      "completed_at": null,
+      "completed_at": "2026-11-22T06:48:38.168Z",
       "artifact_ref": null,
       "repos": {
         "project": {
-          "status": "failed",
+          "status": "merged",
           "commit": null,
-          "merged_at": null,
-          "error": "git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside code span elements [Context: \"`; `\"]"
+          "merged_at": "2026-11-22T06:48:37.353Z"
+        },
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "cf569f3312e4183c873285acf56a53abac6adbe6",
+          "merged_at": "2026-11-22T06:48:37.351Z"
         }
       }
     }

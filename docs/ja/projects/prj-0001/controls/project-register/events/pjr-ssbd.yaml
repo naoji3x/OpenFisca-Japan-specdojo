@@ -99,3 +99,16 @@
       from: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
       to: "-"
   previous_event_id: reg_b85902a5198d4dd7a4c3afa33b461c73
+- v: 1
+  id: reg_1d7ce398f0164d70b5996deb27fd4421
+  ts: "2026-11-22T06:48:38Z"
+  action: review
+  actor: sonnet-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7438b003680e47c6b2419a4aa02c1970
