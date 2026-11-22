@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T04:43:18Z"
   due_on: "2026-11-30"
+  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
   derived_from:
     - PJR-67TM
   depends_on:
