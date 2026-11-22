@@ -170,3 +170,29 @@
       from: in-progress
       to: review
   previous_event_id: reg_d63954e49fd944469f0e75b5cdd7bb4d
+- v: 1
+  id: reg_507c3d68050d4bff809642570ba79756
+  ts: "2026-11-22T08:47:28Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_2644e622cf33448582b6884c0072a871
+- v: 1
+  id: reg_8248bb10cbbc454099a00aeb04d6b782
+  ts: "2026-11-22T09:08:36Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_507c3d68050d4bff809642570ba79756
