@@ -222,6 +222,54 @@ PJR-4NKN の最初の実行は、easy の振り分け先（gemma-executor、open
 | 見た目の回帰テスト                        | [[prj-0001:pjr-x4ps-frontend-visual-regression-upstream\|PJR-X4PS]]（上流に入れる）                                                                                                                                                                                                                                                                                                                                    | open | 区切り 2（#509）で期待値と CI が入ったため、残りがあるかを見直して close するか決める |
 | その他                                    | [[prj-0001:pjr-rytb-backend-dependency-conflicts\|PJR-RYTB]]（バックエンドの依存の食い違い）、[[prj-0001:pjr-0p7b-claude-executor-permissions\|PJR-0P7B]]（exec の Claude の executor の権限）                                                                                                                                                                                                                         | open | 区切りとは別に進める                                                                  |
 
+### 区切り 6 以降の段取り（2026-11-22、specdojo-orchestrator）
+
+naoji の希望（2026-11-22）: 区切り 6 の範囲をはっきりさせたうえで、React の最新化・Chakra UI の最新化・Recoil からの脱却まで進め、依存をすべて最新にし、CodeQL や Dependabot などのセキュリティの検査も入れる。この節は、そこまでの区切りの順番と、それぞれの前提・入る項目・完了の目安をまとめた案である。区切りの番号と中身は、前の区切りの結果を見て見直す。
+
+#### 区切り 6 の範囲
+
+区切り 6 は、テストのレポートの道具（PJR-67TM・DT1Q・F70A）と、区切り 2.5 のテストの分類（[[prj-0001:pjr-bpcc-frontend-test-report-classify\|PJR-BPCC]]）までとする。依存の更新や、テストの追加は入れない。`make test-report` で未分類が 0 件になり、`python -m pytest tools/test_report` が通ったら PR にする。
+
+#### 依存の今の版（2026-11-22、`feature/frontend-test-report` の `5adae63` で `npm outdated`）
+
+| まとまり                   | 今の版 → 最新                                                                                                                                                                                  | 扱う区切り                                                                             |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 状態管理                   | `recoil` 0.7.7（2024-02 から更新がなく、React 19 で動かない）                                                                                                                                  | 7                                                                                      |
+| React                      | `react`・`react-dom` 18.3.1 → 19.3.1、`@types/react`・`@types/react-dom` 18.3 → 19.3                                                                                                           | 8                                                                                      |
+| ルーター                   | `react-router-dom` 6.30.6 → 7.18.6                                                                                                                                                             | 8（React 19 と一緒に確かめる。分けるかは 8 の着手のときに決める）                      |
+| Chakra UI                  | `@chakra-ui/react` 2.10.10 → 3.38.0、`framer-motion` 11.18.2 → 14.14.0、`@chakra-ui/icons` 2.2.6（3 では別の仕組み）                                                                           | 9                                                                                      |
+| lint                       | `eslint`・`@eslint/js` 9.39.5 → 10（ESLint 9 は 2026-08-06 に保守が終わった）                                                                                                                  | 10                                                                                     |
+| 型・テストの道具の大きな版 | `typescript` 6.0.3 → 7.0.2、`msw` 2.15.0 → 3.0.7、`jsdom` 30.1.3 → 31.0.1、`@testing-library/jest-dom` 7.0.1 → 8.0.0、`pako` 2.1.0 → 3.0.3、`@types/node` 22 → 26、`prettier` 3.0.3 → 3.10.1   | 10                                                                                     |
+| 小さな版                   | `vite` 8.3.5 → 8.3.8、`vitest` まわり 5.0.5 → 5.1.1、`storybook` まわり 10.6.5 → 10.6.8、`@playwright/test`・`playwright` 1.64.1 → 1.65.1、`typescript-eslint`・`xstate`・`html-to-image` など | 10（`playwright` は見た目の期待値の Docker の image（`v1.64.1-noble`）と版をそろえる） |
+
+`npm audit` は 3 件（すべて moderate）。バックエンド（Python）の依存は [[prj-0001:pjr-rytb-backend-dependency-conflicts\|PJR-RYTB]] で別に扱い、この段取りには入れない。
+
+#### 区切りの順番
+
+| 区切り | 内容                         | 入る項目                                                                                                                                                                                                                                 | 前提                                                                  | 完了の目安                                                                                                 |
+| ------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 6      | テストのレポート             | PJR-67TM・DT1Q・F70A・BPCC                                                                                                                                                                                                               | 区切り 5（#513）の merge                                              | 上の「区切り 6 の範囲」                                                                                    |
+| 6.5    | 大きな更新の前のテスト       | [[prj-0001:pjr-xe4e-frontend-state-flow-blackbox-tests\|PJR-XE4E]]（状態に触れずに画面の操作だけで流れを確かめる）・[[prj-0001:pjr-t3w9-frontend-chakra-v3-readiness-tests\|PJR-T3W9]]（Chakra UI 3 に備えた部品の動きと見た目の期待値） | 区切り 6 の merge                                                     | 足したテストが今の実装で通り、`make test-report` で分類されている                                          |
+| 7      | Recoil からの脱却            | [[prj-0001:pjr-b1zq-frontend-recoil-to-jotai\|PJR-B1ZQ]]（React 標準の `useSyncExternalStore` による小さな入れ物）                                                                                                                       | XE4E                                                                  | `recoil` が依存から外れ、XE4E のテストが期待値を変えずに通る                                               |
+| 8      | React 19                     | [[prj-0001:pjr-6b0q-frontend-react19-upgrade\|PJR-6B0Q]]、React Router 7（起票する）                                                                                                                                                     | B1ZQ                                                                  | React 19 で、区切り 2.5・6.5 のテストと見た目の比較が期待値を変えずに通る                                  |
+| 9      | Chakra UI 3                  | [[prj-0001:pjr-erdk-frontend-chakra-ui-v3\|PJR-ERDK]]（`framer-motion` と `@chakra-ui/icons` を含む）                                                                                                                                    | T3W9、上流との相談                                                    | 見た目の差を意図した変更として撮り直し、PR でレビューしてもらう。a11y の検査の違反が増えない               |
+| 10     | 残りの依存をすべて最新にする | [[prj-0001:pjr-6kv3-frontend-eslint10-eslint-react\|PJR-6KV3]]（ESLint 10）、残りの大きな版と小さな版（起票する）                                                                                                                        | 区切り 9                                                              | `npm outdated` で、理由を書いて残すもののほかに古いものがない。`npm audit` の指摘が 0 件か、残す理由がある |
+| 11     | セキュリティの検査           | Dependabot、CodeQL（起票する）                                                                                                                                                                                                           | 区切り 10（Dependabot は、更新を終えてから入れると、PR が重ならない） | 上の 2 つが動き、最初の指摘に対処するか、残す理由を書いてある                                              |
+
+区切り 9（Chakra UI 3）を React 19 の前に行うか後に行うかは、ERDK の完了条件のとおり、着手のときに互換を確かめて決める。`@chakra-ui/react` 3.38.0 と `react-router-dom` 7.18.6 の peerDependencies は `react >=18` で、React 18 と 19 のどちらでも入る（2026-11-22 に `npm view` で確かめた）。今の案では、状態管理と React を先に済ませ、見た目が大きく変わる Chakra UI 3 を後に置いた。
+
+#### セキュリティの検査（区切り 11）の案
+
+- **Dependabot**: `.github/dependabot.yml` で、`dashboard` の npm、ルートの pip、GitHub Actions の更新を週に 1 回にする。版の更新の PR は、まとまり（`groups`）で数を抑える。脆弱性の通知（Dependabot alerts）と、セキュリティの更新の PR は、リポジトリの設定で有効にする。
+- **CodeQL**: GitHub の code scanning で、JavaScript・TypeScript（`dashboard`）、Python（`openfisca_japan`）、GitHub Actions を調べる。default setup にするか、`.github/workflows/codeql.yml` に置くかは、起票のときに上流と相談して決める。
+- **そのほかの候補**: `npm audit` を CI で流すか（失敗にするかは別に決める）、依存の審査（`dependency-review-action`）を PR に入れるか。起票のときに決める。
+- リポジトリの設定（alerts・code scanning・branch protection）の変更は上流の管理者が行う。workflow のファイルは保護された設定なので、executor は案を書き、反映は naoji の承認のもとで行う。
+
+#### 先に片付けること
+
+- [[prj-0001:pjr-0p7b-claude-executor-permissions\|PJR-0P7B]]（exec の Claude の executor が検査のコマンドを流し、個票を書けるようにする）: PJR-YWDR では、opus-executor がプロダクトの worktree で `rm`・`npm run` を承認待ちで実行できなかった。区切り 7 以降は依存の更新と検査が中心になるので、区切り 6.5 に入る前に直す。
+- 区切り 8・10 の新しい項目（React Router 7、残りの依存、Dependabot、CodeQL）は、前の区切りの merge のあとに起票する。今の版と互換は、起票のときに確かめ直す。
+
 ## 2. 背景・文脈
 
 - naoji の依頼（2026-11-10）: 区切り 2 の PR を準備するにあたり、Vite などの更新の現行保証をどう担保しているかを確かめたところ、区切りごとに何がどのテストで保証されているかを 1 か所に残しておく必要があると分かった。区切りごとに 1 つの note に追記する。
