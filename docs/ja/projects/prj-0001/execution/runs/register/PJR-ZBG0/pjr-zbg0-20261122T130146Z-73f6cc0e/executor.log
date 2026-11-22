@@ -1,0 +1,35 @@
+作業を終えました。最後に、実行できた検査をまとめて報告します。
+
+`docs/dev_note.md` に小節を足し、`tools/test_report/README.md` の冒頭から 1 行で案内しました。ただし、完了条件の検査（`pytest`・`--write-test-note` の差・`npm run lint`・`npm run pretty:check`）は sandbox で `python`・`mkdir`・`markdownlint` が許可されず、1 つも実行できていません。
+
+**変えたファイル**
+- `openfisca-japan:docs/dev_note.md`: 「テスト、linter実行」の直後に「テストを足すときに、テストのレポートの定義で直すこと」を足しました（約 22 行）。中身は次のとおりです。
+  - 作業ごと（既にあるファイルに足す・新しいファイル・新しい観点や条件・名前を変える／消す・機能ごとの文書に載せる）に、直すところと、直さないとエラーで止まるか「未分類」などに出るだけかを並べた表
+  - 確かめるコマンド（`--write-tags`・`--write-test-note`・`make test-report`・`pytest`）
+  - 上流の CI がレポートを流さないことの 1 文
+  - README の 3 つの節への案内
+- `openfisca-japan:tools/test_report/README.md`: 冒頭に案内を 1 行足しました。`viewpoints.yaml` を直す人が最初に開くのが README なので、`frontend_test_note.md`（公開の文書）ではなくこちらにしました。README の中身を見る pytest は別の節しか見ないので、この行では落ちません。
+- 個票: 作業内容の 2 行を `done` にし、対応結果を書きました。
+
+**入力の事実と違っていたところ**（`report.py` の `check_definitions`・`build_matrix`・`feature_lines` を読んで確かめ、文書には確かめたほうを書きました）
+- **新しいファイルで `bindings` がないとき**: 「説明のないファイル」に出るだけでなく、テストが「未分類」に出ます。ただし状態機械の質問と E2E の端末は、書かなくても結び付きます。
+- **既にあるファイルのとき**: タグが、結び付いた対象の期待する条件に合わない場合も「未分類」になります。Playwright のキーは `tag` です。
+- **`--write-tags` を流し忘れたとき**: YAML と `testReportTags.ts` の食い違いとして `make test-report` が止まります。
+- **古いパスのとき**: `test_descriptions`・`features` の古いパスは `make test-report` では調べず、`--write-test-note` で止まります。`bindings`・`classification_rules` の古いパスは `make test-report` で止まります。
+- 上流の CI がレポートを流さないことは入力のとおりでした（`.github` から参照なし）。
+
+古いパスや知らないタグでエラーになることは、`tmp/` で試して確かめられず、コードを読んで判断しました。個票にもそう書いてあります。
+
+**検査**
+- 実行できたのは、個票に対する `npx prettier`（整形して通過）だけです。
+- 人か runner が実行すること:
+  - `python -m pytest tools/test_report`
+  - `--write-test-note` で `docs/frontend_test_note.md` に差が出ないこと
+  - `dashboard` での `npm run lint`・`npm run pretty:check`
+  - 個票の markdownlint
+
+変えたのは Markdown だけで、テスト・アプリ・道具のコードと `frontend_test_note.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added the subsection on what to fix in viewpoints.yaml when adding/renaming/removing tests to openfisca-japan:docs/dev_note.md (after the test/linter section) and a one-line pointer from openfisca-japan:tools/test_report/README.md. Facts were verified by reading README.md and report.py (`check_definitions`, `build_matrix`, `feature_lines`); differences from the ticket input are recorded in the ticket. Sandbox denied python/mkdir/markdownlint, so the tmp/ experiment and product validations could not be run.","handoff":["`tmp/` での試しの実行（コピーした `viewpoints.yaml` で、古いパス・知らないタグがエラーで止まること）は sandbox で `python`・`mkdir` が許可されず、できなかった。`report.py` を読んで判断した。必要なら人が確かめる。","`openfisca-japan` で `python -m pytest tools/test_report` と、`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` に差が出ないこと、`dashboard` での `npm run lint`・`npm run pretty:check` を確かめる（executor の sandbox では実行できなかった。変えたのは `docs/dev_note.md` と `tools/test_report/README.md` の Markdown だけ）。","入力の事実との違い（文書には確かめた事実のほうを書いた）: `bindings` のない新しいファイルのテストは「未分類」に出る（状態機械の質問と E2E の端末は除く）。タグが対象の期待する条件に合わないときも「未分類」になる。`--write-tags` を忘れると `Tag definition drift` で止まる。`test_descriptions`・`features` の古いパスは `make test-report` ではなく `--write-test-note` で止まる。","案内は `frontend_test_note.md` ではなく `tools/test_report/README.md` の冒頭に置いた。理由: YAML を直す人が最初に開くのが README で、`frontend_test_note.md` は保証を読む人向けの公開文書だから。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md","status":"passed","summary":"Formatted with --write, then check passed"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-zbg0-test-report-maintenance-guide.md","status":"requires_human","summary":"Sandbox denied running markdownlint; a human or the runner should lint the ticket"},{"command":"python -m pytest tools/test_report","status":"requires_human","summary":"Sandbox denied running python in openfisca-japan; a human should run it (only Markdown changed)"},{"command":"python tools/test_report/report.py --write-test-note","status":"requires_human","summary":"Sandbox denied running python; a human should confirm docs/frontend_test_note.md has no diff (the file and its generated region were not edited)"},{"command":"npm run lint","status":"requires_human","summary":"Run in openfisca-japan dashboard; sandbox denied execution; no dashboard files changed"},{"command":"npm run pretty:check","status":"requires_human","summary":"Run in openfisca-japan dashboard; sandbox denied execution; no dashboard files changed"}]}
+</specdojo_executor_evidence>

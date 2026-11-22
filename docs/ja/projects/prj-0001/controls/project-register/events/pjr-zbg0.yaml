@@ -38,3 +38,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-7WPD"]'
+- v: 1
+  id: reg_f110bcceb7314230bb8cc757d1591ff9
+  ts: "2026-11-22T13:01:47Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_77eef1c918f84f919f75d60c6e3cd950
+- v: 1
+  id: reg_1f8e4c2c3a9041c9bda316b92be4470d
+  ts: "2026-11-22T13:06:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f110bcceb7314230bb8cc757d1591ff9

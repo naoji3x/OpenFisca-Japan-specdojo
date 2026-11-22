@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   registered_at: "2026-11-22T13:00:44Z"
@@ -45,14 +45,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ |
-| --- | ---------------------------------------- | ---- | ---- | ---- |
-| 1   | 直すところと直さないときの動きを確かめる | -    | open | -    |
-| 2   | `dev_note.md` に小節を書き、案内を足す   | -    | open | -    |
+| No  | 作業                                     | 担当 | 状態 | メモ                                                                                                                                                                       |
+| --- | ---------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 直すところと直さないときの動きを確かめる | -    | done | `README.md` と `report.py`（`check_definitions`・`build_matrix`・`feature_lines`）を読んで確かめた。`tmp/` での試しの実行は sandbox で `python` が許可されず、できなかった |
+| 2   | `dev_note.md` に小節を書き、案内を足す   | -    | done | `dev_note.md` に小節を足し、`tools/test_report/README.md` の冒頭から案内した                                                                                               |
 
 ## 5. 対応結果
 
--
+- `openfisca-japan:docs/dev_note.md` の「テスト、linter実行」の直後に「テストを足すときに、テストのレポートの定義で直すこと」の小節を足した（約 22 行）。作業ごとの直すところ・直さないときの動きの表、確かめるコマンド、上流の CI がレポートを流さないことの 1 文、README の 3 つの節への案内を書いた。
+- `openfisca-japan:tools/test_report/README.md` の冒頭に、この小節への 1 行の案内を足した。`frontend_test_note.md` ではなく README にした理由: `viewpoints.yaml` を直す人が最初に開くのが README で、`frontend_test_note.md` は公開の文書として、テストで何を保証しているかを読む人向けだから。`frontend_test_note.md` は変えていない。
+- 入力の事実と、読んで確かめた事実の違い（文書には確かめた事実のほうを書いた）:
+  - 既にあるファイル: タグも規則もないテストだけでなく、タグが、結び付いた対象の期待する条件に合わないテストも「未分類」になる（`build_matrix`）。Playwright のキーは `tag`（`{ tag: ['@input:empty'] }`）。
+  - 新しいファイル: `bindings` がないと、テストは対象に結び付かず「未分類」に出る（説明のないファイルとして挙がるのは `test_descriptions` がないとき）。状態機械の質問と E2E の端末は `bindings` に書かなくても結ぶ（README）。どちらもエラーにはならない。
+  - 新しい観点・条件: 知らないタグ（`Unknown test tags`）のほか、`--write-tags` を流し忘れると YAML と `testReportTags.ts` の食い違い（`Tag definition drift`）として `make test-report` が止まる。
+  - 名前を変える・消す: `bindings`・`classification_rules` の古いパスは `make test-report` が止まる（`Stale binding file`・`Stale classification file`）。`test_descriptions`・`features` の古いパスは `make test-report` では検査されず、`--write-test-note` が止まる（`Feature file missing` または `test_descriptions files without a feature`）。
+  - 機能ごとの文書: 生成し直さないと、生成の結果と commit 済みの文書を比べる `python -m pytest tools/test_report` が失敗する（README）。
+  - 上流の CI: `.github` に `test-report`・`test_report` を参照するものはなく、`Makefile` の `test-report` だけである。入力のとおり。
+- 古いパス・知らないタグでエラーで止まることは、`tmp/` にコピーした `viewpoints.yaml` での試しの実行ができず（sandbox で `python`・`mkdir` が許可されない）、`report.py` を読んで判断した。
+- `python -m pytest tools/test_report`、`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` に差が出ないこと、`dashboard` での `npm run lint`・`npm run pretty:check` は、同じ理由で実行できなかった。人か runner が実行して確かめる。変えたのは Markdown の 2 ファイルだけで、テスト・アプリ・道具のコードと `frontend_test_note.md` は変えていない。上流の文書に登録簿の ID と予定は書いていない。
 
 ## 6. 関連ドキュメント
 
