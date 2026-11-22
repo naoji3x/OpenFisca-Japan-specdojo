@@ -45,3 +45,19 @@ specdojo:
 ## 4. 進め方
 
 executor evidence の変更ファイル 2 件と executor の最終報告・handoff だけを根拠に、各ファイルでの変更内容を要約した。evidence にない内容は補わず、未実行の検証は executor の handoff に従って人による確認事項として扱った。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-ZBG0` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                             | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | --------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-ZBG0` | `openfisca-japan` | `feature/frontend-test-report` | `feature/test-report-maintenance-guide` | merged | not applicable | `6bdbad33a86162bd5e67525baf0f0619eae07448` | 2026-11-22T13:06:58.683Z |
+
+<!-- markdownlint-enable MD013 -->
