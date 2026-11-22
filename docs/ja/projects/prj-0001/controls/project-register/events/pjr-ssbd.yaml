@@ -54,3 +54,32 @@
       from: "-"
       to: '["PJR-DX50"]'
   previous_event_id: reg_9ff8372a9e5f4f51b7760e71f4d6816e
+- v: 1
+  id: reg_3849e877cd18467b94287366f5db06f8
+  ts: "2026-11-22T06:41:52Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a5df4bbbb5194674a4107a92e988f4ba
+- v: 1
+  id: reg_b85902a5198d4dd7a4c3afa33b461c73
+  ts: "2026-11-22T06:47:56Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
+  previous_event_id: reg_3849e877cd18467b94287366f5db06f8
