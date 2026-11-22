@@ -50,3 +50,19 @@ specdojo:
 ## 4. 進め方
 
 executor の evidence だけを根拠に、変更ファイルごとの内容と検証結果を整理した。スキーマを規則の唯一の置き場とし、`report.py` の検査がそれを直接読む構成になっている。検証は、pytest・`make test-report`・dashboard の lint と Prettier が成功し、markdownlint と flake8 が人手の実行待ちである。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-SYK3` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                           | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | ------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-SYK3` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-schema` | merged | not applicable | `10589dfd7aa0aa8c73a70b47c7a699fb29cff733` | 2026-11-22T07:44:42.851Z |
+
+<!-- markdownlint-enable MD013 -->
