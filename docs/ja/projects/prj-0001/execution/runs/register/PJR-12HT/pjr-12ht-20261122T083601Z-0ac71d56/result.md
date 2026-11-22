@@ -46,3 +46,19 @@ specdojo:
 ## 4. 進め方
 
 executor の evidence に基づき、unit の実行コマンドの定義元（README、`viewpoints.yaml`、`report.py` の案内）を `TRACE_RUN` に一本化し、pytest で一致を保証した。続けて手順どおりに `make test-report` を実行し、遷移の判定不能 330 件が解消して「通過 269 / 330」になることを確かめた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-12HT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                            | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | -------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-12HT` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-summary` | merged | not applicable | `1cd3cb785c768f43847ce18479fd1c1597122883` | 2026-11-22T08:42:50.988Z |
+
+<!-- markdownlint-enable MD013 -->
