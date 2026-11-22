@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -47,15 +47,28 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                           | 担当 | 状態 | メモ |
-| --- | ---------------------------------------------- | ---- | ---- | ---- |
-| 1   | README に構成の節を書き、YAML にコメントを足す | DEV  | open | -    |
-| 2   | JSON Schema を足し、modeline を書く            | DEV  | open | -    |
-| 3   | 依存なしの形の検査と pytest を足す             | DEV  | open | -    |
+| No  | 作業                                           | 担当 | 状態 | メモ                                                                                                                                            |
+| --- | ---------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | README に構成の節を書き、YAML にコメントを足す | DEV  | done | README に「`viewpoints.yaml` の構成」の節（13 キーの一覧表と小節）を足し、YAML の各トップレベルのキーの頭にコメントを書いた（値は変えていない） |
+| 2   | JSON Schema を足し、modeline を書く            | DEV  | done | `viewpoints.schema.json`（draft-07）を足し、YAML の 1 行目に modeline を書いた                                                                  |
+| 3   | 依存なしの形の検査と pytest を足す             | DEV  | done | `report.py` の `check_shape` がスキーマを読んで検査する。pytest を 15 件足した（38 → 53 件、すべて通る）                                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容（`openfisca-japan:feature/frontend-test-report` の上で、PJR-12HT の後）:
+  - `openfisca-japan:tools/test_report/viewpoints.schema.json` を足した。JSON Schema draft-07 で、13 個のキーとその下の項目の必須・型・`additionalProperties: false`・`description` を定めた。必須のトップレベルのキーは、`report.py` が `config[...]` で直接読む `version`・`viewpoints`・`stages`・`applicability`・`bindings` にした。`features` は `--write-test-note` のときだけ要るため任意とした。draft-07 は `$ref` の横のキーワードを無視するため、`description` を付ける項目は型をその場に書いた（VS Code の hover に説明が出るように）。
+  - `openfisca-japan:tools/test_report/viewpoints.yaml` の 1 行目に `# yaml-language-server: $schema=./viewpoints.schema.json` を書き、各トップレベルのキーの頭に役割のコメントを書いた。値は変えていない（コメントの行を足し、既存のコメントを分けただけ）。
+  - `openfisca-japan:tools/test_report/report.py` に `load_schema`・`shape_errors`・`check_shape` を足し、`main` で YAML を読んだ直後（`--write-tags`・`--write-test-note` の前）に呼ぶ。知らないキー・必須の項目の漏れ・型の誤り・空の文字列と配列を、`(root).stages[1]: unknown key 'comand'` のようなキーの道すじつきの `ValueError` で止める。依存は足していない。
+  - 規則の置き場所は「検査がスキーマを読む」を採った。理由: 規則が 1 か所だけになり、食い違いが起きない。突き合わせの pytest だと、規則を 2 か所に書いて比べることになる。スキーマに検査が扱えないキーワードを書くと、黙って無視せずに `load_schema` がエラーにする。pytest は、スキーマが使うキーワードが検査の扱うものに収まることを別の方法でも確かめる。
+  - `openfisca-japan:tools/test_report/README.md` に「`viewpoints.yaml` の構成」の節を足した。13 キーの表（必須・役割・効く出力）と、キーごとの小節（項目の必須・型、短い例、関係するキー）を書き、今の README と重なる使い方は既存の節への案内にした。
+  - `openfisca-japan:tools/test_report/test_report.py` に pytest を足した。正しい YAML が通ること、YAML のキー・スキーマ・README の小節・YAML のコメントがそろっていること、知らないキー・打ち間違い・必須の漏れ・型・空・`propertyNames`・`oneOf`・`enum` の 12 例がそれぞれキーの道すじつきで止まること、CLI が生成の前に止めること、検査が扱えないスキーマのキーワードをエラーにすること。
+- 検証: `python -m pytest tools/test_report` は 53 件すべて通る。`make test-report` は通る（1248 tests、153 targets、取得できない一覧 0）。`dashboard` で `npm run lint`・`npm run pretty:check` が通る。`npx prettier --check` は `viewpoints.schema.json` で通る。`docs/test_note.md` の生成した区間は、pytest（`test_test_note_region_matches_definitions`）で commit 済みの文書と一致する。
+- 出力が変わらないことの根拠: YAML の変更はコメントだけで、読み込んだ値は変わらない。`check_shape` は `config` を変えず、描画のコードは変えていない。変更の前と後の `make test-report` の出力の diff は、executor の sandbox で製品リポジトリの `git` とスクリプトのコピーの実行に承認が要ったため取っていない。
+- 残課題:
+  - _ASSUMPTION_: `bindings` の `tags` は `check_definitions` が確かめるが、`bindings_for` は使わず、今の YAML にもない。このためスキーマに含めず、知らないキーとして止める。使う予定があればスキーマに足す。
+  - `redhat.vscode-yaml` は `.devcontainer/devcontainer.json` の拡張にない。補完と誤りの表示を全員に出すなら、拡張に足すかを区切り 6 の PR で相談する（この項目では変えていない）。
+  - `jsonschema` の依存を足すかは、予定どおり区切り 6 の PR のレビューで相談する。足すなら、検査を `jsonschema` に置き換えるか、pytest で同じ結果になることを突き合わせる。
+  - `flake8`・`ruff check` は executor の sandbox で実行の承認が要り、走らせていない。PR の前に人が走らせる。`viewpoints.yaml` は前から Prettier の書式に合っていない（`dashboard` の `pretty:check` の範囲の外）。この項目では書式を変えていない。
 
 ## 6. 関連ドキュメント
 
