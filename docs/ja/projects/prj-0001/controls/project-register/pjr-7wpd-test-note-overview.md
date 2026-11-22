@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T11:36:46Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSI…"
   derived_from:
     - PJR-DX50
 ---
@@ -63,12 +64,12 @@ specdojo-orchestrator が 1 回目の統合（`openfisca-japan:47b9ec7`）のあ
 
 ## 4. 作業内容
 
-| No  | 作業                                                        | 担当 | 状態 | メモ                                                                                                                                           |
-| --- | ----------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `frontend_test_note.md` に改名し、参照をすべて直す          | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照） |
-| 2   | 層ごとの数を数え直し、数え方を決める                        | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                |
-| 3   | 全体の入口の `test_note.md` を書き、案内を足す              | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                            |
-| 4   | 数え方を Python に置き換え、外へのリンクを絶対の URL にする | DEV  | open | 2 回目                                                                                                                                         |
+| No  | 作業                                                        | 担当 | 状態 | メモ                                                                                                                                                                                                                    |
+| --- | ----------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `frontend_test_note.md` に改名し、参照をすべて直す          | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照）                                                                          |
+| 2   | 層ごとの数を数え直し、数え方を決める                        | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                                                                                         |
+| 3   | 全体の入口の `test_note.md` を書き、案内を足す              | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                                                                                                     |
+| 4   | 数え方を Python に置き換え、外へのリンクを絶対の URL にする | DEV  | open | 2 回目。文書の書き換えは済み。executor の環境では product リポジトリでのコマンドの実行（`python -`・`grep`・pytest）が承認待ちで止まり、Python のコマンドで数が一致するかと、残りの検証を流せていない（対応結果を参照） |
 
 ## 5. 対応結果
 
@@ -78,6 +79,14 @@ specdojo-orchestrator が 1 回目の統合（`openfisca-japan:47b9ec7`）のあ
 - バックエンドの数え方: `output:`・`input:` の行から次の 2 字下げ以下の行までをその区間とし、区間にあるキーのうち変数の定義の名前と完全に一致するものを数える。この環境で Python のスクリプトを流すと承認待ちになったため、`grep -P`（ugrep 7.8.4）・`tr`・`sort`・`comm` だけのコマンドにした。_ASSUMPTION_: GNU grep の `-P -z` でも同じ結果になる前提で書いた。GNU grep ではまだ流していない。数がずれたら、YAML を読む Python のコマンドに置き換える。
 - 検証: `python -m pytest tools/test_report`（56 件）と `tools/make_docs`（6 件）が通った。`python tools/test_report/report.py --write-test-note` のあと `docs/frontend_test_note.md` はバイト単位で変わらなかった。`make test-report` の出力の差は、案内の文の `docs/test_note.md` → `docs/frontend_test_note.md` の 2 行だけだった。`dashboard` で `npm run lint`・`npm run pretty:check` が通った。`markdownlint-cli2` は product リポジトリに入っていないため流していない。
 - 未確定: 新しい `test_note.md` から `tools/test_report/README.md` へは `../tools/test_report/README.md` の相対リンクにした。GitHub では開けるが、`docs/` だけを公開する Jekyll のページでは開けない（`docs/` の文書から `docs/` の外を指すリンクの前例がない）。見出しへのリンク（`#…`）は kramdown の GFM の規則（`（）`・`・` を除き、空白を `-` にする）で付けた。Jekyll を起動して確かめてはいない。
+
+### 2 回目の対応結果（2026-11-22）
+
+- 数え方: `openfisca-japan:docs/test_note.md` のバックエンドの `grep -P`・`tr`・`comm` のコマンドを、`python - <<'EOF'` のヒアドキュメント 1 つに置き換えた。PyYAML（`setup.py` の `dev` の依存の `PyYAML == 6.0`）で `openfisca_japan/tests/` の `*.yaml`・`*.yml`（`generated/` を含む）を読み、ファイル・ケース（一覧の要素。一覧でないファイルは 1 ケース）・`generated/` の数と、`class …(Variable)` の名前と `input`・`output` の値の入れ子を含むキーの完全一致で 3 つの区分を出す。数え方の説明の文も合わせて直した。ファイル・ケースの `grep` もこのコマンドにまとめたため、別のコマンドは消した。道具のファイルは足していない。
+- ほかのコマンド: 契約テストを探す `grep -rln "/spec\b\|SituationInput\|SituationOutput"` は、`\|` と `\b` が GNU の拡張の BRE で BSD grep では効かないため、POSIX の ERE だけの `grep -rlE '/spec([^A-Za-z0-9_]|$)|SituationInput|SituationOutput'` にした（`-n` は `-l` と一緒では意味がないため外した）。`python -m pytest … --collect-only -q` と `npx playwright test … --list` は grep の実装に依らないため変えていない。確かめ方は、各コマンドが使う正規表現の構文を、GNU grep 3.11 と POSIX の ERE の範囲に入るかで読み比べただけで、GNU grep で流してはいない。
+- リンク: `docs/test_note.md` の `../tools/test_report/README.md` の 2 か所を `https://github.com/project-inclusive/OpenFisca-Japan/blob/main/tools/test_report/README.md` にした。`docs/` の中のリンクは変えていない。
+- 未検証（人か runner が流す）: executor の環境では product リポジトリでのコマンドの実行が承認待ちで止まり、次を流せていない。`docs/test_note.md` の Python のコマンド（出力が `files 95`・`generated files 3`・`cases 1829`・`generated cases 319`・`variables 301`・`output 151`・`input only 80`・`not in tests 70` になるか）、契約テストの `grep -rlE`（何も出ないか）、`python -m pytest tools/test_report`、`python tools/test_report/report.py --write-test-note` のあとの `docs/frontend_test_note.md` の差、`dashboard` での `npm run lint`・`npm run pretty:check`。今回変えたのは `docs/test_note.md` だけで、`frontend_test_note.md`・道具・`dashboard` は変えていない。数がずれたら、Python のコマンドか文書の数を直す。
+- 消し忘れ: 確かめるために置いた `openfisca-japan:tmp/backend-count.sh` と `tmp/backend_count.py` が残っている（`tmp/` はコミットされない）。
 
 ## 6. 関連ドキュメント
 
