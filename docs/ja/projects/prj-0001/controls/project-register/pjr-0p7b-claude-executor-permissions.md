@@ -61,7 +61,7 @@ exec が Claude の executor に渡す .specdojo/claude/settings.edit.json は�
   - 残る危険: Claude には Codex のようなサンドボックス（ネットワークなし）がなく、`npm run *` と `python -m pytest *` は executor が書き換えたテストや道具のコードも実行する。検査を流すには避けられず、executor はもともとテストを編集できるため受け入れた。`package.json` は保護された設定なので、`npm run` で流れるスクリプトは executor が変えられない。
   - 理由: 設定は SpecDojo が配る雛形で、版を上げると上書きされるおそれがあり、ほかの利用者にも同じ問題が起きるので、SpecDojo の側にも要望する。要望の文案は specdojo-orchestrator の scratchpad の `specdojo-issue-3-claude-executor-bash.md`（naoji が上流の specdojo の todo に写す）。
 - 小さな worktree での確かめ（2026-11-22、haiku）: `cd <product> && npm run lint`・`python -m pytest`・`git rm`・`git status` が通り、`curl`・`rm`・`node -e` は拒まれた。`cd` のあとも project の worktree の個票を書け、project の `.specdojo/` の下とプロダクトの `package.json` の編集は拒まれ、プロダクトのテストのファイルは編集できた。
-- 未了: 完了条件の「Claude の executor で項目を 1 件流して確かめる」は、PJR-DX50 の run で確かめる。
+- 完了条件の「Claude の executor で項目を 1 件流して確かめる」は、PJR-DX50 の 3 回の run（2026-11-22、opus-executor）で確かめた。どの run のログにも承認待ち・拒否は 0 件で、executor が `make test-report`・`python -m pytest tools/test_report`・`npm run lint`・`npm run pretty:check` を自分で流し、project の worktree の個票の対応結果を自分で書いた。許可の一覧にない `flake8`・`ruff` だけが承認待ちになった（完了条件の外）。
 
 ## 6. 関連ドキュメント
 
