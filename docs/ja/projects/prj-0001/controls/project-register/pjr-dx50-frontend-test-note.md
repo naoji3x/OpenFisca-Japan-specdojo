@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dx50-frontend-test-note
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-22T04:43:16Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T06:41:34Z"
+  conclusion: docs/test_note.md を足し、アプリの機能を軸に、保証していることと保証していないことを viewpoints.yaml から生成するようにした。生成の区間はプレビューでも見える文で示す（OpenFisca-Japan 36f2c01・31812b8・78ce323・73ceecd、feature/frontend-test-report）
   derived_from:
     - PJR-67TM
   commit_type: docs

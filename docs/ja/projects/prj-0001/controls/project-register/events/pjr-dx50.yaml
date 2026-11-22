@@ -119,3 +119,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_cd9cbf51c203462f86c77df7ad4d6436
+- v: 1
+  id: reg_05b1fd4deb0245e6a92a59525c9788d9
+  ts: "2026-11-22T06:41:34Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回の run の成果物を specdojo-orchestrator が完了条件に照らして確かめ、naoji の確認を受けた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: docs/test_note.md を足し、アプリの機能を軸に、保証していることと保証していないことを viewpoints.yaml から生成するようにした。生成の区間はプレビューでも見える文で示す（OpenFisca-Japan 36f2c01・31812b8・78ce323・73ceecd、feature/frontend-test-report）
+  previous_event_id: reg_9e4cb895b77e4dcca6d687073cba7875
