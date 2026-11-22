@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-22T04:04:55Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: Classified the 233 untagged tests via `classification_rules` and `bindings` in `openfisca-japan:tools/test_report/viewpoints.yaml`. Added `file_cells` for `calculate.ts` …"
   derived_from:
     - PJR-67TM
   commit_type: test
@@ -52,17 +51,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                               | 担当 | 状態 | メモ |
-| --- | ---------------------------------- | ---- | ---- | ---- |
-| 1   | 未分類の 233 件を分類する          | DEV  | open | -    |
-| 2   | 10 ファイルの説明を足す            | DEV  | open | -    |
-| 3   | 見た目の比較の spec の扱いを決める | DEV  | open | -    |
-| 4   | 道具の README を直す               | DEV  | open | -    |
-| 5   | レポートと検査を流す               | DEV  | open | -    |
+| No  | 作業                               | 担当 | 状態 | メモ                  |
+| --- | ---------------------------------- | ---- | ---- | --------------------- |
+| 1   | 未分類の 233 件を分類する          | DEV  | done | executor              |
+| 2   | 10 ファイルの説明を足す            | DEV  | done | executor              |
+| 3   | 見た目の比較の spec の扱いを決める | DEV  | done | executor              |
+| 4   | 道具の README を直す               | DEV  | done | executor              |
+| 5   | レポートと検査を流す               | DEV  | done | specdojo-orchestrator |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 変えたのは `openfisca-japan:tools/test_report/viewpoints.yaml`（337 行の追加）と `openfisca-japan:tools/test_report/README.md`（8 行）だけ。テストのファイル、`dashboard/testReportTags.ts`、アプリのコードは変えていない。観点・条件は足していないので、`--write-tags` は流していない（executor の報告、2026-11-22）。
+- 分類: 10 ファイルの 233 件を、テストの宣言のタグではなく `classification_rules` と `bindings` で分類した。理由は、既存の 4 ファイル（質問状態・世帯変換・進捗・共有 URL）と同じ書き方で、テストの名前・手順・期待値を変えずに済むため。テンプレート文字列や文字列の結合で作る名前、`it.fails` の宣言は、構文でタグを読めないこともある。レポートはタグだけでは分類済みとせず、そのタグを期待する対象に結び付いたときに数えるので、ファイルごとに `bindings` も足した。英語の名前の部品は、名前の語（`age`・`money`・`child age`・`count` など）でテンプレートを絞った。`file_cells` に `calculate.ts` の `state:conversion` と、`applicable.tsx` の `display` の条件を足した。壊れた共有リンクのテストは、表示する `FormResponseError` の画面に結び付けた。
+- 説明: 10 ファイルと `e2e/visual/screens.spec.ts` の「確かめていること」「確かめていないこと」を `test_descriptions` に書いた。
+- 見た目の比較の spec: 表から外さず、説明を足して残した。`playwright.visual.config.ts` でだけ流れるので、通常の設定の一覧では 0 件が正しい。外すと、そのテストが見えなくなり、`report.py` とその pytest も変える必要がある（executor の判断）。
+- README: `dashboard/COVERAGE.md` へのリンクを、`docs/dev_note.md` の「テストの網羅率」への説明に直した。件数の例（919 件・939 件）は、数え直せなかったため、件数を書かない書き方にした。分類規則の節に、タグを付けずに足したテストの分類のしかたと、見た目の比較の spec の扱いを書き足した。
+- executor は、プロダクトの worktree での `make`・`python`・`node`・`npm` が承認待ちで流せず、project の worktree の個票の書き込みも拒まれた（PJR-0P7B の問題）。作業内容の表とこの対応結果は、executor の報告と、下の確かめをもとに specdojo-orchestrator が書いた。
+- specdojo-orchestrator が、naoji の承認のもと exec の worktree で検査を流した（2026-11-22）。`python tools/test_report/report.py` で 1,248 件・対象 153、「未分類のテスト」は 0 件、「説明なし」は 0 件、「理由のない空きのます」は 171 件から 123 件になった。`python -m pytest tools/test_report` は 30 件すべて通った。`dashboard` で `npm run lint`・`npm run pretty:check` が通り、`npm run test` は 1,087 件がすべて通り、`npm run test:ui` は 135 件が通って `it.fails` 1 件（PJR-93NG）が期待どおりに失敗した。
+- story の 2 ファイルは story に `name` がなく、export の名前から作る名前の空白の有無の両方に一致する規則にした（executor の報告）。上のレポートで未分類が 0 件なので、今の名前には一致している。
 
 ## 6. 関連ドキュメント
 

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BPCC",
+  "run_id": "20261122T040538449Z-3c56b921",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T04:06:32.077Z",
+    "completed_at": "2026-11-22T04:13:38.083Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-bpcc.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": "[openfisca-japan]\ntools/test_report/README.md       |   8 +-\n tools/test_report/viewpoints.yaml | 337 ++++++++++++++++++++++++++++++++++++++\n 2 files changed, 343 insertions(+), 2 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "Not run: the command needs approval in this sandbox. Expect 0 unclassified tests."
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "requires_human",
+      "summary": "Not run: the command needs approval in this sandbox. Expect all 12 tests, including `test_current_target_inventory_and_definition_consistency`, to pass."
+    },
+    {
+      "source": "executor",
+      "command": "cd dashboard && npm run lint && npm run pretty:check && npm run test && npm run test:ui",
+      "status": "requires_human",
+      "summary": "Not run: `npm run` needs approval in this sandbox. No test file was changed, so the counts (1,087 and 135 plus 1 `it.fails`) should stay the same."
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check tools/test_report/README.md tools/test_report/viewpoints.yaml",
+      "status": "requires_human",
+      "summary": "Not run: `npx` needs approval in this sandbox. The changed Markdown and YAML have not been format-checked."
+    }
+  ],
+  "final_message": "Classified the 233 untagged tests via `classification_rules` and `bindings` in `openfisca-japan:tools/test_report/viewpoints.yaml`. Added `file_cells` for `calculate.ts` and `applicable.tsx`, and `test_descriptions` for the 10 files and `e2e/visual/screens.spec.ts`. Fixed the README coverage link and the stale counts. No test files, `testReportTags.ts` or app code changed. Not complete: `make`, `python`, `node` and `npm` in the product worktree need approval, so no check could run, and writing the ticket in the project worktree was refused.",
+  "completion_status": "incomplete",
+  "handoff": [
+    "Ticket `docs/ja/projects/prj-0001/controls/project-register/pjr-bpcc-frontend-test-report-classify.md` could not be written (permission refused). Please put the following in section 4 and section 5 (対応結果). Section 4: rows 1-4 done, row 5 open (checks not yet run).",
+    "Changed files: `openfisca-japan:tools/test_report/viewpoints.yaml` (`bindings`, `file_cells`, `classification_rules`, `test_descriptions`) and `openfisca-japan:tools/test_report/README.md`. Test files, `dashboard/testReportTags.ts` and app code are unchanged. No viewpoint or condition was added, so `--write-tags` was not needed.",
+    "Why rules instead of tags, for all 10 files: same approach as the 4 existing files, and the test names, steps and expected values stay as they are. Some tests also cannot be tagged in the declaration because `source_index.mjs` cannot read their names: template-string names (`restores ${format} ...` in `resultShare.browser.test.tsx`, `does not link ... (${residence})` in `resultDetails.browser.test.tsx`), the string join `'restores $name with selection ' + selection` in `questionTemplates.device.test.tsx`, and the `it.fails` test in `applicable.browser.test.tsx`. Because `build_matrix` also needs a target binding with a matching expected condition, `bindings` were added for each file.",
+    "Targets per file: device and input browser tests -> the 4 numeric templates, chosen by English words in the names (`age` with lookbehinds that exclude `child age` and `derived age`, `money`, `child age` or `school year`, `count`). `calculate.test.tsx` -> `file:src/components/calculate/calculate.ts` (new `file_cells`: `state:conversion`). `applicable.browser.test.tsx` -> `applicable.tsx` (new `file_cells`: `display:present`, `absent`, `region`, `url`, `hiv`), plus `result:窓口` for the HIV and prefecture desk tests. `resultDetails.*` -> `result:給付`, `result:貸付`, `result:窓口`. `resultShare.*` -> `result.tsx`, legacy tests also to `share:legacy-object`, the corrupt link to `error:FormResponseError` (the page shows FormResponseError's text). `App.browser.test.tsx` -> `TermsModal.tsx` and `topPage.tsx` (consent), `route:/`, `route:/calculate*` and the 3 `mode:*` targets, `App.tsx`, `FormResponseError`, `NotFoundError`. `question.browser.test.tsx` -> `question.tsx`, plus `mode:*` for the save test.",
+    "Story names: `resultDetails.stories.tsx` and `resultShare.stories.tsx` do not set `name`, so the name in the list may be the export name (`CompactSimple`) or a spaced name (`Compact Simple`). The rules match both (`Compact ?Simple`). If tests remain unclassified, check these names first. The story descriptions list the automatic a11y check result under what is not verified, because `.storybook/preview.ts` sets `a11y: { test: 'todo' }`.",
+    "`e2e/visual/screens.spec.ts`: kept in the table and given a description instead of removed. It runs only under `playwright.visual.config.ts` (13 screens x desktop and mobile), so 0 in the normal E2E list is correct. Removing it would hide it and needs changes to `report.py` and its pytest.",
+    "README: the `dashboard/COVERAGE.md` link now refers to the `coverage-summary.json` written by `--coverage` and to \"テストの網羅率\" in `docs/dev_note.md`. The 919/939 examples were replaced by wording without counts, because the list could not be collected here. A paragraph on rule-based classification of the new files and on the visual spec was added to \"冒頭の構成と分類規則\".",
+    "Commands not run (approval required in this environment). Please run them in the `openfisca-japan` worktree: (1) `make test-report`: expect 0 unclassified tests. (2) `python -m pytest tools/test_report`: expect all 12 to pass. (3) `cd dashboard && npm run lint && npm run pretty:check && npm run test && npm run test:ui`: counts should stay at 1,087 and 135 plus 1 `it.fails`. (4) at the repository root, `npx prettier --check tools/test_report/README.md tools/test_report/viewpoints.yaml` (these files are outside dashboard's `pretty:check`). If (1) still lists tests, adjust the matching `classification_rules` or `bindings` regex for those names."
+  ],
+  "block_reason": "executor reported incomplete: Classified the 233 untagged tests via `classification_rules` and `bindings` in `openfisca-japan:tools/test_report/viewpoints.yaml`. Added `file_cells` for `calculate.ts` and `applicable.tsx`, and `test_descriptions` for the 10 files and `e2e/visual/screens.spec.ts`. Fixed the README coverage link and the stale counts. No test files, `testReportTags.ts` or app code changed. Not complete: `make`, `python`, `node` and `npm` in the product worktree need approval, so no check could run, and writing the ticket in the project worktree was refused.",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-BPCC/20261122T040538449Z-3c56b921/executor.log",
+      "bytes": 8264,
+      "truncated": false
+    }
+  ]
+}
