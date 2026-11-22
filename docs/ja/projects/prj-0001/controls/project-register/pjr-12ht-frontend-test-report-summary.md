@@ -72,7 +72,7 @@ specdojo:
 | 2   | Markdown をサマリーと集計にする                              | opus-executor | done | `frontend.md` は 1,238 行から 167 行（網羅率の JSON なし）                                                     |
 | 3   | pytest と README・`test_note.md` を直す                      | opus-executor | done | `python -m pytest tools/test_report` は 38 件成功                                                              |
 | 4   | 2 回目: 冒頭に集計を置き、テストの構成の表を折りたたむ       | opus-executor | done | 冒頭の「集計」、`<details>` の折りたたみ、説明の 2 列の削除、CSV の行の順。pytest は 54 件成功                 |
-| 5   | 3 回目: unit の結果をはじめから trace の設定で取る手順にする | DEV           | open | -                                                                                                              |
+| 5   | 3 回目: unit の結果をはじめから trace の設定で取る手順にする | opus-executor | done | 手順・`viewpoints.yaml` の unit の `run`・再取得の案内を同じコマンドにした。判定不能 0、pytest は 55 件成功    |
 
 ## 5. 対応結果
 
@@ -162,9 +162,25 @@ PJR-SYK3 の後の `feature/frontend-test-report` を基にした task worktree 
 - `make test-report`: 1,248 件、対象 153、未取得の一覧 0、未分類 0 件。`frontend.md` は 180 行（1 回目の 167 行から、冒頭の項目の表の 8 行と、折りたたみ・案内の行が増えた）。
 - `dashboard` で `npm run lint`・`npm run pretty:check`: 通った。
 
+### 3 回目の実施内容（2026-11-22）
+
+テストとアプリのコード、`dashboard/package.json` は変えていない。上流のコードと文書に登録簿の ID は書いていない。
+
+- `tools/test_report/README.md`: 「実行結果と網羅率の追加」の手順の unit の行を、`npm run test -- --config ../tools/test_report/trace.config.mjs --reporter=json --outputFile=../tmp/test-report/unit.results.json` にした。手順の前に、unit を trace の設定で流す理由（ふつうの設定では遷移がすべて「判定不能」になる）を 1 文足した。「状態機械の分岐と通過の記録」の節からコマンドのブロックを外し、手順への案内と、補助の設定が記録用のセットアップを足すだけであることの説明にした。SHA-256 の一致などの説明はそのまま残した。
+- `tools/test_report/viewpoints.yaml`: unit の段階の `run` を同じコマンドにした。テストが「未実行」のときに `frontend.md` に出す再取得のコマンドはこの `run` から作るので、unit は trace の設定のコマンドになる。
+- `tools/test_report/report.py`: 同じコマンドを定数 `TRACE_RUN` にし、遷移が「判定不能」（記録なし・版の不一致）のときに出す採取のコマンドを、これまでの `--config` だけのものから、unit の実行結果も同時に取る完全なコマンドにした。
+- `tools/test_report/test_report.py`: unit の段階の `run` が `TRACE_RUN` と一致すること、README の手順に `TRACE_RUN` があってふつうの設定の unit のコマンドがないこと、「状態機械の分岐と通過の記録」の節がコマンドを繰り返さずに手順へ案内することを確かめるテストを足した。版の不一致のときの案内に `TRACE_RUN` が出ることも確かめる。
+- `docs/test_note.md`: 生成の区間の外の「レポートの読み方」の「テストの状況・状態機械・網羅率」の項に、unit の結果は補助の設定で採ることを 1 文足した。生成の区間は変えていないので `--write-test-note` は不要（pytest の一致の検査も通る）。ほかにふつうの設定で unit の結果を取る手順を書いた箇所はなかった。README の `stages` の形の説明の例（`run: npm run test`）は形を示すための例なので変えていない。
+
+### 3 回目の検証
+
+- README の手順の unit の行（`dashboard` で上のコマンド）を流した: unit は 1,087 件がすべて成功し、`tmp/test-report/transitions.trace.json` が書かれた。続けて `make test-report` を流すと、冒頭の集計の「状態機械の遷移」は「通過 269 / 330（未通過 61・判定不能 0）」、後ろの節の表も分母 330・通過 269・未通過 61・判定不能 0 だった。1,248 件、対象 153、未取得の一覧 0、未分類 0 件。`frontend.md` は 178 行（ui・e2e は未実行、網羅率の JSON なし）。
+- `python -m pytest tools/test_report`: 55 件成功。
+- `dashboard` で `npm run lint`・`npm run pretty:check`: 通った。
+
 ### 残課題
 
-- `flake8`・`ruff check`（`make check-style`）は executor の sandbox で実行の許可が得られず、1 回目・2 回目とも実行していない。人が `make check-style` を実行して確かめる。
+- `flake8`・`ruff check`（`make check-style`）は executor の sandbox で実行の許可が得られず、1 回目から 3 回目まで実行していない。人が `make check-style` を実行して確かめる。
 - 網羅率の JSON がある状態の実データでの出力は、この環境に `dashboard/coverage` がなく確かめていない（pytest の小さな入力で、網羅率ありの冒頭の表・集計と CSV の一致を確かめた）。
 - `<details>` の開閉は、GitHub と VS Code のプレビューの実物では確かめていない（GitHub の Markdown が求める空行の置き方を pytest で確かめた）。人がプレビューで開閉を確かめる。
 
