@@ -10,7 +10,9 @@ specdojo:
   item_status: review
   priority: medium
   difficulty: medium
+  owner: DEV
   registered_at: "2026-11-22T07:06:45Z"
+  due_on: "2026-11-30"
   derived_from:
     - PJR-SSBD
   commit_type: feat

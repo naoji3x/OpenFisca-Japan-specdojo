@@ -67,3 +67,19 @@
       from: in-progress
       to: review
   previous_event_id: reg_bfad8df5b91c4f66894198ec48603b40
+- v: 1
+  id: reg_90ddd0d4f88a4fb7860ac2e67071c031
+  ts: "2026-11-22T07:24:32Z"
+  action: update
+  actor: naoji
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-11-30"
+  previous_event_id: reg_e12698f72c5a4ffab32a0c47af1c18cd
