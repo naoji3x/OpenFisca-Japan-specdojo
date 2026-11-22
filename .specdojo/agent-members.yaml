@@ -236,6 +236,7 @@ members:
     persona: execution-reporter
     scheduler_strategy: fifo
   - nickname: flash-executor
+    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
     display_name: Antigravity Flash Executor
     email: null
     roles: []
@@ -251,6 +252,7 @@ members:
     persona: task-executor
     scheduler_strategy: critical-first
   - nickname: flash-review-executor
+    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
     display_name: Antigravity Flash Review Executor
     email: null
     roles: []
@@ -266,6 +268,7 @@ members:
     persona: multi-viewpoint-reviewer
     scheduler_strategy: fifo
   - nickname: flash-reporter
+    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
     display_name: Antigravity Flash Reporter
     email: null
     roles: []
@@ -343,9 +346,3 @@ aliases:
     alias_of: gemma-review-executor
   - nickname: opencode-reporter
     alias_of: gemma-reporter
-  - nickname: agy-executor
-    alias_of: flash-executor
-  - nickname: agy-review-executor
-    alias_of: flash-review-executor
-  - nickname: agy-reporter
-    alias_of: flash-reporter
