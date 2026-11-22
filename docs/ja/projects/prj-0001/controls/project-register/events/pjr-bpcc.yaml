@@ -41,3 +41,16 @@
     - field: commit_type
       from: ""
       to: test
+- v: 1
+  id: reg_8a2b2c8d06504ba8b2a80b6c31101019
+  ts: "2026-11-22T04:05:39Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_17a2e72851554c8e8cf7cc2214a7e431
