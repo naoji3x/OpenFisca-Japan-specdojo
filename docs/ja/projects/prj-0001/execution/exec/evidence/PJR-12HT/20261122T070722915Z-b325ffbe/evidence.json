@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-12HT",
+  "run_id": "20261122T070722915Z-b325ffbe",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T07:08:48.311Z",
+    "completed_at": "2026-11-22T07:21:02.375Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-12ht.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 6,
+    "summary": ".../pjr-12ht-frontend-test-report-summary.md       | 69 ++++++++++++++++++++--\n 1 file changed, 63 insertions(+), 6 deletions(-)\n[openfisca-japan]\ndocs/test_note.md                |  12 +-\n tools/test_report/README.md      | 110 +++++++++++++--\n tools/test_report/report.py      | 293 ++++++++++++++++++++++++++++++---------\n tools/test_report/test_report.py | 165 ++++++++++++++++++++--\n 4 files changed, 480 insertions(+), 100 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report (openfisca-japan)",
+      "status": "passed",
+      "summary": "38 passed"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan)",
+      "status": "passed",
+      "summary": "1248 tests, 153 targets, 0 unavailable lists, 0 unclassified; frontend.md 167 lines; 6 CSVs written"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan dashboard)",
+      "status": "passed",
+      "summary": "eslint src passed with no output"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style (openfisca-japan: flake8 / ruff check)",
+      "status": "requires_human",
+      "summary": "Sandbox did not permit running flake8/ruff; a human should run make check-style on tools/test_report"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md",
+      "status": "passed",
+      "summary": "Formatted; prettier --check passes"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md",
+      "status": "requires_human",
+      "summary": "Sandbox did not permit running markdownlint; a human or the pre-commit hook should run it"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Project repository test script is the npm init placeholder",
+      "reason": "package.json test script is the npm init placeholder (echo \"Error: no test specified\" && exit 1)"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "prj-0001 has no catalog_path",
+      "reason": "The prj-0001 entry in .specdojo/specdojo.config.json sets no catalog_path"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo register build",
+      "status": "not_applicable",
+      "summary": "pjr-index.md not changed",
+      "reason": "Only the ticket file was edited; pjr-index.md is unchanged"
+    }
+  ],
+  "final_message": "`frontend.md` now holds only the summary and counts (1,238 to 167 lines on the same test list). Details go to `cells.csv`, `transitions.csv`, `representatives.csv`, `coverage.csv` and `targets.csv`, written next to `tests.csv` with the same encoding. pytest checks that each CSV's columns, row counts and gap/state counts match the Markdown. README and the `test_note.md` reading section were updated. `python -m pytest tools/test_report` passes (38) and `make test-report` keeps 0 unclassified. `npm run lint` and `npm run pretty:check` pass in dashboard. Not run (sandbox denied permission): `make check-style` and markdownlint on the ticket.",
+  "completion_status": "complete",
+  "handoff": [
+    "The executor sandbox did not permit flake8 / `ruff check` (`make check-style`) in openfisca-japan. A human should run `make check-style` on `tools/test_report/report.py` and `tools/test_report/test_report.py`.",
+    "The sandbox did not permit markdownlint (`npx markdownlint` or `node tools/specdojo-pre-commit.mjs markdownlint`) on the ticket `pjr-12ht-frontend-test-report-summary.md`. Prettier check passed. A human or the pre-commit hook should confirm markdownlint.",
+    "Target extraction went to CSV (`targets.csv`): one row per target, 153 rows, easier to filter by `抽出` / `グループ`. The Markdown keeps per-group counts. Representative answers were split into `representatives.csv`. File names, column names and column order are in `tools/test_report/README.md` and the ticket's results section.",
+    "This environment has no `dashboard/coverage`, so the real coverage output (`coverage.csv` and the Markdown coverage totals) was not checked on actual data. Only pytest's small inputs cover it. Check it once coverage JSON has been collected.",
+    "`frontend.md` is 167 lines, slightly above the 100–150 estimate, because of the count tables by viewpoint and by target group. With coverage JSON present it grows by about 4 lines.",
+    "Scratch files `openfisca-japan:tmp/new_render.py` and `openfisca-japan:tmp/splice.py` remain because deleting them needed approval. `tmp/` is excluded from commits."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-12HT/20261122T070722915Z-b325ffbe/executor.log",
+      "bytes": 7429,
+      "truncated": false
+    }
+  ]
+}
