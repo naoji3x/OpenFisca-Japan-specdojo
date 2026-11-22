@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-22T04:04:55Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Classified the 233 untagged tests via `classification_rules` and `bindings` in `openfisca-japan:tools/test_report/viewpoints.yaml`. Added `file_cells` for `calculate.ts` …"
   derived_from:
     - PJR-67TM
   commit_type: test
