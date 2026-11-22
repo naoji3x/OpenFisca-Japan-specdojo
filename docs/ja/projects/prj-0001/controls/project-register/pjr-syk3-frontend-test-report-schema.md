@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-syk3-frontend-test-report-schema
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T07:11:00Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T07:52:01Z"
+  conclusion: viewpoints.yaml の構成の説明（README とキーごとのコメント）と JSON Schema（modeline つき）を足し、依存なしの形の検査を入れた。出力は変わらない（OpenFisca-Japan 10589df、feature/frontend-test-report）
   derived_from:
     - PJR-12HT
   depends_on:

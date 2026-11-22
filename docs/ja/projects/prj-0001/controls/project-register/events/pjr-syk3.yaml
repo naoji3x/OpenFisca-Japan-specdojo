@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_511ca077c1b249ddaee97356e9473d18
+- v: 1
+  id: reg_8eef9c96cda94f139585f33fa7090bf4
+  ts: "2026-11-22T07:52:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された差分を specdojo-orchestrator が完了条件に照らして確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: viewpoints.yaml の構成の説明（README とキーごとのコメント）と JSON Schema（modeline つき）を足し、依存なしの形の検査を入れた。出力は変わらない（OpenFisca-Japan 10589df、feature/frontend-test-report）
+  previous_event_id: reg_7f593712b9f6400a85925f58d10ba8a1
