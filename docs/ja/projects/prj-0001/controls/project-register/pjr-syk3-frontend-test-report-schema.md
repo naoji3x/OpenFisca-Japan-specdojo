@@ -70,6 +70,12 @@ specdojo:
   - `jsonschema` の依存を足すかは、予定どおり区切り 6 の PR のレビューで相談する。足すなら、検査を `jsonschema` に置き換えるか、pytest で同じ結果になることを突き合わせる。
   - `flake8`・`ruff check` は executor の sandbox で実行の承認が要り、走らせていない。PR の前に人が走らせる。`viewpoints.yaml` は前から Prettier の書式に合っていない（`dashboard` の `pretty:check` の範囲の外）。この項目では書式を変えていない。
 
+### specdojo-orchestrator の確かめ（2026-11-22）
+
+- 統合したあとの `openfisca-japan:feature/frontend-test-report`（`10589df`）で、`python -m pytest tools/test_report`（53 件）が通り、`dashboard` の `npm run lint`・`npm run pretty:check` が通った。`viewpoints.yaml` に知らないキー（`bogus_key`）を足すと、`report.py` が「(root): unknown key 'bogus_key'」で止まった。上流のコードと文書に登録簿の ID はない。
+- 出力が変わらないこと: 変更の前（`b583aa6`）と後の `report.py` に、同じ一覧・結果・網羅率を与えて作り直し、`frontend.md` と 6 つの CSV がすべて一致した。一覧を取り直すと `tests.csv` の行の並びが変わる（同じ版で 2 回取っても変わる）が、行の集合は同じで、この項目より前からある性質である。
+- naoji の判断（2026-11-22、PJR-XBTJ の案 A）: `jsonschema` は区切り 6.6 の PJR-XBTJ で `setup.py` の `dev` に足す。そのあと、この項目で足した依存なしの形の検査を、`viewpoints.schema.json` を使う検査に置き換えられる（別に起票する）。
+
 ## 6. 関連ドキュメント
 
 - 由来・先行: [[prj-0001:pjr-12ht-frontend-test-report-summary|PJR-12HT]]
