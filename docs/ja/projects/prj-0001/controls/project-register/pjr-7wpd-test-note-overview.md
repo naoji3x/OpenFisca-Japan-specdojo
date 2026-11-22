@@ -27,22 +27,45 @@ specdojo:
 
 <!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
 
--
+- naoji の指摘（2026-11-22）: `docs/test_note.md` はフロントエンドのテストを書いているので `frontend_test_note.md` にしたほうがよい。`test_note.md` にはバックエンドと契約テストも含め、全部のテストを網羅した記載が要る。さらに、バックエンドがどこまで実装されていて何が残りか、契約テストの何が残っているかなど、現状と今後を書く。
+- naoji の判断（2026-11-22）: specdojo-orchestrator の推奨を採る。区切り 6 で改名し、全体の入口として `test_note.md` を新しく置く。「今後」は予定や期限ではなく、残っていること（事実としての空き）として書く。バックエンドの数は、数え方のコマンドと時点を添えて手で書き、変数ごとの一覧の道具化と、何を保証しているかの中身は PJR-GE4R に分ける。担当は DEV、期限は 2026-11-30、難しさは medium。
+- 今の状態（2026-11-22、`openfisca-japan:feature/frontend-test-report` の `4ae1587`、specdojo-orchestrator が確かめた）:
+  - `test_note` を参照するファイルは、`openfisca-japan:docs/dev_note.md`・`docs/index.md`・`tools/test_report/README.md`・`report.py`（`--test-note` の既定のパスと `frontend.md` の案内の文）・`test_report.py`・`viewpoints.schema.json`・`viewpoints.yaml`（`git grep -l test_note`）。
+  - バックエンド: `openfisca-japan:openfisca_japan/tests/` に YAML（`*.yaml`・`*.yml`）のテストが 95 ファイルある（`generated/` を含む）。`make test`（`openfisca test`）で流れ、CI は `.github/workflows/test_backend.yml`（`make build`・`make check-style`・`make test`・`make check-docs`）。`openfisca_japan/variables/` の `class …(Variable)` は 301 個で、テストの YAML に名前が出てくるのは 234 個（名前の部分一致による粗い数え方。入力に使うだけのものも数えている）。`docs/dev_note.md` に流し方はあるが、何を保証しているかの記載はない。
+  - フロントエンド: 単体 1,087・コンポーネント 136・E2E 25 の 1,248 件。CI は `.github/workflows/test_frontend.yml`。保証の中身は今の `docs/test_note.md`。
+  - 道具: `tools/make_docs/test_make_docs.py` と `tools/test_report/test_report.py`（56 件）の pytest がある。`Makefile` と CI に `pytest` はない。
+  - 契約テスト（フロントエンドが送る世帯の JSON・モックの応答と、本物の API・`/spec` の突き合わせ）はない。今の `docs/test_note.md` の「保証していないこと」に「ない」と書いてある。
+- 統合先は `--integration-branch openfisca-japan=feature/frontend-test-report`。
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `openfisca-japan:docs/test_note.md` を `docs/frontend_test_note.md` に `git mv` で改名する。中身（生成した区間を含む）は名前とリンクの変更のほかは変えない。
+- 改名に合わせて、参照するところをすべて直す: `tools/test_report/report.py`（`--test-note` の既定のパス、`frontend.md` の案内の文、エラーの文）、`test_report.py`、`README.md`、`viewpoints.yaml` の注釈、`viewpoints.schema.json` の `description`、`docs/index.md`、`docs/dev_note.md`。`git grep -n "test_note"` の結果が、新しい `docs/test_note.md` を指すものと `frontend_test_note` だけになる。
+- 全体の入口として新しい `openfisca-japan:docs/test_note.md` を置く。層はバックエンド（制度の計算）・フロントエンド・道具・契約テストの 4 つとし、層ごとに次を書く。
+  - 何があるか（置き場所・テストの形式）
+  - どこまでか（数。数は数え方のコマンドと「何年何月何日の時点」を添えて手で書く。バックエンドは、変数の定義の数と、テストの YAML の `output` で確かめている変数の数を正しく数え直し、入力に使うだけのものと分ける。数え方は executor が決め、コマンドを文書に書く）
+  - 流し方と CI（どの workflow のどの段で流れるか。CI で流れないものは流れないと書く）
+  - 残っていること（事実としての空き。例: 保証の中身の記載がない、`output` で確かめていない変数がある、契約テストがない）
+  - 詳しい文書へのリンク（フロントエンドは `frontend_test_note.md`、流し方は `dev_note.md`、道具は `tools/test_report/README.md`）
+- 契約テストの節には、契約テストがまだないことと、残っている突き合わせ（フロントエンドが送る世帯の JSON と API、モックの応答の形と `/spec` の `SituationInput`・`SituationOutput`、フロントエンドが使う変数の名前と制度の定義）を書く。
+- 予定・期限・区切り・登録簿の ID は、上流の文書とコードに書かない。事実を確かめられない箇所は推測で埋めず、個票の対応結果に挙げる。
+- `docs/index.md` から新しい `test_note.md` と `frontend_test_note.md` の両方へ案内し、`docs/dev_note.md` のテストの節からも新しい `test_note.md` へ案内する。Jekyll のページとして見出しのリンク（`#…`）が切れない。
+- `python -m pytest tools/test_report` がすべて通る。`python tools/test_report/report.py --write-test-note` で作り直しても `docs/frontend_test_note.md` に差が出ない。`make test-report` の出力は、案内の文のパスのほかは変わらない。`npx markdownlint-cli2` を使えるなら、足した文書で通す。`dashboard` で `npm run lint`・`npm run pretty:check` が通る。依存は足さない。テストとアプリのコードは変えない。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                               | 担当 | 状態 | メモ |
+| --- | -------------------------------------------------- | ---- | ---- | ---- |
+| 1   | `frontend_test_note.md` に改名し、参照をすべて直す | DEV  | open | -    |
+| 2   | 層ごとの数を数え直し、数え方を決める               | DEV  | open | -    |
+| 3   | 全体の入口の `test_note.md` を書き、案内を足す     | DEV  | open | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+-
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-dx50-frontend-test-note|PJR-DX50]]（今の `docs/test_note.md` を作った）
+- 後続: [[prj-0001:pjr-ge4r-backend-test-note|PJR-GE4R]]（バックエンドの変数ごとの一覧の道具化と、保証の中身）、[[prj-0001:pjr-xbtj-frontend-backend-contract-tests|PJR-XBTJ]]（契約テストを足したら `test_note.md` の節を直す）
+- 区切り: [[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8]]（区切り 6）
