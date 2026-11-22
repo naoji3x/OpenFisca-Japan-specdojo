@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_41fb868036274a8d847cd6bed0231c60
+  ts: "2026-11-22T07:11:01Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストのレポートの定義の YAML に、構成の説明とスキーマを足す
+    - field: description
+      from: ""
+      to: viewpoints.yaml のキーごとの説明を README と YAML のコメントに書き、JSON Schema で編集のときに補完と誤りを出し、依存を足さない小さな検査で知らないキーと必須の項目の漏れを止める
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-12HT"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-12HT"]'
+    - field: commit_type
+      from: ""
+      to: feat
