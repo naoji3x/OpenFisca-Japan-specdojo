@@ -1,0 +1,34 @@
+I added `openfisca-japan:docs/test_note.md`. Its "機能ごとに保証していること" section is a generated table built from `viewpoints.yaml`, so the descriptions are written in one place only. `make test-report`, pytest, `npm run lint` and `npm run pretty:check` all pass. flake8, ruff and markdownlint did not run because the sandbox asked for approval each time.
+
+**What changed**
+- **`docs/test_note.md` (new):** covers the five sections from the ticket (層と役割, 機能ごとの表, 保証していないこと, レポートの読み方, 流し方), plus a short 方針 section. It is written in である調. 流し方 only links to `dev_note.md`. Every point in 保証していないこと comes from a source:
+  - the E2E mocks (`page.route`)
+  - `onUnhandledRequest: 'error'`
+  - `retries: 0` and `testIgnore`
+  - `a11y: { test: 'todo' }`
+  - the `it.fails` known failure
+  - `exclusions`
+  - `dev_note.md` (no coverage threshold; the mock data is hand-made)
+- **`tools/test_report/viewpoints.yaml`:** a new `features` list holds only feature names and test file lists. The descriptions still come from `test_descriptions`, so nothing is written twice.
+- **`tools/test_report/report.py`:** new `--write-test-note` option. It rewrites only the text between the two marker comments: the `responsibilities` table and one table per feature (層, ファイル, 確かめていること, 確かめていないこと). Generation fails if a described test file has no feature, a feature lists a file with no description, a file doesn't exist, or a marker is missing.
+- **`tools/test_report/test_report.py`:** 3 new tests. One regenerates the note and fails if it differs from the committed file. The others check that every described file appears in the tables, and that text outside the markers stays unchanged.
+- **README, `dev_note.md`, `index.md`:** the README and `test_note.md` now give the generation command. `dev_note.md` and `index.md` link to the new page.
+- **Ticket:** I updated the work table and results section. I did not touch the status fields or the result file.
+
+**How I split the features:** nine groups by what the user does on screen:
+- 質問の流れと回答の保存
+- 入力欄
+- 計算の送信
+- 結果と窓口
+- 共有
+- 画面の移動・同意とエラーの画面
+
+The other three cover conditions outside the screen: 画面幅と端末（互換）, 通しの操作 and 見た目. Grouping by viewpoint instead would have repeated the same files in many tables. One file, `questionTemplates.device.test.tsx`, appears under both 入力欄 and 互換; the tool allows a file in more than one feature.
+
+**Things to know**
+- Nothing formats `docs/` (prettier only runs inside `dashboard`), so the generated tables aren't column-aligned. If someone runs a formatter over `docs/`, the drift test will fail; running `--write-test-note` puts it back.
+- The anchor `#保証していないこと既知の制約` in `index.md` assumes the docs site drops the `・` character when it builds heading IDs, as the existing links do with other punctuation. Check it once on the published site.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added openfisca-japan:docs/test_note.md with sections 1-5 and a generated per-feature table (from viewpoints.yaml `features`/`test_descriptions`/`responsibilities` via `python tools/test_report/report.py --write-test-note`, rewriting only the marker region). Added 3 pytest cases incl. a regenerate-and-compare drift test, documented the command in README and test_note.md, and linked from dev_note.md and index.md. make test-report: 1248 tests / 153 targets / 0 unclassified; pytest 33 passed; dashboard lint and pretty:check pass. flake8, ruff and markdownlint were blocked by approval prompts.","handoff":["Not run because each command was blocked by an approval prompt; specdojo-orchestrator should run them in the worktree: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` and `python -m ruff check tools/test_report` (openfisca-japan), and `npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md` (project; the lefthook pre-commit also runs it).","Feature split (also recorded in the ticket): 9 groups by user action (質問の流れと回答の保存, 入力欄, 計算の送信, 結果と窓口, 共有, 画面の移動・同意とエラーの画面) and outside-screen conditions (画面幅と端末（互換）, 通しの操作, 見た目). `questionTemplates.device.test.tsx` is placed under both 入力欄 and 互換; placing one file under several features is allowed.","`docs/` is not formatted by prettier (only `dashboard` is), so the generated tables are not column-aligned. If a formatter is ever run over `docs/`, the drift pytest fails; restore with `python tools/test_report/report.py --write-test-note`.","The anchor `#保証していないこと既知の制約` in docs/index.md assumes the Jekyll/GFM heading-ID rule drops `・`; check it once on the published docs site."],"validations":[{"command":"make test-report","status":"passed","summary":"tmp/test-report/frontend.md: 1248 tests; 153 targets; 0 unavailable lists; 未分類のテスト（0）"},{"command":"python -m pytest tools/test_report","status":"passed","summary":"33 passed (30 existing + 3 new test_note tests)"},{"command":"python tools/test_report/report.py --write-test-note","status":"passed","summary":"Generated region written into docs/test_note.md; drift test confirms regeneration produces no diff"},{"command":"npm run lint","status":"passed","summary":"dashboard eslint src: no errors"},{"command":"npm run pretty:check","status":"passed","summary":"dashboard: All matched files use Prettier code style"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md","status":"passed","summary":"Ticket formatted with prettier --write, then check passed"},{"command":"npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md","status":"requires_human","summary":"Blocked by an approval prompt in the agent sandbox; run in the worktree (lefthook pre-commit also runs markdownlint)."},{"command":"python -m flake8 tools/test_report/report.py tools/test_report/test_report.py","status":"requires_human","summary":"openfisca-japan check-style; blocked by an approval prompt in the agent sandbox; run in the worktree."},{"command":"python -m ruff check tools/test_report","status":"requires_human","summary":"openfisca-japan check-style; blocked by an approval prompt in the agent sandbox; run in the worktree."},{"command":"specdojo catalog validate","status":"not_applicable","summary":"Not run","reason":"The only project-repo change is the ticket under docs/ja/projects/prj-0001/controls; no catalog_path-relevant catalog entries were changed by this task."}]}
+</specdojo_executor_evidence>

@@ -50,16 +50,51 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                               | 担当 | 状態 | メモ |
-| --- | -------------------------------------------------- | ---- | ---- | ---- |
-| 1   | 機能の分け方を決め、生成の仕組みを足す             | DEV  | open | -    |
-| 2   | `test_note.md` を書き、生成の区間を差し込む        | DEV  | open | -    |
-| 3   | `dev_note.md`・`index.md` から案内する             | DEV  | open | -    |
-| 4   | 生成の食い違いを確かめる pytest を足し、検査を流す | DEV  | open | -    |
+| No  | 作業                                               | 担当 | 状態 | メモ                              |
+| --- | -------------------------------------------------- | ---- | ---- | --------------------------------- |
+| 1   | 機能の分け方を決め、生成の仕組みを足す             | DEV  | done | `features` と `--write-test-note` |
+| 2   | `test_note.md` を書き、生成の区間を差し込む        | DEV  | done | 9 機能                            |
+| 3   | `dev_note.md`・`index.md` から案内する             | DEV  | done | -                                 |
+| 4   | 生成の食い違いを確かめる pytest を足し、検査を流す | DEV  | done | pytest 33 件                      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容（2026-11-22、opus-executor）
+
+- `openfisca-japan:docs/test_note.md` を新規に足した。構成は 1. テストの層と役割（単体・story・Browser Mode・E2E・見た目の比較）、2. 機能ごとに保証していること（生成）、3. 保証していないこと・既知の制約、4. レポートの読み方、5. 流し方（`dev_note.md` への案内だけ）。前に「方針」の節を置き、正本が `viewpoints.yaml` であることを書いた。文体はである調。
+- `openfisca-japan:tools/test_report/viewpoints.yaml` に `features`（機能の名前とテストのファイルの一覧だけ）を足した。説明は持たせず、`test_descriptions` から引くため二重にならない。
+- `openfisca-japan:tools/test_report/report.py` に `--write-test-note`（と `--test-note` の出力先）を足した。`<!-- test-report:features:begin -->` と `<!-- test-report:features:end -->` の間だけを、`responsibilities` の表と機能ごとの表（層・ファイル・確かめていること・確かめていないこと）で書き換える。テストの一覧も実行も使わない。機能に置いていない `test_descriptions`、説明のないファイル、存在しないファイル、目印の不足は生成エラーにした。層はファイルの置き場所（`e2e/visual/`・`e2e/`・`.stories.`・`.browser.test.`・それ以外）から決める。
+- `openfisca-japan:tools/test_report/test_report.py` に 3 件を足した。生成し直して commit 済みの `docs/test_note.md` と差がないこと、`test_descriptions` の全ファイルが表に出ること、区間の外を変えず不整合をエラーにすること。
+- 生成のコマンドを `tools/test_report/README.md`（「機能ごとの説明の文書」の節）と `test_note.md` に書いた。`docs/dev_note.md` の「テスト、linter実行」と `docs/index.md` の目次から `test_note.md` へ案内した。
+
+### 機能の分け方と理由
+
+利用者が画面で行うこと（質問に答える・入力する・計算を送る・結果を見る・共有する・画面を移る）と、画面の外側の条件（画面幅と端末・通しの操作・見た目）で 9 つに分けた。`viewpoints.yaml` の観点（入力・遷移など）で分けると、1 つのファイルが多くの観点にまたがり表が重なるため、ファイル単位の説明と合う機能単位にした。
+
+- 質問の流れと回答の保存: `questionState.test.ts`・`progress.test.ts`・`question.browser.test.tsx`
+- 入力欄: 質問テンプレートの 5 ファイル
+- 計算の送信: `convert.test.ts`・`hooks/calculate.test.tsx`・`components/calculate/calculate.test.tsx`（送る世帯 JSON、送信と失敗、候補にする制度）
+- 結果と窓口: `applicable.browser.test.tsx`・`resultDetails.browser.test.tsx`・`result.stories.tsx`・`resultDetails.stories.tsx`
+- 共有: `shareLink.test.ts`・`resultShare.browser.test.tsx`・`resultShare.stories.tsx`
+- 画面の移動・同意とエラーの画面: `App.browser.test.tsx`・`errors.stories.tsx`
+- 画面幅と端末（互換）: `uiCompatibility.browser.test.tsx`・`questionTemplates.device.test.tsx`（入力欄にも置く。2 つの機能に置くことを許した）
+- 通しの操作: E2E の 3 ファイル
+- 見た目: `e2e/visual/screens.spec.ts`
+
+### 「保証していないこと」の根拠
+
+推測で書かず、次から拾った。E2E の `page.route` による固定応答（`e2e/SimpleCalculation.spec.ts`・`DetailedCalculation.spec.ts`）、`testSetup.ts` の `onUnhandledRequest: 'error'`、`playwright.config.ts` の `retries: 0` と `testIgnore`、`.storybook/preview.ts` の `a11y: { test: 'todo' }`、`applicable.browser.test.tsx` の `it.fails`、`viewpoints.yaml` の `exclusions` と `test_descriptions`、`dev_note.md` の網羅率の閾値なし・固定データは手作り。
+
+### 検証
+
+- `make test-report`: 1,248 件・対象 153・未取得 0、未分類 0 件。
+- `python -m pytest tools/test_report`: 33 件が通る（既存 30 件と追加 3 件）。
+- `dashboard` で `npm run lint`・`npm run pretty:check` が通る。
+- 実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report` は承認待ちで実行できなかった。specdojo-orchestrator が worktree で流す。
+
+### 残課題
+
+- `docs/` は prettier の対象外（`dashboard` の `pretty` だけ）のため、生成の表は桁をそろえない。`docs/` に整形をかけると生成の区間と差が出て pytest が失敗するので、その場合は `--write-test-note` で戻す。
 
 ## 6. 関連ドキュメント
 

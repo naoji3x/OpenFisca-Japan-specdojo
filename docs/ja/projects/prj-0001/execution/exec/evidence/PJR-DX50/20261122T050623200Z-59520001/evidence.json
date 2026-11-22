@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-DX50",
+  "run_id": "20261122T050623200Z-59520001",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T05:07:08.847Z",
+    "completed_at": "2026-11-22T05:13:06.380Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-dx50.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/index.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/index.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 9,
+    "summary": ".../pjr-dx50-frontend-test-note.md                 | 49 ++++++++++++++++++----\n 1 file changed, 42 insertions(+), 7 deletions(-)\n[openfisca-japan]\ndocs/dev_note.md                  |  2 ++\n docs/index.md                     |  6 ++++\n tools/test_report/README.md       | 11 ++++++\n tools/test_report/report.py       | 76 ++++++++++++++++++++++++++++++++++++++-\n tools/test_report/test_report.py  | 54 ++++++++++++++++++++++++++++\n tools/test_report/viewpoints.yaml | 49 +++++++++++++++++++++++++\n 6 files changed, 197 insertions(+), 1 deletion(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "tmp/test-report/frontend.md: 1248 tests; 153 targets; 0 unavailable lists; 未分類のテスト（0）"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "33 passed (30 existing + 3 new test_note tests)"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "Generated region written into docs/test_note.md; drift test confirms regeneration produces no diff"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "dashboard eslint src: no errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "dashboard: All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "passed",
+      "summary": "Ticket formatted with prettier --write, then check passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md",
+      "status": "requires_human",
+      "summary": "Blocked by an approval prompt in the agent sandbox; run in the worktree (lefthook pre-commit also runs markdownlint)."
+    },
+    {
+      "source": "executor",
+      "command": "python -m flake8 tools/test_report/report.py tools/test_report/test_report.py",
+      "status": "requires_human",
+      "summary": "openfisca-japan check-style; blocked by an approval prompt in the agent sandbox; run in the worktree."
+    },
+    {
+      "source": "executor",
+      "command": "python -m ruff check tools/test_report",
+      "status": "requires_human",
+      "summary": "openfisca-japan check-style; blocked by an approval prompt in the agent sandbox; run in the worktree."
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "Not run",
+      "reason": "The only project-repo change is the ticket under docs/ja/projects/prj-0001/controls; no catalog_path-relevant catalog entries were changed by this task."
+    }
+  ],
+  "final_message": "Added openfisca-japan:docs/test_note.md with sections 1-5 and a generated per-feature table (from viewpoints.yaml `features`/`test_descriptions`/`responsibilities` via `python tools/test_report/report.py --write-test-note`, rewriting only the marker region). Added 3 pytest cases incl. a regenerate-and-compare drift test, documented the command in README and test_note.md, and linked from dev_note.md and index.md. make test-report: 1248 tests / 153 targets / 0 unclassified; pytest 33 passed; dashboard lint and pretty:check pass. flake8, ruff and markdownlint were blocked by approval prompts.",
+  "completion_status": "complete",
+  "handoff": [
+    "Not run because each command was blocked by an approval prompt; specdojo-orchestrator should run them in the worktree: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` and `python -m ruff check tools/test_report` (openfisca-japan), and `npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-dx50-frontend-test-note.md` (project; the lefthook pre-commit also runs it).",
+    "Feature split (also recorded in the ticket): 9 groups by user action (質問の流れと回答の保存, 入力欄, 計算の送信, 結果と窓口, 共有, 画面の移動・同意とエラーの画面) and outside-screen conditions (画面幅と端末（互換）, 通しの操作, 見た目). `questionTemplates.device.test.tsx` is placed under both 入力欄 and 互換; placing one file under several features is allowed.",
+    "`docs/` is not formatted by prettier (only `dashboard` is), so the generated tables are not column-aligned. If a formatter is ever run over `docs/`, the drift pytest fails; restore with `python tools/test_report/report.py --write-test-note`.",
+    "The anchor `#保証していないこと既知の制約` in docs/index.md assumes the Jekyll/GFM heading-ID rule drops `・`; check it once on the published docs site."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/exec/evidence/PJR-DX50/20261122T050623200Z-59520001/executor.log",
+      "bytes": 6980,
+      "truncated": false
+    }
+  ]
+}
