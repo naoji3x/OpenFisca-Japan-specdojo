@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bpcc-frontend-test-report-classify
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-22T04:04:55Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T04:29:57Z"
+  conclusion: 区切り 2.5 の 233 件を viewpoints.yaml の規則で分類し、説明と道具の README を直した。未分類 0 件、pytest 30 件が通る（OpenFisca-Japan bcd50c0、feature/frontend-test-report）
   derived_from:
     - PJR-67TM
   commit_type: test

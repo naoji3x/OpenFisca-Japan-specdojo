@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b0f5e3c187d94082aba77baf34bcaba4
+- v: 1
+  id: reg_e767f32917d14502bd4c096049f9d9cf
+  ts: "2026-11-22T04:29:57Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された差分を specdojo-orchestrator が完了条件に照らして確かめた。検査は executor の権限で止まったため、naoji の承認のもと specdojo-orchestrator が流した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: 区切り 2.5 の 233 件を viewpoints.yaml の規則で分類し、説明と道具の README を直した。未分類 0 件、pytest 30 件が通る（OpenFisca-Japan bcd50c0、feature/frontend-test-report）
+  previous_event_id: reg_d5b6c7e040714d1d88873699858cdadd
