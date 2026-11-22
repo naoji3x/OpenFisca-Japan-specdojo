@@ -41,3 +41,16 @@
     - field: commit_type
       from: ""
       to: feat
+- v: 1
+  id: reg_bfad8df5b91c4f66894198ec48603b40
+  ts: "2026-11-22T07:07:24Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_52a1f250d9264ecab6ad1a998302d896
