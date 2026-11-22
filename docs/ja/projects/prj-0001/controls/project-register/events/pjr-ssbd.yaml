@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_9ff8372a9e5f4f51b7760e71f4d6816e
+  ts: "2026-11-22T04:43:18Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストのレポートの道具で、テストの一覧を CSV でも出す
+    - field: description
+      from: ""
+      to: report.py に、テスト 1 件を 1 行にした CSV の出力を足し、表計算のソフトで絞り込めるようにする
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-67TM"]'
+    - field: commit_type
+      from: ""
+      to: feat
+- v: 1
+  id: reg_a5df4bbbb5194674a4107a92e988f4ba
+  ts: "2026-11-22T04:44:00Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-DX50"]'
+  previous_event_id: reg_9ff8372a9e5f4f51b7760e71f4d6816e

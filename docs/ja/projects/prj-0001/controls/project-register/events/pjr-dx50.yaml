@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_6ed954fdffa84ef0bb84dc044d96bc64
+  ts: "2026-11-22T04:43:17Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: フロントエンドのテストで何を保証しているかを、機能ごとに docs/test\_note.md にまとめる
+    - field: description
+      from: ""
+      to: テストの層と役割、機能ごとに保証していること、保証していないこと、レポートの読み方をまとめる。機能ごとの表は viewpoints.yaml から生成して差し込む
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-67TM"]'
+    - field: commit_type
+      from: ""
+      to: docs
