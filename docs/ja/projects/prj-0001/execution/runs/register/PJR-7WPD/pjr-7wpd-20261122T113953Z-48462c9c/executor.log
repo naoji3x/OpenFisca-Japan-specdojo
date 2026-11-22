@@ -1,0 +1,39 @@
+I've done the rename, fixed every reference, and written the new overview `docs/test_note.md`. All the required checks pass except markdownlint, which I couldn't run here. Three things didn't go exactly as specified, covered below.
+
+**What I changed in openfisca-japan**
+- **Rename:** the old content is now `docs/frontend_test_note.md`. The only change is one added sentence near the top linking to the new overview.
+- **References:** `tools/test_report/report.py`, `test_report.py`, `README.md`, `viewpoints.yaml`, `viewpoints.schema.json`, `docs/index.md` and `docs/dev_note.md` now point to the new file. In `report.py` the `--write-test-note` and `--test-note` options keep their names; only the internal `dest` names changed. In `test_report.py` I renamed the `test_test_note_*` functions to `test_frontend_test_note_*`. After this, every line containing `test_note` is either a link to the new `docs/test_note.md` or a `frontend_test_note` reference.
+- **New `docs/test_note.md`:** four sections (backend, frontend, tools, contract tests). Each says what exists, the counts as of 2026-11-22 with the command used to get them, where they run (and which don't run in CI), what's missing, and links to the detailed docs. It has no plans, deadlines, milestones or register IDs.
+- **Navigation:** `docs/index.md` links to both documents, and both test sections of `docs/dev_note.md` link to the new overview.
+
+**Counts (2026-11-22)**
+
+| Layer | Count | Runs in CI? |
+| --- | --- | --- |
+| Backend | 95 YAML files, 1,829 test cases | yes (`make test`) |
+| Frontend | 1,248 tests (unit 1,087, component 136, E2E 25) plus 26 visual comparisons; 123 checks with no test | yes |
+| Tools (pytest) | 62 (`test_make_docs.py` 6, `test_report.py` 56) | no |
+| Contract tests | none | — |
+
+Of the 301 backend variables, 151 have their values checked in `output`, 80 appear only in `input`, and 70 don't appear in any test. The ticket's rough figure of 234 used partial name matching; with exact matching, 231 variables appear in `input` or `output`.
+
+**Checks**
+- `python -m pytest tools/make_docs tools/test_report`: 62 passed.
+- `report.py --write-test-note` left `docs/frontend_test_note.md` byte-for-byte unchanged.
+- `make test-report`: the only differences from the before-change run are two lines where the path changed to `docs/frontend_test_note.md`.
+- In `dashboard`, `npm run lint` and `npm run pretty:check` pass.
+- In the project repo, Prettier passes on the ticket. Running `markdownlint` here needs approval, so it still needs to be run once by hand.
+
+**Where I deviated or couldn't confirm**
+- **No `git mv`:** `git`, `mv` and `cp` all needed approval in the product repo. I copied the file's contents and overwrote the old one, so Git will show "`test_note.md` modified, `frontend_test_note.md` added" rather than a rename. Use `git log --follow -C` to trace history.
+- **Backend counting command:** Python scripts also needed approval, so the counting command in the doc uses only `grep -P`, `tr`, `sort` and `comm`. I ran it with ugrep 7.8.4, not GNU grep. If GNU grep gives different numbers, swap it for a Python command that parses the YAML.
+- **Not verified in a Jekyll build:**
+  - The link to `tools/test_report/README.md` is relative (`../tools/...`). It works on GitHub but not on the published Jekyll site, which only serves `docs/`.
+  - Heading links (`#…`) follow kramdown's GFM rules, but I didn't build the site to confirm them.
+- **Not run:** `markdownlint-cli2` isn't installed in the product repo, so I didn't run it.
+
+The ticket's work table and results section are filled in. I didn't touch the result file or any statuses.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Renamed openfisca-japan docs/test_note.md to docs/frontend_test_note.md, updated every reference, and wrote a new docs/test_note.md overview covering backend, frontend, tools and contract tests, with counts and counting commands as of 2026-11-22. Linked it from index.md and both test sections of dev_note.md. All 62 pytest tests pass, regenerating the frontend note leaves it unchanged, make test-report differs only in the guidance path, and dashboard lint/prettier pass. The ticket's work table and results section are updated.","handoff":["git mv, mv and cp in the product repo needed approval, so the rename was done by copying the content to docs/frontend_test_note.md and overwriting docs/test_note.md with the new overview. Git will show 'test_note.md modified + frontend_test_note.md added' rather than a rename; use git log --follow -C to trace history.","Python scripts also needed approval, so the backend counting command in docs/test_note.md uses only grep -P/-z, tr, sort and comm. It was run with ugrep 7.8.4; GNU grep was not tried (_ASSUMPTION_: same result). If the numbers differ, replace it with a Python command that parses the YAML.","Counts as of 2026-11-22. Backend: 95 YAML files (3 under generated/), 1,829 cases (319 under generated/). Of 301 variables, 151 are checked in output, 80 appear only in input, 70 appear in no test. Exact matching gives 231 variables appearing in input or output, versus the ticket's rough 234 from partial matching. Frontend: 1,248 tests (unit 1,087, component 136, E2E 25), 26 visual comparisons, 123 checks with no test. Tool pytest: 62. Contract tests: 0.","The link from docs/test_note.md to ../tools/test_report/README.md is relative. It works on GitHub but not on the published Jekyll site, which only serves docs/. Heading links follow kramdown GFM rules but were not checked by building the site.","In tools/test_report/report.py the CLI option names --write-test-note and --test-note are unchanged; only the argparse dest names became write_frontend_test_note and frontend_test_note, so grep test_note hits only the new test_note.md links and frontend_test_note. In test_report.py the test_test_note_* functions were renamed to test_frontend_test_note_*.","markdownlint-cli2 is not installed in the openfisca-japan repo, so it was not run on the added docs.","Scratch files are in openfisca-japan:tmp/pjr-7wpd/ (gitignored) and project tmp/count_backend.py (rm needed approval). Neither is a deliverable."],"validations":[{"command":"python -m pytest tools/test_report","status":"passed","summary":"56 passed (openfisca-japan)"},{"command":"python -m pytest tools/make_docs tools/test_report","status":"passed","summary":"62 passed (openfisca-japan)"},{"command":"python tools/test_report/report.py --write-test-note","status":"passed","summary":"docs/frontend_test_note.md is byte-identical before and after regeneration (cmp)"},{"command":"make test-report","status":"passed","summary":"1248 tests; diff against the before-change output is only the 2 lines where the path changed to docs/frontend_test_note.md"},{"command":"npm run lint","status":"passed","summary":"ESLint in openfisca-japan:dashboard passed"},{"command":"npm run pretty:check","status":"passed","summary":"Prettier check in openfisca-japan:dashboard passed"},{"command":"npx markdownlint-cli2","status":"not_applicable","reason":"markdownlint-cli2 is not a dependency of openfisca-japan (not in dashboard/node_modules/.bin), and the task forbids adding dependencies"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md","status":"passed","summary":"Ticket formatted with prettier --write, then check passed"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md","status":"requires_human","summary":"Command needs approval in the agent sandbox; a human should run markdownlint on the updated ticket"}]}
+</specdojo_executor_evidence>
