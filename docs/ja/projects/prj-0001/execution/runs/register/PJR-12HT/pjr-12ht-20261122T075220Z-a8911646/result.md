@@ -50,3 +50,19 @@ specdojo:
 ## 4. 進め方
 
 1 回目の成果を土台に、naoji の指摘に沿って `report.py` で冒頭の集計と折りたたみを実装した。あわせて、テスト・README・`docs/test_note.md` を直した。CSV の行の順序は固定し、同じ入力から同じ出力になるようにした。検証は pytest、`make test-report`、dashboard の lint と `pretty:check` で行った。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-12HT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                            | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | -------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-12HT` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-summary` | merged | not applicable | `f330c8fd43c83f721281543a5863d65ad7abedaa` | 2026-11-22T08:06:10.916Z |
+
+<!-- markdownlint-enable MD013 -->
