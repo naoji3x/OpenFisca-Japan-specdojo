@@ -1,0 +1,36 @@
+=== 2026-11-22T06:47:54.508Z git commit task changes ===
+exit: 1
+--- stdout ---
+
+--- stderr ---
+[38;2;56;56;56m╭─────────────────────────────────────────╮[m
+[38;2;56;56;56m│[m 🥊 lefthook  v2.2.2   hook:  [1mpre-commit[m [38;2;56;56;56m│[m
+[38;2;56;56;56m╰─────────────────────────────────────────╯[m
+┃  markdownlint ❯ 
+docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside code span elements [Context: "`; `"]
+
+exit status 1
+┃  prettier ❯ 
+docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md 61ms (unchanged)
+docs/ja/projects/prj-0001/execution/exec/results/pjr-ssbd-20261122T064151Z-6e3f0a4d-result.md 14ms (unchanged)
+
+┃  register-build ❯ 
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-index.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-status.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-derived-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-dependent-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-epic-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/generated/pm-risk-register.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/generated/pm-issue-log.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/generated/pm-change-request-log.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-SSBD/project/docs/ja/projects/prj-0001/controls/generated/pm-decision-log.md
+
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 1.84 seconds)
+✔️ prettier (0.18 seconds)
+✔️ register-build (1.43 seconds)
+🥊 markdownlint (0.23 seconds)
+
+
