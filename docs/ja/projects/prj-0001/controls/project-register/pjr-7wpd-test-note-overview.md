@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T11:36:46Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSI…"
   derived_from:
     - PJR-DX50
 ---
