@@ -54,3 +54,19 @@ specdojo:
 ## 4. 進め方
 
 executor は個票の完了条件に沿い、まずフロントエンドの文書を `frontend_test_note.md` に移して参照元をすべて更新した。次に、バックエンド・フロントエンド・道具・契約テストの現状と残りを、数え方のコマンドと時点を添えて新しい `test_note.md` に書いた。「今後」は予定や期限ではなく残っていることとして書き、変数ごとの一覧の道具化と保証内容の記載は PJR-GE4R に分けた。pytest、再生成の同一性確認、`make test-report` の差分確認、dashboard の lint と prettier で検証した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-7WPD` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | ---------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-7WPD` | `openfisca-japan` | `feature/frontend-test-report` | `feature/test-note-overview` | merged | not applicable | `47b9ec79f54602dd448e9e61a2561755f77dcdb2` | 2026-11-22T11:57:57.061Z |
+
+<!-- markdownlint-enable MD013 -->
