@@ -182,6 +182,12 @@ specdojo:
 - 上流の `docs/`・`tools/test_report/` に登録簿の ID がないことを grep で確かめた。
 - 実行できなかったコマンド: `python -m flake8 tools/test_report/report.py tools/test_report/test_report.py` と `python -m ruff check tools/test_report` は、承認待ちで実行できなかった。`setup.cfg` で E501 は無視されており、import の並びは既存の順に合わせた。specdojo-orchestrator が worktree で流す。
 
+### specdojo-orchestrator の確かめと直し（2026-11-22）
+
+- naoji が、runner が付けた commit のタイトルの `docs/test\_note.md` を `docs/test_note.md` に直した（`git rebase -i` の `reword` と `git commit --amend`）。中身は変わらず、hash は `2c99181` → `36f2c01`、`39eefcb` → `31812b8`、`1d45949` → `78ce323` になった。
+- naoji の指摘を受け、specdojo-orchestrator が `docs/test_note.md` の「方針」の 1 文を直した（`73ceecd`、naoji の承認）。「『機能ごとに保証していること』の節は、生成した区間であり」を、「節のうち『品質の観点』から最後の機能の節までは生成した区間であり（中略）節の頭の説明は人が書く」にした。生成の区間の外で、生成し直しても区間は変わらない。
+- 統合したあとの `feature/frontend-test-report`（`73ceecd`）で、`make test-report`（未分類 0 件）、`python -m pytest tools/test_report`（35 件）、`dashboard` の `npm run lint`・`npm run pretty:check` が通り、生成し直して差が出ないことを確かめた。上流の文書とコードに登録簿の ID はない。3 回の run とも、executor のコマンドは承認待ちで止まらず、個票の対応結果は executor が書いた（PJR-0P7B の直しの確かめ）。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-67tm-frontend-test-report|PJR-67TM]]（テストのレポート）
