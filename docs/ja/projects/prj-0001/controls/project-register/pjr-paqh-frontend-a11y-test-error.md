@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: medium
+  owner: DEV
   registered_at: "2026-11-22T06:53:15Z"
+  due_on: "2026-11-30"
   derived_from:
     - PJR-DX50
   depends_on:
