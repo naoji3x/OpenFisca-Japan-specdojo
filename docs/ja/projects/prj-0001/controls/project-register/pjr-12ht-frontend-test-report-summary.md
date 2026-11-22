@@ -34,6 +34,8 @@ specdojo:
 - CSV は、テスト 1 件を 1 行にした `tmp/test-report/tests.csv`（PJR-SSBD、UTF-8 の BOM 付き、1,248 行）だけがある。観点×条件・状態機械・網羅率・空きはテスト 1 件ごとの情報ではないので、`tests.csv` では受け止められない。
 - specdojo-orchestrator の案: 詳細の種類ごとに CSV を分ける（例: 対象×観点×条件のます、状態機械の遷移、ファイルごとの網羅率、対象の抽出根拠）。Markdown には、件数の集計と、それぞれの CSV の絞り方の例を残す（100〜150 行の見込み）。
 - 統合先は `--integration-branch openfisca-japan=feature/frontend-test-report`。executor は opus-executor。担当は DEV、期限は 2026-11-30（naoji が決めた）。
+- 1 回目の run（2026-11-22、opus-executor、`b583aa6`）のあと、naoji の指摘: `frontend.md` の最初の「テストの構成」の表が長い。集計を最初に置き、表は折りたたみでよいのではないか。naoji の判断（2026-11-22）で、specdojo-orchestrator の推奨を採り、この項目を開き直して 2 回目の完了条件を足す。PJR-SYK3（`report.py`・README を触る）の後に流す。
+- 今の冒頭: 「テストの構成」の表（25 ファイル × 7 列。「確かめていること」「確かめていないこと」の 2 列は 1 行が長い）がいちばん上にあり、件数の「概要」はその後に来る。2 つの列は `docs/test_note.md` の表と同じ `test_descriptions` から作っている。
 
 ## 3. 完了条件
 
@@ -44,13 +46,22 @@ specdojo:
 - `openfisca-japan:tools/test_report/README.md` と `docs/test_note.md` の「レポートの読み方」を、Markdown と CSV の分担に合わせて直す（`test_note.md` の生成の区間の外。生成の区間を変える場合は `--write-test-note` で作り直す）。
 - `dashboard` で `npm run lint`・`npm run pretty:check` が通る。テストとアプリのコードは変えない。上流のコードと文書に登録簿の ID を書かない。
 
+### 2 回目の完了条件（2026-11-22 に追加）
+
+- `frontend.md` の冒頭（タイトルと 1 段落の説明の直後）に、集計を置く。少なくとも、段階・project ごとの件数（今の「概要」）、未分類の件数、観点ごとの空きの合計、網羅率の全体の値、状態機械の遷移の通過の件数を、1 つの節か短い表にまとめる。どの集計を冒頭に置き、どれを後ろの節に残すかは executor が決め、理由を対応結果に書く。
+- 「テストの構成」の表を `<details>` と `<summary>` で折りたたむ（GitHub と VS Code のプレビューで開閉できる形）。`<summary>` にファイル数と件数を書く。
+- 「テストの構成」の表から「確かめていること」「確かめていないこと」の 2 列を外し、`docs/test_note.md` への案内の 1 文にする。外した情報が `test_note.md` と `test_descriptions` に残ることを対応結果に書く。
+- pytest を、冒頭の集計・折りたたみ・列の変更に合わせて直し、すべて通る。CSV の中身は変えない。README と `docs/test_note.md` の「レポートの読み方」を新しい形に合わせる。
+- 1 回目の完了条件と、PJR-SYK3 で足した形の検査は、引き続き満たす。`npm run lint`・`npm run pretty:check` が通る。上流のコードと文書に登録簿の ID を書かない。
+
 ## 4. 作業内容
 
-| No  | 作業                                    | 担当          | 状態 | メモ                                                                                                           |
-| --- | --------------------------------------- | ------------- | ---- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | 詳細を種類ごとの CSV に出す             | opus-executor | done | `cells.csv`・`transitions.csv`・`representatives.csv`・`coverage.csv`・`targets.csv` を `tests.csv` の隣に出す |
-| 2   | Markdown をサマリーと集計にする         | opus-executor | done | `frontend.md` は 1,238 行から 167 行（網羅率の JSON なし）                                                     |
-| 3   | pytest と README・`test_note.md` を直す | opus-executor | done | `python -m pytest tools/test_report` は 38 件成功                                                              |
+| No  | 作業                                                   | 担当          | 状態 | メモ                                                                                                           |
+| --- | ------------------------------------------------------ | ------------- | ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | 詳細を種類ごとの CSV に出す                            | opus-executor | done | `cells.csv`・`transitions.csv`・`representatives.csv`・`coverage.csv`・`targets.csv` を `tests.csv` の隣に出す |
+| 2   | Markdown をサマリーと集計にする                        | opus-executor | done | `frontend.md` は 1,238 行から 167 行（網羅率の JSON なし）                                                     |
+| 3   | pytest と README・`test_note.md` を直す                | opus-executor | done | `python -m pytest tools/test_report` は 38 件成功                                                              |
+| 4   | 2 回目: 冒頭に集計を置き、テストの構成の表を折りたたむ | DEV           | open | -                                                                                                              |
 
 ## 5. 対応結果
 
