@@ -66,6 +66,15 @@ specdojo:
 - 古いパス・知らないタグでエラーで止まることは、`tmp/` にコピーした `viewpoints.yaml` での試しの実行ができず（sandbox で `python`・`mkdir` が許可されない）、`report.py` を読んで判断した。
 - `python -m pytest tools/test_report`、`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` に差が出ないこと、`dashboard` での `npm run lint`・`npm run pretty:check` は、同じ理由で実行できなかった。人か runner が実行して確かめる。変えたのは Markdown の 2 ファイルだけで、テスト・アプリ・道具のコードと `frontend_test_note.md` は変えていない。上流の文書に登録簿の ID と予定は書いていない。
 
+### specdojo-orchestrator の確かめ（2026-11-22）
+
+executor の環境で流せなかった検証を、統合したあとの `openfisca-japan:feature/frontend-test-report`（`6bdbad3`）で specdojo-orchestrator が流した。
+
+- `python -m pytest tools/test_report` は 56 件すべて通った。`python tools/test_report/report.py --write-test-note` のあと、`docs/frontend_test_note.md` に差は出なかった。`dashboard` で `npm run lint`・`npm run pretty:check` が通った。上流の文書に登録簿の ID はない。
+- `tmp/` にコピーした `viewpoints.yaml` を `report.py --offline --definitions` に渡して、表の動きを確かめた。今の YAML は通る。`bindings` と `classification_rules` のパスを存在しないファイルにすると `Stale classification file` で止まる。`progress.test.ts` の `bindings` を外すと、エラーにならずに未分類のテストが 13 件出る。`viewpoints` から `ime` を外すと `Tag definition drift`（`testReportTags.ts` だけにある `input:ime`）で止まる。
+- `dev_note.md` の見出し「テストを足すときに、テストのレポートの定義で直すこと」は、README からのリンク（`#テストを足すときにテストのレポートの定義で直すこと`）と一致する。
+- commit のタイトルの type が `feat` だが、変更は Markdown の 2 ファイルだけなので `docs` が合う。push の前に naoji が直す。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-7wpd-test-note-overview|PJR-7WPD]]
