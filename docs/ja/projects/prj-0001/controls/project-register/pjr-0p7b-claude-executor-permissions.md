@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0p7b-claude-executor-permissions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-14T23:51:45Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T06:41:40Z"
+  conclusion: settings.edit.json に、Bash の作業場所を project の worktree に戻す設定と、検査に要るコマンドだけの許可を足した（bca58d1）。PJR-DX50 の run で、承認待ちなしに検査と個票の記入ができた。SpecDojo への要望の文案も用意した
   derived_from:
     - PJR-N0FE
   commit_type: chore

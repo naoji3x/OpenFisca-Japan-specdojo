@@ -57,3 +57,22 @@
       from: _TODO_
       to: "2026-11-30"
   previous_event_id: reg_00c5d8686dd442ef96fda71527ad4d28
+- v: 1
+  id: reg_a94b11556b574aa2b9890d7ae4bcd611
+  ts: "2026-11-22T06:41:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 原因を再現して直し、PJR-DX50 の 3 回の run で効くことを specdojo-orchestrator が確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: settings.edit.json に、Bash の作業場所を project の worktree に戻す設定と、検査に要るコマンドだけの許可を足した（bca58d1）。PJR-DX50 の run で、承認待ちなしに検査と個票の記入ができた。SpecDojo への要望の文案も用意した
+  previous_event_id: reg_74116a61116742d08616641c5bc5ca24
