@@ -38,3 +38,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-DX50"]'
+- v: 1
+  id: reg_97d271e8d3cf4c8faf0a5ff80671ef0b
+  ts: "2026-11-22T11:39:55Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0deed3c5019749a5a565d277f5e78a01
+- v: 1
+  id: reg_4fc1d9f206b747b8a18c41cd94904c25
+  ts: "2026-11-22T11:57:56Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_97d271e8d3cf4c8faf0a5ff80671ef0b

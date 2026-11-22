@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -54,15 +54,20 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                               | 担当 | 状態 | メモ |
-| --- | -------------------------------------------------- | ---- | ---- | ---- |
-| 1   | `frontend_test_note.md` に改名し、参照をすべて直す | DEV  | open | -    |
-| 2   | 層ごとの数を数え直し、数え方を決める               | DEV  | open | -    |
-| 3   | 全体の入口の `test_note.md` を書き、案内を足す     | DEV  | open | -    |
+| No  | 作業                                               | 担当 | 状態 | メモ                                                                                                                                           |
+| --- | -------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `frontend_test_note.md` に改名し、参照をすべて直す | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照） |
+| 2   | 層ごとの数を数え直し、数え方を決める               | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                |
+| 3   | 全体の入口の `test_note.md` を書き、案内を足す     | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                            |
 
 ## 5. 対応結果
 
--
+- 改名: `openfisca-japan:docs/test_note.md` の内容を `docs/frontend_test_note.md` に写し、変えたのは先頭の段落に全体の入口へのリンクを 1 文足したことだけである。`docs/test_note.md` は新しい全体の入口で置き換えた。実行環境では product リポジトリの `git mv`・`mv` の実行が承認待ちで止まったため、Git の上では「`test_note.md` の変更と `frontend_test_note.md` の追加」に見える。履歴をたどるときは `git log --follow -C` を使う。
+- 参照を直したところ: `tools/test_report/report.py`（`--test-note` の既定のパス、`frontend.md` の案内の文 2 か所、docstring、エラーの文 2 か所、`--help` の文。`--write-test-note`・`--test-note` の引数の名前は変えず、内部の `dest` を `write_frontend_test_note`・`frontend_test_note` にした）、`test_report.py`（パス・docstring・`test_test_note_*` の関数名を `test_frontend_test_note_*` に）、`README.md`、`viewpoints.yaml` の注釈、`viewpoints.schema.json` の `description`、`docs/index.md`、`docs/dev_note.md`。`test_note` を含む行は、新しい `docs/test_note.md` へのリンクと `frontend_test_note` だけになった（`git grep` が承認待ちで使えなかったため、`.git`・`node_modules`・`tmp` を除いた `grep -rn` で確かめた）。
+- 数（2026-11-22 の時点）: バックエンドは YAML 95 ファイル（`generated/` 3）・1,829 ケース（`generated/` 319）、変数の定義 301 のうち `output` で確かめているもの 151、`input` に使うだけ 80、どのテストにも出てこないもの 70。登録時の粗い数（名前の部分一致で 234）は、完全一致で数え直すと `input` か `output` に出てくるものが 231 になった。フロントエンドは `make test-report` の 1,248 件（単体 1,087・コンポーネント 136・E2E 25）と見た目の比較 26 件、テストのない確認ケース 123。道具の pytest は 62 件（`test_make_docs.py` 6・`test_report.py` 56）。契約テストは 0 件。
+- バックエンドの数え方: `output:`・`input:` の行から次の 2 字下げ以下の行までをその区間とし、区間にあるキーのうち変数の定義の名前と完全に一致するものを数える。この環境で Python のスクリプトを流すと承認待ちになったため、`grep -P`（ugrep 7.8.4）・`tr`・`sort`・`comm` だけのコマンドにした。_ASSUMPTION_: GNU grep の `-P -z` でも同じ結果になる前提で書いた。GNU grep ではまだ流していない。数がずれたら、YAML を読む Python のコマンドに置き換える。
+- 検証: `python -m pytest tools/test_report`（56 件）と `tools/make_docs`（6 件）が通った。`python tools/test_report/report.py --write-test-note` のあと `docs/frontend_test_note.md` はバイト単位で変わらなかった。`make test-report` の出力の差は、案内の文の `docs/test_note.md` → `docs/frontend_test_note.md` の 2 行だけだった。`dashboard` で `npm run lint`・`npm run pretty:check` が通った。`markdownlint-cli2` は product リポジトリに入っていないため流していない。
+- 未確定: 新しい `test_note.md` から `tools/test_report/README.md` へは `../tools/test_report/README.md` の相対リンクにした。GitHub では開けるが、`docs/` だけを公開する Jekyll のページでは開けない（`docs/` の文書から `docs/` の外を指すリンクの前例がない）。見出しへのリンク（`#…`）は kramdown の GFM の規則（`（）`・`・` を除き、空白を `-` にする）で付けた。Jekyll を起動して確かめてはいない。
 
 ## 6. 関連ドキュメント
 

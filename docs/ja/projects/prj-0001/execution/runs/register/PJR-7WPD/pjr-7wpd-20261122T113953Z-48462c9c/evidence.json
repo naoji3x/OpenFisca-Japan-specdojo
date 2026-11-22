@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-7WPD",
+  "run_id": "pjr-7wpd-20261122T113953Z-48462c9c",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-22T11:41:49.563Z",
+    "completed_at": "2026-11-22T11:57:33.464Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-7wpd.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/count_backend.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/index.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.schema.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/count_backend.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/index.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.schema.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 12,
+    "summary": ".../project-register/pjr-7wpd-test-note-overview.md     | 17 +++++++++++------\n 1 file changed, 11 insertions(+), 6 deletions(-)\n[openfisca-japan]\ndocs/dev_note.md                         |   3 +-\n docs/index.md                            |  18 +-\n docs/test_note.md                        | 297 ++++++++-----------------------\n tools/test_report/README.md              |  16 +-\n tools/test_report/report.py              |  18 +-\n tools/test_report/test_report.py         |  24 +--\n tools/test_report/viewpoints.schema.json |   2 +-\n tools/test_report/viewpoints.yaml        |   2 +-\n 8 files changed, 120 insertions(+), 260 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "56 passed (openfisca-japan)"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/make_docs tools/test_report",
+      "status": "passed",
+      "summary": "62 passed (openfisca-japan)"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md is byte-identical before and after regeneration (cmp)"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "1248 tests; diff against the before-change output is only the 2 lines where the path changed to docs/frontend_test_note.md"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "ESLint in openfisca-japan:dashboard passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "Prettier check in openfisca-japan:dashboard passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "markdownlint-cli2 is not a dependency of openfisca-japan (not in dashboard/node_modules/.bin), and the task forbids adding dependencies"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "passed",
+      "summary": "Ticket formatted with prettier --write, then check passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-7wpd-test-note-overview.md",
+      "status": "requires_human",
+      "summary": "Command needs approval in the agent sandbox; a human should run markdownlint on the updated ticket"
+    }
+  ],
+  "final_message": "Renamed openfisca-japan docs/test_note.md to docs/frontend_test_note.md, updated every reference, and wrote a new docs/test_note.md overview covering backend, frontend, tools and contract tests, with counts and counting commands as of 2026-11-22. Linked it from index.md and both test sections of dev_note.md. All 62 pytest tests pass, regenerating the frontend note leaves it unchanged, make test-report differs only in the guidance path, and dashboard lint/prettier pass. The ticket's work table and results section are updated.",
+  "completion_status": "complete",
+  "handoff": [
+    "git mv, mv and cp in the product repo needed approval, so the rename was done by copying the content to docs/frontend_test_note.md and overwriting docs/test_note.md with the new overview. Git will show 'test_note.md modified + frontend_test_note.md added' rather than a rename; use git log --follow -C to trace history.",
+    "Python scripts also needed approval, so the backend counting command in docs/test_note.md uses only grep -P/-z, tr, sort and comm. It was run with ugrep 7.8.4; GNU grep was not tried (_ASSUMPTION_: same result). If the numbers differ, replace it with a Python command that parses the YAML.",
+    "Counts as of 2026-11-22. Backend: 95 YAML files (3 under generated/), 1,829 cases (319 under generated/). Of 301 variables, 151 are checked in output, 80 appear only in input, 70 appear in no test. Exact matching gives 231 variables appearing in input or output, versus the ticket's rough 234 from partial matching. Frontend: 1,248 tests (unit 1,087, component 136, E2E 25), 26 visual comparisons, 123 checks with no test. Tool pytest: 62. Contract tests: 0.",
+    "The link from docs/test_note.md to ../tools/test_report/README.md is relative. It works on GitHub but not on the published Jekyll site, which only serves docs/. Heading links follow kramdown GFM rules but were not checked by building the site.",
+    "In tools/test_report/report.py the CLI option names --write-test-note and --test-note are unchanged; only the argparse dest names became write_frontend_test_note and frontend_test_note, so grep test_note hits only the new test_note.md links and frontend_test_note. In test_report.py the test_test_note_* functions were renamed to test_frontend_test_note_*.",
+    "markdownlint-cli2 is not installed in the openfisca-japan repo, so it was not run on the added docs.",
+    "Scratch files are in openfisca-japan:tmp/pjr-7wpd/ (gitignored) and project tmp/count_backend.py (rm needed approval). Neither is a deliverable."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7WPD/pjr-7wpd-20261122T113953Z-48462c9c/executor.log",
+      "bytes": 7729,
+      "truncated": false
+    }
+  ]
+}
