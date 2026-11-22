@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c9020708476746f38ca23e3a375ae7f4
+  ts: "2026-11-22T11:36:56Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: バックエンドの制度のテストで保証していることと、変数ごとのテストの有無をまとめる
+    - field: description
+      from: ""
+      to: openfisca\_japan/tests の YAML のテストが変数・制度ごとに何を確かめているかを道具で数えて一覧にし、バックエンドで保証していること・していないことを文書にまとめる（区切りは未定）
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-22"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-7WPD"]'
