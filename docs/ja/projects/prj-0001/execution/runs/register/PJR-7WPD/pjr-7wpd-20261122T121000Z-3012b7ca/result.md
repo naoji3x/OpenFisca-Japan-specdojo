@@ -35,3 +35,19 @@ specdojo:
 ## 4. 進め方
 
 executor は文書と個票を再読し、追加の編集が不要なことを確認した。個票には Prettier と markdownlint を実行した。product repo の検証は sandbox で承認が要るため、orchestrator の実行結果を採用した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-7WPD` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | ---------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-7WPD` | `openfisca-japan` | `feature/frontend-test-report` | `feature/test-note-overview` | merged | not applicable | `92bb8f16a87a1f0294460817454c46f2943c5a56` | 2026-11-22T12:17:29.189Z |
+
+<!-- markdownlint-enable MD013 -->

@@ -109,3 +109,16 @@
       from: "executor reported incomplete: Second-round edits to openfisca-japan:docs/test_note.md are done: the backend counting is now one PyYAML `python - <<'EOF'` command, the contract-test grep uses only POSI…"
       to: "-"
   previous_event_id: reg_1a41de4b8d6b43ab9bdb43b28407e01a
+- v: 1
+  id: reg_2a6da173f35f4c4389c31289e3c65bf7
+  ts: "2026-11-22T12:17:28Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_15756ca7d76540408edabb6beb2c0552
