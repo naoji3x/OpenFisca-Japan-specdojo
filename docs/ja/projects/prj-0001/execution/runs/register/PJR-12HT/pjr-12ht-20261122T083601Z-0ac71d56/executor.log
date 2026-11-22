@@ -1,0 +1,24 @@
+3 回目の完了条件を満たしました。手順どおりに流すと、集計の「状態機械の遷移」は「通過 269 / 330（未通過 61・判定不能 0）」になり、判定不能は 0 です。ただし `make check-style` と markdownlint は、sandbox で実行の許可が得られず流せていません。
+
+**`openfisca-japan` で変えたもの**（テストとアプリのコード、`dashboard/package.json` は変えていません）
+- `tools/test_report/README.md`: 「実行結果と網羅率の追加」の unit の行を、trace の設定のコマンドにしました。ふつうの設定で流すと遷移がすべて判定不能になる、という 1 文も足しました。「状態機械の分岐と通過の記録」の節は同じコマンドを書かず、手順への案内と記録の仕組み（SHA-256 の一致など）の説明だけにしました。
+- `tools/test_report/viewpoints.yaml`: unit の段階の `run` を同じコマンドにしました。テストが「未実行」のときに出す再取得のコマンドはこの値から作るので、これも trace の設定になります。
+- `tools/test_report/report.py`: コマンドを定数 `TRACE_RUN` にまとめました。判定不能のときに出す採取のコマンドは、これまで `--config` だけでしたが、unit の結果も同時に取る完全な形にしました。
+- `tools/test_report/test_report.py`: 次の 3 点が食い違わないことを確かめるテストを足しました。
+  - unit の `run` が `TRACE_RUN` と同じであること
+  - README の手順に `TRACE_RUN` があり、ふつうの設定の unit のコマンドがないこと
+  - 記録の節がコマンドを繰り返さず手順を案内していること
+  - 判定不能のときの案内に `TRACE_RUN` が出ることも確かめます。
+- `docs/test_note.md`: 生成の区間の外の「レポートの読み方」に、unit の結果は補助の設定で取ることを 1 文足しました。生成の区間は変えていないので、`--write-test-note` は使っていません。ほかに unit の結果の取り方を書いた箇所はありませんでした。
+- README の `stages` の形の説明にある例（`run: npm run test`）は、形を示すためのものなので変えていません。
+
+**project で変えたもの**
+- 個票の作業内容の 5 行目を `done` にし、対応結果に「3 回目の実施内容」「3 回目の検証」を足しました（prettier で整形済み）。
+
+**検証**
+- trace の設定で unit を流すと、1,087 件がすべて成功し、`transitions.trace.json` が書かれました。続けて `make test-report` を流した結果は、1,248 件・未分類 0 件で、`frontend.md` は 178 行です。
+- `python -m pytest tools/test_report` は 55 件成功しました。`dashboard` の `npm run lint` と `npm run pretty:check` も通りました。上流のファイルに登録簿の ID はありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目の完了条件に対応した。unit の結果をはじめから trace の設定で取る形にし、README の手順・`viewpoints.yaml` の unit の `run`・`report.py` の再取得の案内を `TRACE_RUN` にそろえた。pytest にこれらが一致することの検査を足した。手順どおりに流すと集計は「通過 269 / 330（未通過 61・判定不能 0）」、pytest は 55 件成功、lint と pretty:check は通った。","handoff":["`make check-style`（`flake8`・`ruff check`）は executor の sandbox で実行の許可が得られず、1 回目から 3 回目まで実行していない。人が `openfisca-japan` で `make check-style` を実行して確かめる。","markdownlint（個票 `pjr-12ht-frontend-test-report-summary.md`）は sandbox で実行の許可が得られなかった。prettier は通っている。commit 時の lefthook の markdownlint で確かめる。","3 回目の結果: README の手順の unit の行（trace の設定）のあとに `make test-report` を流すと、冒頭の集計の「状態機械の遷移」は「通過 269 / 330（未通過 61・判定不能 0）」で、unit は 1,087 件がすべて成功した。個票の対応結果「3 回目の検証」にも書いた。","README の `stages` の形の説明の例（`run: npm run test`）は形を示すための例なので変えていない。実際の値に合わせる場合は人が判断する。","個票の frontmatter の `conclusion` は 1 回目の内容のままにしてある（状態の項目は runner と人が更新する）。"],"validations":[{"command":"python -m pytest tools/test_report","status":"passed","summary":"openfisca-japan で 55 件成功"},{"command":"make test-report","status":"passed","summary":"trace の設定で unit を流したあと実行。1,248 件・対象 153・未分類 0・遷移は通過 269 / 330（未通過 61・判定不能 0）"},{"command":"npm run lint","status":"passed","summary":"openfisca-japan の dashboard で eslint src が通った"},{"command":"npm run pretty:check","status":"passed","summary":"openfisca-japan の dashboard で All matched files use Prettier code style"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md","status":"passed","summary":"--write で整形してから通った"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-12ht-frontend-test-report-summary.md","status":"requires_human","summary":"sandbox で実行の許可が得られなかった。人か commit 時の lefthook の markdownlint で確かめる"},{"command":"make check-style","status":"requires_human","summary":"openfisca-japan の flake8・ruff check。sandbox で実行の許可が得られなかった。人が実行して確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script がない","reason":"project の package.json に validate:history-links の script がない"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"catalog_path がない","reason":".specdojo/specdojo.config.json に catalog_path の設定がない"}]}
+</specdojo_executor_evidence>
