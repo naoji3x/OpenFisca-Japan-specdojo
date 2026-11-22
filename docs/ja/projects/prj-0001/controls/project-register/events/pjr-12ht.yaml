@@ -196,3 +196,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_507c3d68050d4bff809642570ba79756
+- v: 1
+  id: reg_852241f1ee724962bccac3ebf108378e
+  ts: "2026-11-22T11:36:31Z"
+  action: close
+  actor: naoji
+  from_status: review
+  to_status: done
+  reason: 4 回目の統合のあと specdojo-orchestrator が pytest 56 件・lint・生成の食い違いなし・確認ケースの説明 3 か所を確かめ、naoji が close を承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: frontend.md を件数の集計と CSV の案内だけ（1,380 行 → 171 行）にし、詳細を tests・cells・transitions・representatives・coverage・targets の 6 つの CSV に分けた（OpenFisca-Japan b583aa6、feature/frontend-test-report）
+      to: frontend.md を結論の文から始まる集計（167 行）と番号つきの注記にし、詳細を 6 つの CSV（確認ケースは cases.csv）に分けた。CSV の行は決まった順に並べ、unit は trace の設定で取る（OpenFisca-Japan b583aa6・f330c8f・1cd3cb7・4ae1587、feature/frontend-test-report）
+  previous_event_id: reg_8248bb10cbbc454099a00aeb04d6b782

@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T07:06:45Z"
   due_on: "2026-11-30"
-  conclusion: frontend.md を件数の集計と CSV の案内だけ（1,380 行 → 171 行）にし、詳細を tests・cells・transitions・representatives・coverage・targets の 6 つの CSV に分けた（OpenFisca-Japan b583aa6、feature/frontend-test-report）
+  completed_at: "2026-11-22T11:36:31Z"
+  conclusion: frontend.md を結論の文から始まる集計（167 行）と番号つきの注記にし、詳細を 6 つの CSV（確認ケースは cases.csv）に分けた。CSV の行は決まった順に並べ、unit は trace の設定で取る（OpenFisca-Japan b583aa6・f330c8f・1cd3cb7・4ae1587、feature/frontend-test-report）
   derived_from:
     - PJR-SSBD
   commit_type: feat
