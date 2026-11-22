@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-SSBD
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: exec/plans/pjr-ssbd-20261122T064151Z-6e3f0a4d-plan.md
   started_at: "2026-11-22T06:41:52.120Z"
-  completed_at: "2026-11-22T06:47:49.553Z"
+  completed_at: "2026-11-22T06:48:32.657Z"
   agent: opus-executor
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
 ---
 
 # Edit Result

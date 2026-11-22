@@ -83,3 +83,19 @@
       from: "-"
       to: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
   previous_event_id: reg_3849e877cd18467b94287366f5db06f8
+- v: 1
+  id: reg_7438b003680e47c6b2419a4aa02c1970
+  ts: "2026-11-22T06:48:31Z"
+  action: start
+  actor: sonnet-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
+      to: "-"
+  previous_event_id: reg_b85902a5198d4dd7a4c3afa33b461c73

@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T04:43:18Z"
   due_on: "2026-11-30"
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-ssbd-frontend-test-report-csv.md:62:152 error MD038/no-space-in-code Spaces inside c…"
   derived_from:
     - PJR-67TM
   depends_on:
@@ -50,16 +49,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                            | 担当 | 状態 | メモ |
-| --- | ------------------------------- | ---- | ---- | ---- |
-| 1   | CSV の出力を足す                | DEV  | open | -    |
-| 2   | pytest を足す                   | DEV  | open | -    |
-| 3   | README と `test_note.md` に書く | DEV  | open | -    |
-| 4   | 検査を流す                      | DEV  | open | -    |
+| No  | 作業                            | 担当 | 状態 | メモ                                      |
+| --- | ------------------------------- | ---- | ---- | ----------------------------------------- |
+| 1   | CSV の出力を足す                | DEV  | done | `--csv`、既定 `tmp/test-report/tests.csv` |
+| 2   | pytest を足す                   | DEV  | done | 37 件が通る                               |
+| 3   | README と `test_note.md` に書く | DEV  | done | -                                         |
+| 4   | 検査を流す                      | DEV  | done | `flake8`・`ruff` は承認待ちで未実行       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容（`openfisca-japan:tools/test_report/report.py`）: `--csv`（既定は `tmp/test-report/tests.csv`）を足し、Markdown と同じ実行で、一覧のテスト 1 件を 1 行にした CSV を出すようにした。`Makefile` は変えていない（`make test-report` は既定の引数で `report.py` を呼ぶので、そのまま CSV も出る）。
+- 列（README に記載）: 段階、project、ファイル、行、テスト名（`describe` を `>` でつないだ名前）、観点、条件（タグと `classification_rules` の和集合）、対象（「観点×条件」のますを埋めた対象）、未分類（はい / いいえ）、結果。複数の値は `;` と空白 1 つで区切る。
+- 結果の列: その段階の結果 JSON がなければ空。JSON があるときは、Markdown の「テストの状況」と同じ最終試行の判定（成功・失敗・スキップ・未実行）を出す。E2E はファイル・名前・project で、Vitest はファイルと `ancestorTitles` + `title` を `>` でつないだ名前で結ぶ。結ぶ結果がなければ「未実行」。数え方を 1 か所にまとめるために、Playwright の最終試行の判定を `playwright_outcome` に切り出した。Markdown の件数は変わらない。
+- 文字コード: BOM 付きの UTF-8（`utf-8-sig`）にした。理由: 日本語版の Excel は BOM のない CSV をダブルクリックで開くと Shift_JIS として読むため、テスト名が文字化けする。BOM があれば UTF-8 として開き、LibreOffice、Google スプレッドシート、Python（`utf-8-sig`）も読める。書き出しは Python 標準の `csv.writer`（RFC 4180 の引用、行の区切りは CRLF）。
+- pytest（`openfisca-japan:tools/test_report/test_report.py`）: 引用符・`,`・改行の往復と BOM、列名と順番、結果 JSON がないときの空、最終試行と一覧のキーによる結果の対応（同じキーの順番、未知の状態、結果がないときの「未実行」）、`--offline` の CLI で 9 件が 9 行になり、結果 JSON を置くと結果の列が埋まることを足した。既存の `--offline` のテストも `--csv` を `tmp_path` に向けた。
+- 文書: `openfisca-japan:tools/test_report/README.md` に「テストの一覧の CSV」の節（出し方・列・結果の対応・文字コード・使い方）を足した。`openfisca-japan:docs/test_note.md` の「レポートの読み方」に CSV の項目を足した（生成した区間の外）。
+- 検証: `python -m pytest tools/test_report` は 37 件が通った。`make test-report` は `frontend.md: 1248 tests; 153 targets; 0 unavailable lists`、`tests.csv: 1248 rows` を出した。CSV はヘッダーと合わせて 1,249 行で、先頭は BOM（`ef bb bf`）。未分類が `はい` の行は 0 件で、Markdown の「未分類のテスト（0）」と一致する。Markdown を作る `render` は変えていない。
+- 実行できなかったコマンド: `flake8 tools/test_report/report.py tools/test_report/test_report.py`、`ruff check tools/test_report`（承認待ちで実行できなかった）、変更前の `report.py` の出力との `frontend.md` の比較（プロダクトの worktree で `git show` が承認待ちになった）。specdojo-orchestrator が worktree で流す。
+- 残課題: Vitest の結果を一覧に結ぶキー（`ancestorTitles` + `title`）は、本物の `unit.results.json`・`ui.results.json` ではまだ確かめていない（このタスクではテストを実行していない）。結果を採ったあとに `結果` の列に「未実行」がないかを確かめる。
 
 ## 6. 関連ドキュメント
 
