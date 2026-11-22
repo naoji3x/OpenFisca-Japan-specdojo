@@ -112,3 +112,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_7438b003680e47c6b2419a4aa02c1970
+- v: 1
+  id: reg_65573dbace234be0a9675cd5d9ff1455
+  ts: "2026-11-22T06:53:05Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合された差分を specdojo-orchestrator が完了条件に照らして確かめた。統合の markdownlint の止まりは個票を直して再開した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-22"
+    - field: conclusion
+      from: "-"
+      to: テスト 1 件を 1 行にした CSV（UTF-8 の BOM 付き、1,248 行）を make test-report で tmp/test-report/tests.csv に出すようにした。Markdown の出力は変わらない（OpenFisca-Japan cf569f3、feature/frontend-test-report）
+  previous_event_id: reg_1d7ce398f0164d70b5996deb27fd4421

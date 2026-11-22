@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ssbd-frontend-test-report-csv
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T04:43:18Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-22T06:53:05Z"
+  conclusion: テスト 1 件を 1 行にした CSV（UTF-8 の BOM 付き、1,248 行）を make test-report で tmp/test-report/tests.csv に出すようにした。Markdown の出力は変わらない（OpenFisca-Japan cf569f3、feature/frontend-test-report）
   derived_from:
     - PJR-67TM
   depends_on:
