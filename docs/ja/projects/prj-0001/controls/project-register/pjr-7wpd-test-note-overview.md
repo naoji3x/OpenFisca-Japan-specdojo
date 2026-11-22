@@ -52,13 +52,23 @@ specdojo:
 - `docs/index.md` から新しい `test_note.md` と `frontend_test_note.md` の両方へ案内し、`docs/dev_note.md` のテストの節からも新しい `test_note.md` へ案内する。Jekyll のページとして見出しのリンク（`#…`）が切れない。
 - `python -m pytest tools/test_report` がすべて通る。`python tools/test_report/report.py --write-test-note` で作り直しても `docs/frontend_test_note.md` に差が出ない。`make test-report` の出力は、案内の文のパスのほかは変わらない。`npx markdownlint-cli2` を使えるなら、足した文書で通す。`dashboard` で `npm run lint`・`npm run pretty:check` が通る。依存は足さない。テストとアプリのコードは変えない。
 
+### 2 回目の完了条件（2026-11-22 に追加）
+
+specdojo-orchestrator が 1 回目の統合（`openfisca-japan:47b9ec7`）のあとに確かめた事実: 文書の数は、YAML を読む Python で数え直しても同じ（95・1,829・301・151・80・70）だった。ただし、文書のバックエンドの数え方の `grep -P` のコマンドは、devcontainer の ugrep 7.8.4 では文書の数を出すが、Debian の GNU grep 3.11（`LANG=C.UTF-8`）ではすべて 0 になる（日本語の変数の名前が `\w` に一致しない）。naoji の判断で、次を足して流し直す。
+
+- `openfisca-japan:docs/test_note.md` のバックエンドの数え方のコマンドを、既にある PyYAML で YAML を読む Python のコマンドに置き換える（`python -c` か、`python - <<'EOF'` のヒアドキュメント。道具のファイルは足さない）。変数の定義は `openfisca_japan/variables/` の `class …(Variable)`、ケースの `input` と `output` は YAML として読んだ値のキー（入れ子を含む）と変数の定義の名前の完全一致で数える。`generated/` を含め、ファイル・ケース・3 つの区分の数が今の文書の数と一致することを、そのコマンドを実際に流して確かめる。数え方の説明の文も、新しいコマンドに合わせて直す。
+- 文書のほかのコマンド（ファイル・ケースの数、pytest の `--collect-only`、見た目の比較の `--list`、契約テストを探す `grep`）も、GNU grep などの一般の環境で同じ結果になる書き方か確かめ、ならないものは直す。確かめ方を対応結果に書く。
+- `docs/` の外を指すリンク（`../tools/test_report/README.md`）を、`docs/_config.yml` の `source_base_url` と同じ `https://github.com/project-inclusive/OpenFisca-Japan/blob/main/` から始まる絶対の URL にする。`docs/` の中の文書どうしのリンクは今のままにする。
+- 1 回目の完了条件は、引き続き満たす。`python -m pytest tools/test_report` が通り、`--write-test-note` で `docs/frontend_test_note.md` に差が出ない。`dashboard` で `npm run lint`・`npm run pretty:check` が通る。上流のコードと文書に登録簿の ID と予定を書かない。
+
 ## 4. 作業内容
 
-| No  | 作業                                               | 担当 | 状態 | メモ                                                                                                                                           |
-| --- | -------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `frontend_test_note.md` に改名し、参照をすべて直す | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照） |
-| 2   | 層ごとの数を数え直し、数え方を決める               | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                |
-| 3   | 全体の入口の `test_note.md` を書き、案内を足す     | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                            |
+| No  | 作業                                                        | 担当 | 状態 | メモ                                                                                                                                           |
+| --- | ----------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `frontend_test_note.md` に改名し、参照をすべて直す          | DEV  | done | 中身は先頭の案内の 1 文（新しい `test_note.md` へのリンク）のほかは同じ。`git mv` は実行環境で使えず、内容を写して置き換えた（対応結果を参照） |
+| 2   | 層ごとの数を数え直し、数え方を決める                        | DEV  | done | バックエンドは `output`・`input` の区間のキーを変数の定義と完全一致で数える。コマンドは `test_note.md` に書いた                                |
+| 3   | 全体の入口の `test_note.md` を書き、案内を足す              | DEV  | done | 4 つの層の節。`docs/index.md` と `docs/dev_note.md` のテストの 2 つの節から案内した                                                            |
+| 4   | 数え方を Python に置き換え、外へのリンクを絶対の URL にする | DEV  | open | 2 回目                                                                                                                                         |
 
 ## 5. 対応結果
 
