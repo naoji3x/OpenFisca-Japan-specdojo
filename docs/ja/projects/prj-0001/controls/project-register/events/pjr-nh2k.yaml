@@ -60,3 +60,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_319918f6a6ff405aa5856f48e29cc267
+- v: 1
+  id: reg_ead671f9be444cb591d25ff65ba62044
+  ts: "2026-11-23T07:47:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: executor の環境では npm・git -C・node `<script>` が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: executor の環境では npm・git -C・node `<script>` が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「…"
+  previous_event_id: reg_a9f29b8281954c05aa1d2dd0901bd729

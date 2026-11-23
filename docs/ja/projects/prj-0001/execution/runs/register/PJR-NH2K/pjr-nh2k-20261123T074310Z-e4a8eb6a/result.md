@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-NH2K
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/plan.md
   started_at: "2026-11-23T07:43:11.090Z"
+  completed_at: "2026-11-23T07:47:14.449Z"
   agent: opus-executor
+  block_reason: "executor reported incomplete: executor の環境では npm・git -C・node `<script>` が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「…"
 ---
 
 # Edit Result
