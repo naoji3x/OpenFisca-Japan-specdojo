@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T04:52:59Z"
   due_on: null
+  block_reason: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
   derived_from:
     - PJR-1EB8
   commit_type: refactor
@@ -50,17 +51,80 @@ PR #514 のレビューの回答に沿い、viewpoints.yaml の形の検査を j
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当 | 状態 | メモ |
-| --- | ---------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | 開発の依存に jsonschema を足し、形の検査を置き換える       | DEV  | open | -    |
-| 2   | 道具のテストを新しい検査に合わせる                         | DEV  | open | -    |
-| 3   | devcontainer に YAML の拡張を足す                          | DEV  | open | -    |
-| 4   | 道具の pytest を手で流す運用と、検査の説明を文書に書く     | DEV  | open | -    |
-| 5   | PR の本文と Slack の予定を直し、レビューへの返信を用意する | DEV  | open | -    |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                                                                                                                    |
+| --- | ---------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 開発の依存に jsonschema を足し、形の検査を置き換える       | DEV  | done | `setup.py` に `jsonschema` を足し、`report.py` の検査を `Draft7Validator` に置き換えた                                                  |
+| 2   | 道具のテストを新しい検査に合わせる                         | DEV  | done | 消したテスト 1、直したテスト 2、足したテスト 2。`test_report.py` は 57 件                                                               |
+| 3   | devcontainer に YAML の拡張を足す                          | DEV  | open | `.devcontainer/devcontainer.json` は保護されたファイルで、executor の編集が拒まれた。案は「5. 対応結果」にある。人が反映する            |
+| 4   | 道具の pytest を手で流す運用と、検査の説明を文書に書く     | DEV  | done | `docs/test_note.md`・`docs/dev_note.md`・`tools/test_report/README.md` を直した                                                         |
+| 5   | PR の本文と Slack の予定を直し、レビューへの返信を用意する | DEV  | open | PR #514 の本文・Slack・レビューへの返信は外部への投稿で、executor は行わない。本文の直しと返信の案は「5. 対応結果」にある。人が投稿する |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容（`openfisca-japan`）
+
+- `setup.py`：`extras_require` の `dev` に `jsonschema >= 4.0.0, < 5.0.0` を足した。ほかの依存と `dashboard/package.json` は変えていない。
+- `tools/test_report/report.py`：自前の検査（`SCHEMA_RULES`・`SCHEMA_NOTES`・`SCHEMA_TYPES`・`load_schema` の検査の部分・`type_name`・`shape_errors`・`resolve`）を消し、`check_shape` を `jsonschema` の `Draft7Validator` で `viewpoints.schema.json` を当てる形にした。`load_schema` はスキーマを読むだけにした。`viewpoints.schema.json` は変えていない。
+  - 誤りごとに `キーの道すじ: jsonschema の文` を 1 行ずつ、並べ替えて出す（例: `(root).stages[1]: Additional properties are not allowed ('comand' was unexpected)`）。
+  - `oneOf`（`features` の `files` の要素）は、値と同じ型の形での誤りを出す（例: `(root).features[0].files[4]: 'qualities' is a required property`）。どの形の型にも合わないときは `is not valid under any of the given schemas` を出す。
+  - `propertyNames` の誤りは、キーの名前を道すじに足す（例: `(root).viewpoints.Input: 'Input' does not match '^[a-z0-9]+$'`）。
+  - `jsonschema` が入っていないときは、`make install` を流すよう案内する文で止まる（`SystemExit`）。
+  - 形の検査は今までどおり `main` の YAML を読んだ直後にあり、内容の検査とテストの一覧より先に止まる。
+- `tools/test_report/test_report.py`：
+  - 消したテスト 1 件：`test_checker_applies_every_schema_keyword`。
+  - 直したテスト 2 件：`test_shape_errors_name_the_key_path`（期待する文を `jsonschema` の文に変え、誤りが 1 行であることも確かめる）、`test_cli_checks_shape_before_reading_tests`（期待する文を `'targets' is a required property` に変えた）。
+  - 足したテスト 2 件：`test_shape_errors_list_every_problem`（誤りが 2 つなら 2 行出る）、`test_shape_check_asks_for_make_install_without_jsonschema`（`jsonschema` がないと `make install` の案内で止まる）。
+  - 件数：`test_report.py` は 56 件から 57 件、道具の pytest の合計は 62 件から 63 件。
+- `docs/test_note.md`：「道具」の節の件数を 63 件（`test_report.py` 57 件）に直し、「流し方と CI」を、道具とそのテストを変えたときに変えた人が手で流して PR の本文に結果を書き、CI には入れないと決めた運用に書き直した。「残っていること」の「CI で流れない」を消した。
+- `docs/dev_note.md`：テストのレポートの定義の節に、CI が道具の pytest も流さないこと、`jsonschema` による形の検査（`make install` で入る）を書き、確かめのコマンドを手で流して pytest の結果を PR の本文に書く運用にした。
+- `tools/test_report/README.md`：前提を `make install` の開発の依存（PyYAML・`jsonschema`）に直し、道具の pytest を手で流す運用を書いた。「`viewpoints.yaml` の構成」の生成のときとスキーマを直すときの説明を、`Draft7Validator` と draft-07 のキーワードに合わせた。
+- `bindings` の推定とテストを作る skill は、完了条件どおり行っていない。
+
+### 検査の結果
+
+- `python -m pytest tools/test_report tools/make_docs`：63 件が通った。
+- `python tools/test_report/report.py --write-test-note`：流した。commit 済みの文書と生成し直した結果を比べる pytest が通っているため、`docs/frontend_test_note.md` に差はない。executor の環境では `git diff` を流せなかったため、人が `git diff --exit-code -- docs/frontend_test_note.md` で確かめる。
+- `make test-report`：1,248 件・対象 153・一覧の取得の失敗 0。未分類のテストは 0 件。
+- `dashboard` で `npm run lint`・`npm run pretty:check`：通った（`dashboard` は変えていない）。
+- `make check-style`・`make check-docs`：executor の環境ではコマンドの実行の許可がなく、流せなかった（`flake8`・`ruff` を直接流すことも拒まれた）。人がリポジトリのルートで流す。
+- 作業のブランチ：executor の環境では `openfisca-japan` で `git` を流せず、ブランチが `feature/frontend-test-report`（PR #514）であることを確かめていない。人が確かめる。
+
+### 保護された設定の変更の案（devcontainer）
+
+`.devcontainer/devcontainer.json` の `customizations.vscode.extensions` の `"esbenp.prettier-vscode",` の次に、次を足す。
+
+```jsonc
+        // tools/test_report/viewpoints.yaml の補完と誤りの表示。先頭の
+        // `# yaml-language-server: $schema=./viewpoints.schema.json` でスキーマを当てる。
+        "redhat.vscode-yaml",
+```
+
+### PR #514 の本文の直しの案
+
+- 「道具のテスト」の説明を、「道具の pytest（`python -m pytest tools/make_docs tools/test_report`、63 件）は CI に入れず、道具とそのテストを変えたときに手で流す。この PR では手で流して通った」に直す。
+- 「`viewpoints.yaml` の形の検査」の説明を、「`jsonschema`（開発の依存に追加）の `Draft7Validator` で `viewpoints.schema.json` を当て、誤りをキーの道すじつきで 1 行ずつ出す。自前の検査は消した」に直す。
+- 「devcontainer に `redhat.vscode-yaml` を足し、`viewpoints.yaml` の補完と誤りの表示を出す」を足す（上の案を反映したあと）。
+- 「`bindings` の推定は見送る」「テストを作る skill は区切り 6.5 の PR で、質問の流れのテストと XState のテストの整理に合わせて入れる」を、この PR で扱わないこととして書く。
+
+### レビューへの返信の案（Syuparn さんへ）
+
+devcontainer の変更の案を反映したあとに送る。
+
+> ご確認ありがとうございます。いただいた点に沿って直しました。
+>
+> - 道具の pytest は CI に入れず、道具とそのテストを変えたときに手で流す運用とし、`docs/test_note.md`・`docs/dev_note.md`・`tools/test_report/README.md` に書きました。
+> - 形の検査は `jsonschema` の `Draft7Validator` に任せ、自前の検査とそのテストを消しました。`jsonschema` は `setup.py` の `dev` の依存に足しています（`make install` で入ります）。
+> - `redhat.vscode-yaml` を devcontainer の拡張に足しました。
+> - `bindings` の推定は見送ります。
+> - テストを作る skill は、質問の流れのテストと XState のテストの整理と合わせて、区切り 6.5 の PR で入れます。
+
+Slack の予定は、テストを作る skill を区切り 6.5 の PR に回したことに合わせて、人が直す。
+
+### 残課題
+
+- devcontainer の変更の案を反映する（保護された設定のため人が行う）。
+- `make check-style`・`make check-docs` を流し、`docs/frontend_test_note.md` に差がないことを `git diff` で確かめ、作業のブランチを確かめる。
+- PR #514 の本文を直し、レビューに返信し、Slack の予定を直す。
 
 ## 6. 関連ドキュメント
 

@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-0WJH
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/plan.md
   started_at: "2026-11-23T04:55:40.724Z"
+  completed_at: "2026-11-23T05:05:24.928Z"
   agent: opus-executor
+  block_reason: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
 ---
 
 # Edit Result

@@ -54,3 +54,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_04363a471c6246e593315d188b4174a4
+- v: 1
+  id: reg_8eb9ff9814d648d4b0a1384d9ad0ad36
+  ts: "2026-11-23T05:05:27Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
+  previous_event_id: reg_eac05b5ba9b144d69a88daad57dc6cd3
