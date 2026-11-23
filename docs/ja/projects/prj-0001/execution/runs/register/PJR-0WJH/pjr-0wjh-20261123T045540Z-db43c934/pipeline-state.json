@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-0WJH",
+  "run_id": "pjr-0wjh-20261123T045540Z-db43c934",
+  "updated_at": "2026-11-23T05:08:16.668Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T05:07:04.271Z",
+      "completed_at": "2026-11-23T05:08:08.096Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T05:08:08.100Z",
+      "completed_at": "2026-11-23T05:08:16.528Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T05:08:16.668Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-test-report"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-23T05:07:04.261Z",
+      "notes": [
+        "オーケストレーターが worktree で次を済ませた。(1) openfisca-japan の .devcontainer/devcontainer.json に、案どおり redhat.vscode-yaml とコメント 2 行を足した（利用者が 2026-11-23 に承認済み。再び編集しない）。(2) リポジトリのルートで make check-style と make check-docs が通った。(3) python tools/test_report/report.py --write-test-note のあと git diff --exit-code -- docs/frontend_test_note.md の差はなかった。(4) python -m pytest tools/test_report tools/make_docs は 63 件が通った。(5) 個票の markdownlint は 0 件。(6) 作業のブランチは feature/frontend-test-report から切った worktree で、統合先は feature/frontend-test-report。コードと文書は変えず、個票だけを直して完了にすること：作業内容の 3 を done にし、5 は「PR の本文・Slack・返信はオーケストレーターと利用者が行う（この項目の executor の範囲外）」として done にする。対応結果の検査の結果と残課題を、上の事実に合わせて書き直す。レビューへの返信の案の『区切り 6.5 の PR』は、上流の読み手に通じるように『質問の流れのテストを足す次の PR』に直す。"
+      ]
+    }
+  ]
+}

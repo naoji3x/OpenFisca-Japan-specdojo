@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T04:52:59Z"
   due_on: null
-  block_reason: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
   derived_from:
     - PJR-1EB8
   commit_type: refactor
@@ -51,13 +50,13 @@ PR #514 のレビューの回答に沿い、viewpoints.yaml の形の検査を j
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当 | 状態 | メモ                                                                                                                                    |
-| --- | ---------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 開発の依存に jsonschema を足し、形の検査を置き換える       | DEV  | done | `setup.py` に `jsonschema` を足し、`report.py` の検査を `Draft7Validator` に置き換えた                                                  |
-| 2   | 道具のテストを新しい検査に合わせる                         | DEV  | done | 消したテスト 1、直したテスト 2、足したテスト 2。`test_report.py` は 57 件                                                               |
-| 3   | devcontainer に YAML の拡張を足す                          | DEV  | open | `.devcontainer/devcontainer.json` は保護されたファイルで、executor の編集が拒まれた。案は「5. 対応結果」にある。人が反映する            |
-| 4   | 道具の pytest を手で流す運用と、検査の説明を文書に書く     | DEV  | done | `docs/test_note.md`・`docs/dev_note.md`・`tools/test_report/README.md` を直した                                                         |
-| 5   | PR の本文と Slack の予定を直し、レビューへの返信を用意する | DEV  | open | PR #514 の本文・Slack・レビューへの返信は外部への投稿で、executor は行わない。本文の直しと返信の案は「5. 対応結果」にある。人が投稿する |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                                                                                                                  |
+| --- | ---------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 開発の依存に jsonschema を足し、形の検査を置き換える       | DEV  | done | `setup.py` に `jsonschema` を足し、`report.py` の検査を `Draft7Validator` に置き換えた                                                |
+| 2   | 道具のテストを新しい検査に合わせる                         | DEV  | done | 消したテスト 1、直したテスト 2、足したテスト 2。`test_report.py` は 57 件                                                             |
+| 3   | devcontainer に YAML の拡張を足す                          | DEV  | done | 保護されたファイルのため、利用者の承認を得てオーケストレーターが案どおり `redhat.vscode-yaml` とコメント 2 行を足した                 |
+| 4   | 道具の pytest を手で流す運用と、検査の説明を文書に書く     | DEV  | done | `docs/test_note.md`・`docs/dev_note.md`・`tools/test_report/README.md` を直した                                                       |
+| 5   | PR の本文と Slack の予定を直し、レビューへの返信を用意する | DEV  | done | PR の本文・Slack・返信はオーケストレーターと利用者が行う（この項目の executor の範囲外）。本文の直しと返信の案は「5. 対応結果」にある |
 
 ## 5. 対応結果
 
@@ -83,15 +82,16 @@ PR #514 のレビューの回答に沿い、viewpoints.yaml の形の検査を j
 ### 検査の結果
 
 - `python -m pytest tools/test_report tools/make_docs`：63 件が通った。
-- `python tools/test_report/report.py --write-test-note`：流した。commit 済みの文書と生成し直した結果を比べる pytest が通っているため、`docs/frontend_test_note.md` に差はない。executor の環境では `git diff` を流せなかったため、人が `git diff --exit-code -- docs/frontend_test_note.md` で確かめる。
+- `python tools/test_report/report.py --write-test-note` のあとの `git diff --exit-code -- docs/frontend_test_note.md`：差はなかった（オーケストレーターが確かめた）。
 - `make test-report`：1,248 件・対象 153・一覧の取得の失敗 0。未分類のテストは 0 件。
 - `dashboard` で `npm run lint`・`npm run pretty:check`：通った（`dashboard` は変えていない）。
-- `make check-style`・`make check-docs`：executor の環境ではコマンドの実行の許可がなく、流せなかった（`flake8`・`ruff` を直接流すことも拒まれた）。人がリポジトリのルートで流す。
-- 作業のブランチ：executor の環境では `openfisca-japan` で `git` を流せず、ブランチが `feature/frontend-test-report`（PR #514）であることを確かめていない。人が確かめる。
+- `make check-style`・`make check-docs`：リポジトリのルートで通った（executor の環境では流せず、オーケストレーターが流した）。
+- 個票の markdownlint：0 件。
+- 作業のブランチ：`feature/frontend-test-report`（PR #514）から切った worktree で、統合先は `feature/frontend-test-report`（オーケストレーターが確かめた）。
 
-### 保護された設定の変更の案（devcontainer）
+### devcontainer の変更（保護された設定）
 
-`.devcontainer/devcontainer.json` の `customizations.vscode.extensions` の `"esbenp.prettier-vscode",` の次に、次を足す。
+`.devcontainer/devcontainer.json` は保護されたファイルのため executor の編集は拒まれた。利用者が 2026-11-23 に承認し、オーケストレーターが `customizations.vscode.extensions` の `"esbenp.prettier-vscode",` の次に、次を足した。
 
 ```jsonc
         // tools/test_report/viewpoints.yaml の補完と誤りの表示。先頭の
@@ -103,12 +103,10 @@ PR #514 のレビューの回答に沿い、viewpoints.yaml の形の検査を j
 
 - 「道具のテスト」の説明を、「道具の pytest（`python -m pytest tools/make_docs tools/test_report`、63 件）は CI に入れず、道具とそのテストを変えたときに手で流す。この PR では手で流して通った」に直す。
 - 「`viewpoints.yaml` の形の検査」の説明を、「`jsonschema`（開発の依存に追加）の `Draft7Validator` で `viewpoints.schema.json` を当て、誤りをキーの道すじつきで 1 行ずつ出す。自前の検査は消した」に直す。
-- 「devcontainer に `redhat.vscode-yaml` を足し、`viewpoints.yaml` の補完と誤りの表示を出す」を足す（上の案を反映したあと）。
-- 「`bindings` の推定は見送る」「テストを作る skill は区切り 6.5 の PR で、質問の流れのテストと XState のテストの整理に合わせて入れる」を、この PR で扱わないこととして書く。
+- 「devcontainer に `redhat.vscode-yaml` を足し、`viewpoints.yaml` の補完と誤りの表示を出す」を足す。
+- 「`bindings` の推定は見送る」「テストを作る skill は、質問の流れのテストを足す次の PR で、XState のテストの整理に合わせて入れる」を、この PR で扱わないこととして書く。
 
 ### レビューへの返信の案（Syuparn さんへ）
-
-devcontainer の変更の案を反映したあとに送る。
 
 > ご確認ありがとうございます。いただいた点に沿って直しました。
 >
@@ -116,15 +114,14 @@ devcontainer の変更の案を反映したあとに送る。
 > - 形の検査は `jsonschema` の `Draft7Validator` に任せ、自前の検査とそのテストを消しました。`jsonschema` は `setup.py` の `dev` の依存に足しています（`make install` で入ります）。
 > - `redhat.vscode-yaml` を devcontainer の拡張に足しました。
 > - `bindings` の推定は見送ります。
-> - テストを作る skill は、質問の流れのテストと XState のテストの整理と合わせて、区切り 6.5 の PR で入れます。
+> - テストを作る skill は、質問の流れのテストと XState のテストの整理と合わせて、質問の流れのテストを足す次の PR で入れます。
 
-Slack の予定は、テストを作る skill を区切り 6.5 の PR に回したことに合わせて、人が直す。
+Slack の予定は、テストを作る skill を区切り 6.5 の PR に回したことに合わせて直す。
 
 ### 残課題
 
-- devcontainer の変更の案を反映する（保護された設定のため人が行う）。
-- `make check-style`・`make check-docs` を流し、`docs/frontend_test_note.md` に差がないことを `git diff` で確かめ、作業のブランチを確かめる。
-- PR #514 の本文を直し、レビューに返信し、Slack の予定を直す。
+- この項目の executor の範囲に残課題はない。
+- PR #514 の本文の直し、レビューへの返信、Slack の予定の直しは、上の案をもとにオーケストレーターと利用者が行う。
 
 ## 6. 関連ドキュメント
 

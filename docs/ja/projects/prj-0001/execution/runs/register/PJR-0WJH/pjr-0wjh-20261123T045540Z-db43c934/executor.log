@@ -1,0 +1,17 @@
+PJR-0WJH の個票は直し終え、完了にできる状態です。再開の指示どおり、コードと文書には触れていません。直したのは個票 `pjr-0wjh-frontend-test-report-review-514.md` だけです。直したあとに prettier で整え、markdownlint は 0 件でした。
+
+- **作業内容の表**：3 を `done` にし、メモに、保護されたファイルのため利用者の承認を得てオーケストレーターが `redhat.vscode-yaml` とコメント 2 行を足したことを書きました。`.devcontainer/devcontainer.json` を読み、足した行が入っていることも確かめています。5 は「PR の本文・Slack・返信はオーケストレーターと利用者が行う（この項目の executor の範囲外）」として `done` にしました。`open` の行と `_TODO_` は残っていません。
+- **検査の結果**：オーケストレーターが確かめた次の事実に書き直しました。
+  - `make check-style` と `make check-docs` が通った
+  - `report.py --write-test-note` のあと `docs/frontend_test_note.md` に差がなかった
+  - 個票の markdownlint は 0 件
+  - 作業のブランチは `feature/frontend-test-report` から切った worktree で、統合先も同じブランチ
+- **devcontainer の節**：「変更の案」から、承認を得てオーケストレーターが足したという記録に改めました。
+- **上流に出す文**：レビューへの返信の案と PR 本文の直しの案にあった「区切り 6.5 の PR」を、「質問の流れのテストを足す次の PR」に直しました。
+- **残課題**：executor の範囲に残っている作業はありません。PR の本文、返信、Slack はオーケストレーターと利用者が行う、と書きました。
+
+`openfisca-japan` の 6 ファイルは、前の試みで変えたものがそのまま差分に残っています。`tmp/probe/` の 2 ファイルは前の試みが作った使い捨てのファイルで、commit から外れるため残したままにしています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Updated only the ticket: work rows 3 and 5 are done, the check results and remaining items now match the orchestrator's verified facts, the devcontainer section records the applied change, and the upstream-facing drafts now say 'the next PR that adds the question-flow tests' instead of '区切り 6.5 の PR'. No code or product docs were changed in this attempt.","handoff":["The PR #514 description update, the reply to Syuparn's review and the Slack plan update are left to the orchestrator and the user. The drafts are in the ticket's 5. 対応結果."],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md","status":"passed","summary":"formatted"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script not defined","reason":"package.json has no validate:history-links script"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md"},{"target":"tmp/probe/__pycache__/test_probe.cpython-311-pytest-8.4.2.pyc","status":"unchanged","reason":"Scratch file a previous attempt left under tmp/, which commits exclude; not a deliverable"},{"target":"tmp/probe/test_probe.py","status":"unchanged","reason":"Scratch file a previous attempt left under tmp/, which commits exclude; not a deliverable"},{"target":"openfisca-japan:docs/dev_note.md","status":"changed","path":"openfisca-japan:docs/dev_note.md"},{"target":"openfisca-japan:docs/test_note.md","status":"changed","path":"openfisca-japan:docs/test_note.md"},{"target":"openfisca-japan:setup.py","status":"changed","path":"openfisca-japan:setup.py"},{"target":"openfisca-japan:tools/test_report/README.md","status":"changed","path":"openfisca-japan:tools/test_report/README.md"},{"target":"openfisca-japan:tools/test_report/report.py","status":"changed","path":"openfisca-japan:tools/test_report/report.py"},{"target":"openfisca-japan:tools/test_report/test_report.py","status":"changed","path":"openfisca-japan:tools/test_report/test_report.py"}]}
+</specdojo_executor_evidence>
