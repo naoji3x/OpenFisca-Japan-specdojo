@@ -49,64 +49,95 @@ spike/frontend-upgrade-all で Chakra UI 3 に上げ、テストが通るかと�
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ                                                                                                                                                                                                  |
-| --- | ---------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Chakra UI 3 に上げ、使っている部品を直す | DEV  | open | 2026-11-23 の executor の環境では `npm` と `openfisca-japan` での `git` が権限で止まり、依存を入れられず `spike/frontend-upgrade-all` にも切り替えられなかった。直す範囲だけを洗い出した（5. を参照） |
-| 2   | テストを流し、通らないものを分ける       | DEV  | open | 1 が済んでいないため流していない                                                                                                                                                                      |
-| 3   | 見た目の差を画面ごとにまとめる           | DEV  | open | 1 が済んでいないため流していない。`compare` はオーケストレーターが流す                                                                                                                                |
+| No  | 作業                                     | 担当 | 状態 | メモ                                                                                                                                                        |
+| --- | ---------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Chakra UI 3 に上げ、使っている部品を直す | DEV  | done | 依存の入れ替えはオーケストレーター、`dashboard/src` の 31 ファイルの書き換えは executor が行った（5.2）。executor の環境では `tsc` を流せず、型の確認は未済 |
+| 2   | テストを流し、通らないものを分ける       | DEV  | open | executor の環境では `npm`・`node_modules/.bin` の実行が承認待ちで止まるため流していない。オーケストレーターが流し、結果を 5.4 の観点で分ける                |
+| 3   | 見た目の差を画面ごとにまとめる           | DEV  | open | `bash e2e/visual/docker.sh compare` はオーケストレーターが流す。予想される差は 5.5                                                                          |
 
 ## 5. 対応結果
 
-### 5.1 止まった理由（2026-11-23 の executor の実行）
+### 5.1 依存の版（`dashboard`）
 
-- executor のサンドボックスでは、`npm`（`npm --version` も含む）、`openfisca-japan` の worktree での `git`、`node -e` が承認待ちで止まった。完了条件のとおり、依存を入れずにここで止めた。`openfisca-japan` のコードは変えていない。
-- 今の版（`dashboard/node_modules` で確かめた）：`@chakra-ui/react` 2.10.10、`@chakra-ui/icons` 2.2.6、`framer-motion` 11.18.2。`@emotion/react` と `@emotion/styled` は `package.json` の `^11.14.0` と `^11.14.1`。
+| 依存               | 前                 | 後                                        |
+| ------------------ | ------------------ | ----------------------------------------- |
+| `@chakra-ui/react` | 2.10.10            | 3.38.0                                    |
+| `@emotion/react`   | `^11.14.0`         | 11.14.0                                   |
+| `@chakra-ui/icons` | 2.2.6              | 外した                                    |
+| `framer-motion`    | 11.18.2            | 外した                                    |
+| `@emotion/styled`  | `^11.14.1`         | 外した                                    |
+| アイコン           | `@chakra-ui/icons` | `react-icons` 5.7.0（もとから依存にある） |
 
-### 5.2 入れたい版と打つコマンド
+入れ替えは 2026-11-23 にオーケストレーターが `spike/frontend-upgrade-all` の f7042c4 からの worktree で `npm install @chakra-ui/react@^3 @emotion/react@^11` と `npm uninstall @chakra-ui/icons framer-motion @emotion/styled` を流して行った。そのときの `npx tsc --noEmit -p .` は誤り 97 件（30 ファイル）で、全文は `openfisca-japan` の `tmp/spike-s3-tsc.txt` にある。
 
-`openfisca-japan` の `spike/frontend-upgrade-all` で、`npm` と `git` を使える環境から流す。
+### 5.2 直したファイルと方針
 
-```bash
-git switch spike/frontend-upgrade-all   # 無ければ PJR-NH2K の結果（S2）から作る
-cd dashboard
-npm install @chakra-ui/react@^3 @emotion/react@^11
-npm uninstall @chakra-ui/icons framer-motion @emotion/styled
-```
+`dashboard/src` の 31 ファイル（変更 30、新規 1）。行の数の見当は追加 約 450、削除 約 350（executor の環境では `git diff --stat` を流せず、手で数えた見当）。`package.json` と `package-lock.json` は触っていない。
 
-- `@chakra-ui/react` は 3 系の最新を入れる。3 は `framer-motion` と `@emotion/styled` を使わず、`@chakra-ui/icons` もなくなる。アイコンは、もう依存にある `react-icons` に置き換える（たとえば `ExternalLinkIcon` は `react-icons/lu` の `LuExternalLink`）。
-- _ASSUMPTION_：Chakra UI 公式の移行の道具（`@chakra-ui/codemod` など）が 3 への書き換えに使えるかは確かめていない。使えるなら、手で直す前に流して差分を見る。
+| 区分                 | v2 の書き方 → v3 の書き方                                                                                                                                                                                                                                                                     | ファイル                                                                                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| プロバイダーとテーマ | `extendTheme` → `createSystem(defaultConfig, defineConfig({ globalCss, theme.tokens.fonts }))`、`ChakraProvider theme` → `value={system}`                                                                                                                                                     | `main.tsx`                                                                                                                                                 |
+| テストの補助         | `<ChakraProvider>` → `<ChakraProvider value={defaultSystem}>`。v3 で `value` が必須になったため。v2 でもアプリのテーマを渡さず既定のテーマだったので、それに合わせた                                                                                                                          | `questionTemplateTestUtils.tsx`                                                                                                                            |
+| リスト               | `UnorderedList` / `OrderedList` → `List.Root as="ul"` / `as="ol"`。`ListItem` は v3 にも残っているので変えていない                                                                                                                                                                            | `Description.tsx`、`PrivacyPolicy.tsx`、`Terms.tsx`、`spouseExistsButSingleParent.tsx`、`emptyResults.tsx`                                                 |
+| リンク               | `Link isExternal` → `target="_blank" rel="noopener noreferrer"`                                                                                                                                                                                                                               | `PrivacyPolicy.tsx`                                                                                                                                        |
+| ボタンのリンク       | `Button as={RouterLink} to` / `as="a" href` → `Button asChild` の中に `RouterLink` / `a`。`onClick`・`data-testid` は `Button` に残し、子へ渡る                                                                                                                                               | `TermsModal.tsx`、`GenericError.tsx`、`NotFoundError.tsx`、`FormResponseError.tsx`、`linkButton.tsx`、`externalLinks.tsx`、`topPage.tsx`、`result.tsx`     |
+| props の名前         | `isDisabled` → `disabled`、`isLoading` → `loading`、`useDisclosure().isOpen` → `open`、`Spinner` の `thickness` / `speed` → `borderWidth` / `animationDuration`                                                                                                                               | `questionFrame.tsx`、`TermsModal.tsx`、`result.tsx`、`topPage.tsx`                                                                                         |
+| 同意のモーダル       | `Modal*` → `Dialog.Root`（`open`・`onOpenChange`・`closeOnInteractOutside={false}`）、`Portal`・`Backdrop`・`Positioner`・`Content`・`Header`・`Body`・`Footer`、閉じるは `Dialog.CloseTrigger asChild` + `CloseButton`（名前は v2 と同じ「Close」）。中の「一覧」も同じ形の入れ子の `Dialog` | `TermsModal.tsx`                                                                                                                                           |
+| チェックボックス     | `Checkbox isChecked onChange colorScheme` → `Checkbox.Root checked onCheckedChange colorPalette` + `HiddenInput`・`Control`・`Label`。`data-testid` は `Root`（`label`）に置いた                                                                                                              | `TermsModal.tsx`                                                                                                                                           |
+| アコーディオン       | `Accordion allowMultiple` → `Accordion.Root multiple collapsible`、`AccordionItem` に `value`（添字の文字列）、`AccordionButton` / `AccordionIcon` / `AccordionPanel` → `ItemTrigger` / `ItemIndicator` / `ItemContent` + `ItemBody`                                                          | `benefit.tsx`、`applicable.tsx`、`loanAccordion.tsx`                                                                                                       |
+| ツールチップ         | `Tooltip label isOpen bg` → `Tooltip.Root open` + `Trigger asChild` + `Portal` + `Positioner` + `Content`。v2 のテーマの `Tooltip` の `baseStyle`（余白・角）は、アプリで 1 か所の `Tooltip.Content` に直に書いた                                                                             | `loan.tsx`                                                                                                                                                 |
+| フォーム             | `FormControl` / `FormLabel` → `Field.Root` / `Field.Label`                                                                                                                                                                                                                                    | `questions/template/` の 8 ファイル（address・age・amountOfMoney・childrenAge・multipleSelection・personNum・selection・yesNo の `*QuestionTemplate.tsx`） |
+| セレクト             | `Select placeholder` → `NativeSelect.Root`（幅）+ `NativeSelect.Field`（値・高さ・文字・`data-testid`・`placeholder`）+ `Indicator`。ネイティブの `select` のまま（テストは `combobox` と `selectOptions` を使う）                                                                            | `addressQuestionTemplate.tsx`、`childrenAgeQuestionTemplate.tsx`                                                                                           |
+| その他の部品         | `Progress` → `Progress.Root` + `Track` + `Range`、`Tag variant="unstyled"` → `Tag.Root unstyled` + `Tag.Label`                                                                                                                                                                                | `questionFrame.tsx`、`calculationLabel.tsx`                                                                                                                |
+| アイコン             | `@chakra-ui/icons` の `ExternalLinkIcon` / `InfoIcon` → 新しい `components/icons.tsx`（`Icon asChild` で `react-icons/md` の `MdOpenInNew` / `MdInfo` を包み、`Tooltip.Trigger asChild` で使えるよう ref を渡す）                                                                             | `icons.tsx`（新規）、`result.tsx`、`helpDesk.tsx`、`benefit.tsx`、`applicable.tsx`、`loanAccordion.tsx`、`loan.tsx`                                        |
 
-### 5.3 直すところの見当（`dashboard/src` を grep した数）
+テストのコード（`*.test.tsx`・`*.spec.ts`）と期待値は変えていない。`uiCompatibility.browser.test.tsx` の `isOpen` は `TermsModal` 自身の props なので、そのままでよい。
 
-Chakra UI か `framer-motion` を import しているファイルは 36。v3 で書き方の変わるものは次のとおり。
+### 5.3 自信のないところ（オーケストレーターの `tsc`・テストで見てほしいところ）
 
-| 区分                 | 今の書き方（使っている数）                                                                          | v3 での書き方                                                                                               | 主なファイル                                                                                      |
-| -------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| プロバイダーとテーマ | `ChakraProvider theme`（6）、`extendTheme`（2）、`defineStyleConfig`（2。`Tooltip` の `baseStyle`） | `ChakraProvider value={system}` と `createSystem(defaultConfig, …)`、recipe                                 | `src/main.tsx`、`src/components/questions/template/questionTemplateTestUtils.tsx`（テストの補助） |
-| リスト               | `UnorderedList`（22）、`ListItem`（116）                                                            | `List.Root` / `List.Item`                                                                                   | `Terms.tsx`、`PrivacyPolicy.tsx`、`Description.tsx` など                                          |
-| フォーム             | `FormControl`（28）、`FormLabel`（26）                                                              | `Field.Root` / `Field.Label`                                                                                | `questions/template/*QuestionTemplate.tsx`                                                        |
-| 開閉する部品         | `Accordion*`（約 47）、`Modal*`（約 33）、`Tooltip`（4）、`useDisclosure`（2）                      | `Accordion.Root` / `Item` / `ItemTrigger` / `ItemContent`、`Dialog.*`、`Tooltip.*`、`open` / `onOpenChange` | `result/loanAccordion.tsx`、`TermsModal.tsx`、`result/*.tsx`                                      |
-| 選ぶ部品             | `Checkbox`（5）、`Select`（8）                                                                      | `Checkbox.Root` / `Control` / `Label`、`NativeSelect.*` か `Select.*`                                       | `multipleSelectionQuestionTemplate.tsx`、`addressQuestionTemplate.tsx` など                       |
-| props の名前         | `isOpen`（11）、`isChecked`（6）、`isDisabled`（2）、`isLoading`（1）、`colorScheme`（2）           | `open`、`checked`、`disabled`、`loading`、`colorPalette`                                                    | 上の各ファイル                                                                                    |
-| アイコン             | `ExternalLinkIcon`（15）、`InfoIcon`（2）、`AccordionIcon`（6）                                     | `react-icons` と `Accordion.ItemIndicator`                                                                  | `result/*.tsx`、`Description.tsx` など                                                            |
-| その他               | `Progress`（2）、`Tag`（3）                                                                         | `Progress.Root` / `Track` / `Range`、`Tag.Root` / `Label`                                                   | `src/state/progress.ts` の名前と取り違えないよう見る                                              |
+executor の環境では `tsc`・`npm`・`git diff` を流せなかったため、型と動きはどれも確かめていない。v3 の型定義（`node_modules/@chakra-ui/react/dist/types`）を読んで合わせた。
 
-- 見当：書き換えは 30 ファイル前後、数百行。部品を組み立てる形（`X.Root` / `X.Item`）に変わるものが多く、置き換えの大半は機械的にできる見込み。
-- テストに触れそうなもの：`questionTemplateTestUtils.tsx`（`ChakraProvider` の包み）と `src/components/layout/uiCompatibility.browser.test.tsx`（`isOpen` などを使う）。`ChakraProvider` の包みは、アプリと同じ `system` を渡すように直すことになる見込み。期待値は変えない。
-- 見た目：v3 では既定のトークン（色・余白・文字の大きさ・角の丸み）と `Tooltip` / `Accordion` / `Modal`（`Dialog`）の形が変わるため、`compare` で差が出るのは質問の画面、結果の画面、規約の `Modal` が中心になると見ている。差の数と中身は、流してから書く。
+- 型：`Icon` を `forwardRef` で包み `asChild` で `react-icons` を渡す形、`Tag.Root` の `unstyled` と `size` の併用、`Spinner` の `animationDuration`、`Field.Root` の `paddingRight` は、新しい誤りになるかもしれない。
+- 同意のモーダル：Escape で閉じたときに起点へフォーカスが戻るのは Zag の `restoreFocus` の既定に頼っている。入れ子の `Dialog` で Escape が内側だけを閉じるかは未確認。v2 で使っていなかった `onOpen` を、`onOpenChange` の `open: true` のときに呼ぶようにした（トリガーが無いので、実際には呼ばれない見込み）。
+- 開始のボタン：`asChild` の `a` に `disabled` 属性が付く。v2 も同じだったと見ている。テストは `href` で同意の門を見ているので影響しない見込み。
+- アコーディオン：矢印キーでのフォーカス移動と、Enter / Space での開閉は Zag の動きに頼っている。`value` を添字にしたので、並びが変わると開いている項目がずれる（v2 も添字で同じ）。
+- ツールチップ：`open` だけを渡し `onOpenChange` を渡していないので、Zag のホバーやフォーカスの動きは効かず、アイコンの `onMouseEnter` などで開閉する（v2 と同じ）。アイコンの `svg` はフォーカスを受けない。
+- `Field.Root`：v2 と同じく、住所の 2 つの `select` は 1 つの `Field` の中にあり、同じ id を受ける。v3 の `Field.Root` の DOM（属性・`role`）が v2 と違うと、ARIA のスナップショットに差が出る。
+- テストの補助の `buttonBackground`：Emotion のクラスの規則の `background` を読む。v3 で `bg` が `background` に出るか、規則の `selectorText` が `.クラス名` のままかは未確認。
+- jsdom のテスト：v3（Zag）が jsdom に無い API（`ResizeObserver` など）を使うと、`vitest` の設定に補いが要る。
 
-### 5.4 まだ流していない検査
+### 5.4 検査
 
-`dashboard` での `npm ci`・`npm run build`・`npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`、ルートでの `make test-report`、`bash e2e/visual/docker.sh compare` は、いずれも 5.1 の理由で流していない。
+`dashboard` の `npm ci`・`npm run build`・`npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`、ルートの `make test-report`、`bash e2e/visual/docker.sh compare` は、executor の環境では流せなかった（`npm` と `node_modules/.bin` の実行が承認待ちで止まる）。オーケストレーターが流す。整形だけは、プロジェクトのリポジトリの Prettier 3.8 を直したファイルに当てて見た。差は、`dashboard` の Prettier 3.0.3 と 3.8 とで書き方の違う入れ子の三項演算子だけで、直す前からある。`dashboard` の 3.0.3 での `pretty:check` はまだ流していない。通らないテストは、次のように分けて書く。
 
-### 5.5 PR にするときに分けたほうがよい単位（流す前の見立て）
+- 直し漏れ：`tsc` の誤り、v2 の props の名前の残り、5.3 の型の不安。
+- Chakra UI 3 の動きの違い：フォーカスの戻り先、Escape・矢印キー、`aria-*` の付き方、開閉の時間（アニメーション）。
 
-1. 依存の入れ替えと、プロバイダーとテーマ（`createSystem`）とテストの補助
-2. props の名前の置き換えとアイコン（機械的に直せる）
-3. リスト・フォーム・`Checkbox`・`Select`
-4. `Accordion`・`Modal`（`Dialog`）・`Tooltip`（開閉とフォーカスの動きが変わるため、[[prj-0001:pjr-t3w9-frontend-chakra-v3-readiness-tests|PJR-T3W9]] のテストと合わせて見る）
+### 5.5 見た目の差の見込み（`compare` の前）
 
-上流に相談したほうがよいこと：v3 で見た目が変わることを受け入れるか（既定のトークンに合わせるか、v2 の見た目に寄せるテーマを書くか）と、アイコンを `react-icons` にそろえてよいか。
+`compare` の結果はまだ無い。v3 では既定のトークン（色・余白・文字の大きさ・角の丸み）と部品の形が変わるため、ほぼすべての画面で差が出ると見ている。とくに、質問の画面（`Field.Label` の余白、`NativeSelect` の形、`Progress` の太さ）、結果の画面（アコーディオンの矢印、`Spinner`、ボタン）、同意のモーダル（`Dialog` の幅・影、チェックボックスの形）、規約とプライバシーポリシー（リストの印と字下げ）。アイコンは `react-icons` に変わり、形が少し違う。
+
+### 5.6 PR にするときに分けたほうがよい単位
+
+1. 依存の入れ替え、`createSystem` とテストの補助、`icons.tsx`、ボタンのリンク（`asChild`）、props の名前（型を通すための機械的な置き換え）
+2. リスト・フォーム（`Field`）・`NativeSelect`・`Progress`・`Tag`
+3. `Accordion`・`Dialog`・`Checkbox`・`Tooltip`（開閉とフォーカスの動きが変わるため、[[prj-0001:pjr-t3w9-frontend-chakra-v3-readiness-tests|PJR-T3W9]] のテストと合わせて見る）
+
+1 だけでは型が通らないので、実際には 1〜3 を 1 つの PR にし、コミットを分けるのが現実的と見ている。
+
+### 5.7 上流に相談したほうがよいこと
+
+- v3 で見た目が変わるのを受け入れるか（既定のトークンに合わせるか、v2 の見た目に寄せるテーマを書くか）。
+- アイコンを `react-icons` にそろえてよいか（今回は `react-icons/md` を使った）。
+- テストの補助で、アプリと同じ `system` を渡すか、今のまま既定の `defaultSystem` にするか。
+
+### 1 回目の検査の結果（オーケストレーター、2026-11-23）
+
+- 1 回目の変更（`openfisca-japan` の `9b9f738`）は、記帳のファイルのぶつかりで runner が統合できなかったため、オーケストレーターが `spike/frontend-upgrade-all` を `9b9f738` まで進めた（早送り）。
+- `npx tsc --noEmit` の誤りは 97 件から 0 件になった。`npm ci`・`npm run build`・`npm run test`（1,100 件）・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`make test-report`（未分類 0）は通った。
+- 落ちたのはスマホ幅だけだった。`test:ui` の `uiCompatibility.browser.test.tsx` の「UI at 390 CSS pixels」の 1 件で、中身の幅が 520.5px になり、390px の幅からはみ出した。E2E の `mobile-chromium` の 3 件では、「次へ」のボタンの上に別の `div` が重なってクリックを受け取り、時間切れになった。デスクトップの幅の E2E は通った。
+- 見た目の比較は、26 画面すべてで差が出た（合否にしない）。
+- スマホ幅の直しは、2 回目の実行で行う。
 
 ## 6. 関連ドキュメント
 
