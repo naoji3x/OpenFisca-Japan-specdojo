@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8fdc5bc5fc6d45d1acdb8ccfdfb02073
+  ts: "2026-11-23T03:39:34Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: naoji の判断で、重なりを消す作業を上流との相談のあとに行う todo として起票した
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 状態の機械のテストで、道すじのテストと重なる 313 件を消す
+    - field: description
+      from: ""
+      to: questionState.test.ts の 546 件のうち、道すじのテスト（questionState.model.test.ts）が全部の状態で確かめる「値が設定されている」157 件と「next->back で元の質問に戻る」156 件を消し、行き先の 229 件とその他の 4 件は残す。上流の了解を得てから行う
+    - field: input
+      from: ""
+      to: '["naoji の判断（2026-11-23、案 A）: 区切り 6.5 の PR で上流に相談し、了解が出てから流す。期限は相談の結果しだいで未定とする。","2026-11-03 の取り決めで、今の 546 件は回帰のテストとして残し、置き換えるかは上流の判断とした。PJR-4K59 の比較（330 の遷移のうち、両方 267・今のだけ 2・新しいだけ 4）が相談の材料である。","道すじのテストが通した遷移は、今のレポートに数えられていない（PJR-R2PW）。先に直さないと、消したあとにレポートの数が下がって見える。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-23"
+    - field: derived_from
+      from: ""
+      to: '["PJR-4K59"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-R2PW"]'
+    - field: commit_type
+      from: ""
+      to: test
