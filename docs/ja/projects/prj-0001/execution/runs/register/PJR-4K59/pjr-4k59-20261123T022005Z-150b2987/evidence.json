@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4K59",
+  "run_id": "pjr-4k59-20261123T022005Z-150b2987",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T02:21:17.367Z",
+    "completed_at": "2026-11-23T02:41:34.348Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-4k59.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.model.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.model.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": "...r-4k59-frontend-question-machine-model-tests.md | 104 +++++++++++++++++++--\n 1 file changed, 98 insertions(+), 6 deletions(-)\n[openfisca-japan]\ndocs/frontend_test_note.md        |  5 +++--\n tools/test_report/viewpoints.yaml | 10 +++++++++-\n 2 files changed, 12 insertions(+), 3 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run test (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "9 files, 1100 tests passed (1087 before, +13). Duration 10.66s / test:unit 10.34s; baseline before was 10.58s"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "eslint src: no problems"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "tsc && vite build succeeded"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note (openfisca-japan)",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md regenerated with the new file's description"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan)",
+      "status": "passed",
+      "summary": "1273 tests listed; the 13 new tests are classified (state: 3, transition: 10). 5 unclassified tests are pre-existing ones in src/appFlow.browser.test.tsx"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report (openfisca-japan)",
+      "status": "passed",
+      "summary": "56 passed"
+    },
+    {
+      "source": "executor",
+      "command": "make -o encode-jananese-filename check-style (openfisca-japan)",
+      "status": "not_applicable",
+      "summary": "No Python files changed",
+      "reason": "The completion condition requires check-style only when Python is changed; only TypeScript, YAML and Markdown were changed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md",
+      "status": "passed",
+      "summary": "Ticket formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md",
+      "status": "requires_human",
+      "summary": "The sandbox requires approval to run markdownlint (also via npx markdownlint-cli and node_modules/.bin), so it could not run. Run it on the host"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "The project repository package.json has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "catalog_path not set",
+      "reason": "Project prj-0001 in .specdojo/specdojo.config.json does not set catalog_path"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Project repo test script is the npm init placeholder",
+      "reason": "The project package.json test script is the placeholder 'echo \"Error: no test specified\" && exit 1', which counts as absent"
+    }
+  ],
+  "final_message": "Added 13 model-based tests built with xstate/graph (getAdjacencyMap / getShortestPaths) in openfisca-japan:dashboard/src/state/questionState.model.test.ts. They check, for each of the 3 modes: every question is reachable; no dead ends, with every path reaching the result; next then back restores the question, family member and answers; each answer is saved as given. Registered the file in viewpoints.yaml (link to questionState.ts, test description, question feature) and regenerated docs/frontend_test_note.md. Unit tests went from 1,087 to 1,100; the run took 10.58 s before and 10.66 s / 10.34 s after. Transition comparison (330 declared): both 267, existing tests only 2, new tests only 4, neither 57. The ticket's work table and results section are updated. The existing 546 tests and the app code are unchanged.",
+  "completion_status": "complete",
+  "handoff": [
+    "The 5 unclassified tests in make test-report are all in src/appFlow.browser.test.tsx (not touched by this task): tests whose names are template literals and it.fails tests. They have tags but are not classified, so the report's source parsing needs checking in a separate item. None of the 13 added tests is unclassified.",
+    "Only one reset transition (from the age question) is passed by the existing 546 tests, and the new tests do not send reset. 54 reset transitions are passed by neither. Whether to add a mode-switch property depends first on deciding whether answers and history should be kept after reset.",
+    "The report's transition trace (transitions.trace.json) still records only questionState.test.ts. Showing the new tests' transitions in the report would need changes to the recording target and version hash in testReportTrace.mjs and report.py (not changed here). The comparison in section 5.4 was taken with a scratch config under tmp/ using the same @xstate.microstep recording.",
+    "Upstream replacement proposal (ticket section 5.5): turn the 'next question is X' checks among the 546 into per-question expected-transition tables run with test.each, starting from states chosen out of the generated paths. The 'next->back returns' and 'value is set' types are candidates for replacement by the new property tests. The 546 tests are kept as they are.",
+    "npx markdownlint on the ticket could not run because the sandbox requires approval for it. Run it on the host (Prettier passed).",
+    "No protected configuration was changed."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4K59/pjr-4k59-20261123T022005Z-150b2987/executor.log",
+      "bytes": 8049,
+      "truncated": false
+    }
+  ]
+}
