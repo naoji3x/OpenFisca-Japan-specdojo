@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0wjh-frontend-test-report-review-514
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T04:52:59Z"
   due_on: null
+  completed_at: "2026-11-23T05:09:42Z"
+  conclusion: "#514 のレビューの回答に沿い、形の検査を jsonschema の Draft7Validator に置き換え、devcontainer に redhat.vscode-yaml を足し、道具の pytest を手で流す運用を文書に書いた（feature/frontend-test-report の f504d17）"
   derived_from:
     - PJR-1EB8
   commit_type: refactor

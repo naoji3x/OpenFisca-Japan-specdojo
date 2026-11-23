@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c049bcca30b248b791063ea32fe9bb63
+- v: 1
+  id: reg_5b2ce6ecb6f84a92a6af89e4d8e8e5e2
+  ts: "2026-11-23T05:09:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分と個票の対応結果で確かめ、pytest 63 件・make test-report（未分類 0）・check-style・check-docs・文書の再生成の差なしを worktree で確かめた。devcontainer は executor が書けず、承認のもとオーケストレーターが当てた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: "#514 のレビューの回答に沿い、形の検査を jsonschema の Draft7Validator に置き換え、devcontainer に redhat.vscode-yaml を足し、道具の pytest を手で流す運用を文書に書いた（feature/frontend-test-report の f504d17）"
+  previous_event_id: reg_769ba175657248b4a61496a45757a7bb
