@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hfqx-spike-upgrade-pr-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T07:20:08Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T10:15:27Z"
+  conclusion: 案 A：予定の順番は変えず、4-14 を ESLint 10 と @eslint-react（PJR-6KV3）・テストと道具の依存（PJR-C209）・pako 3（PJR-ZQMT）に分け、TypeScript 7（PJR-YG2Z）は見送る
   derived_from:
     - PJR-EDTS
     - PJR-NH2K

@@ -44,3 +44,22 @@
     - field: depends_on
       from: ""
       to: '["PJR-4V0A"]'
+- v: 1
+  id: reg_eded6ebfddbc4993965b182bbae4b513
+  ts: "2026-11-23T10:15:27Z"
+  action: close
+  actor: naoji
+  from_status: open
+  to_status: decided
+  reason: spike の S1〜S4 の結果を見て判断した（2026-11-23）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: 案 A：予定の順番は変えず、4-14 を ESLint 10 と @eslint-react（PJR-6KV3）・テストと道具の依存（PJR-C209）・pako 3（PJR-ZQMT）に分け、TypeScript 7（PJR-YG2Z）は見送る
+  previous_event_id: reg_ac165db59f0c48a3beecd85f1ac837c2
