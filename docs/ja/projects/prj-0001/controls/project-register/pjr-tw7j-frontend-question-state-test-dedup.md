@@ -40,6 +40,7 @@ questionState.test.ts の 546 件のうち、道すじのテスト（questionSta
 - `openfisca-japan:dashboard/src/state/questionState.model.test.ts` の 2 つの性質（答えた値の保存、`next` → `back` で元に戻る）について、わざと状態の機械を壊したときの失敗の表示に、壊れた状態（質問・世帯員・答え）が出ることを確かめ、表示を「5. 対応結果」に書く。出なければ、出るようにテストの書き方を直す。確かめたら壊した変更は戻す。
 - 消したテストの分類に使っていた `openfisca-japan:tools/test_report/viewpoints.yaml` の規則と説明を直し、`python tools/test_report/report.py --write-test-note` で作り直す。`make test-report` で未分類が 0 件のまま、`python -m pytest tools/test_report tools/make_docs` が通る。
 - `openfisca-japan:docs/dev_note.md` の、質問を足すときのテストの手順を、行き先のテストだけを書けばよく、答えの保存と戻る動きは道すじのテストが確かめる形に直す。
+- フロントエンドのテストを作る skill（PJR-A06W）が既にあれば、その質問を足すときのテストの手順も、同じく行き先のテストだけを書く形に直す。
 - `dashboard` で `npm run test`・`npm run lint`・`npm run pretty:check`・`npm run build` が通る。アプリのコードは変えない。
 - 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。保護された設定は書き換えず、変更が要る場合は案を「5. 対応結果」と報告の `handoff` に書く。
 
@@ -61,3 +62,4 @@ questionState.test.ts の 546 件のうち、道すじのテスト（questionSta
 - 由来: [[prj-0001:pjr-4k59-frontend-question-machine-model-tests|PJR-4K59]]（道すじのテストと、今の 546 件との遷移の比較）
 - 先行: [[prj-0001:pjr-r2pw-frontend-test-report-model-transitions|PJR-R2PW]]（道すじのテストの遷移をレポートに入れる）
 - 相談の場: [[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8]]（区切り 6.5 の PR）
+- 関連: [[prj-0001:pjr-a06w-frontend-test-skill|PJR-A06W]]（フロントエンドのテストを作る skill）
