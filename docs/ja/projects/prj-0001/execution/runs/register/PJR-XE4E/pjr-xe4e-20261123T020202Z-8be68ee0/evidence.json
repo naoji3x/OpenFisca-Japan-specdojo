@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XE4E",
+  "run_id": "pjr-xe4e-20261123T020202Z-8be68ee0",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T02:03:22.964Z",
+    "completed_at": "2026-11-23T02:19:12.300Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-xe4e.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/appFlow.browser.test.tsx",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/appFlow.browser.test.tsx",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-xe4e-frontend-state-flow-blackbox-tests.md | 60 ++++++++++++++++++++--\n 1 file changed, 55 insertions(+), 5 deletions(-)\n[openfisca-japan]\ndocs/frontend_test_note.md        | 10 +++++++---\n tools/test_report/viewpoints.yaml | 41 +++++++++++++++++++++++++++++++++++++++\n 2 files changed, 48 insertions(+), 3 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "passed",
+      "summary": "Ticket Markdown matches Prettier style after --write."
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "requires_human",
+      "summary": "Sandbox denied running markdownlint (also via tools/specdojo-pre-commit.mjs); run on the host."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run test",
+      "status": "requires_human",
+      "summary": "Sandbox denied npm in the product repository; run on the host."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run test:ui",
+      "status": "requires_human",
+      "summary": "Browser Mode needs Chromium and npm is denied in the sandbox; orchestrator runs it 3 times after integration."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run build",
+      "status": "requires_human",
+      "summary": "Sandbox denied npm/tsc in the product repository; type-check on the host."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run lint",
+      "status": "requires_human",
+      "summary": "Sandbox denied npm/eslint in the product repository."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run pretty:check",
+      "status": "requires_human",
+      "summary": "Sandbox denied the product prettier 3.0.3; the new test passes the project's prettier 3.8 check with the product .prettierrc."
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run test:e2e",
+      "status": "requires_human",
+      "summary": "Needs Playwright browsers and npm, both unavailable in the sandbox."
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "requires_human",
+      "summary": "Sandbox denied python in the product repository; generated region was hand-edited to match report.py, so verify there is no diff."
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "Sandbox denied product commands; confirm unclassified tests stay at 0."
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "requires_human",
+      "summary": "Sandbox denied python in the product repository."
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "not_applicable",
+      "summary": "No Python changed.",
+      "reason": "The ticket requires make check-style only when Python files change; only TSX, YAML and Markdown changed."
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script absent.",
+      "reason": "The project package.json has no validate:history-links script."
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "No catalog configured.",
+      "reason": "Project prj-0001 in .specdojo/specdojo.config.json sets no catalog_path."
+    }
+  ],
+  "final_message": "Added openfisca-japan:dashboard/src/appFlow.browser.test.tsx (7 Browser Mode tests driven only through the screen with the calculation API stubbed: 3 modes consent-to-result, mid-flow back restore, copied share link reopened in a fresh render; 2 it.fails for the defects found: browser back from the result and restarting from home both bounce to the result). Updated viewpoints.yaml (bindings, test_descriptions, features) and docs/frontend_test_note.md (generated region hand-matched to report.py, known-limitation entry). Updated the ticket's work table and results, including the list of tests that touch state directly. Product-repo commands were blocked by sandbox permissions, so dashboard/test-report checks need a human/orchestrator run.",
+  "completion_status": "complete",
+  "handoff": [
+    "Run in dashboard: npm run test, npm run test:ui (3 times per ticket), npm run build, npm run lint, npm run pretty:check, npm run test:e2e. None could be executed by the executor (sandbox denied npm/node/python in the product repository).",
+    "Run at the openfisca-japan root: python tools/test_report/report.py --write-test-note (expect no diff; docs/frontend_test_note.md generated region was hand-edited to match the generator), make test-report (expect 0 unclassified), python -m pytest tools/test_report.",
+    "The two `it.fails` tests in appFlow.browser.test.tsx (browser back from the result; new estimate from the home button after a result) are based on reading the code (Question navigates to /result on mount when the machine is in `result`; the `result` state accepts only `back`, so TopPage's `reset` is ignored). If Vitest reports them as unexpectedly passing, the defect analysis is wrong and the expectations must be revisited.",
+    "The 'answer again after the result changes the result' completion condition cannot pass in the current app; it is recorded as `it.fails` with the correct expectation, per the 2.5 rule. Fixing the app is outside this item (app code must not change).",
+    "For PJR-B1ZQ: the only state dependency is the shared `TestProviders` (questionTemplateTestUtils.tsx). Replace its contents; keep each render starting from empty state (a module-level store must be recreated or reset per render), otherwise the share test's final assertion (consent asked again) fails by design.",
+    "The ticket Markdown was formatted with prettier, but markdownlint could not be run (sandbox denied it); the parent runner should lint it."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T020202Z-8be68ee0/executor.log",
+      "bytes": 8981,
+      "truncated": false
+    }
+  ]
+}
