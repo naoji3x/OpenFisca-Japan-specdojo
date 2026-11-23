@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T08:04:00.916Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが openfisca-japan の worktree（spike/frontend-upgrade-all の f7042c4 から）の dashboard で、npm install @chakra-ui/react@^3 @emotion/react@^11 と npm uninstall @chakra-ui/icons framer-motion @emotion/styled を流した（package.json と package-lock.json は更新済み。再び編集しない）。入った版は @chakra-ui/react 3.38.0、@emotion/react 11.14.0。アイコンは依存にある react-icons 5.7.0 を使う。dashboard/node_modules の @chakra-ui/react の型定義（dist/types）は読める。この状態の npx tsc --noEmit -p . の誤り 97 件（30 ファイル）の全文を openfisca-japan の tmp/spike-s3-tsc.txt に置いた。これを読み、node_modules の v3 の型定義に合わせて dashboard/src を直すこと（ListItem・UnorderedList は List.Root・List.Item、FormControl・FormLabel は Field、Accordion・Modal は Accordion._・Dialog._、ChakraProvider は value={defaultSystem} か createSystem、extendTheme・defineStyleConfig は createSystem・defineRecipe など）。テストの補助（ChakraProvider の包み）も直してよいが、期待値は変えない。動きを保つことを優先し、見た目の差は気にしない。npm・tsc・テストはオーケストレーターが流すので、流せなくても止まらず、直したファイル・方針・自信のないところを 5. 対応結果に書いて完了にすること。直しきれないファイルがあれば、どこまで直したかを書く。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`

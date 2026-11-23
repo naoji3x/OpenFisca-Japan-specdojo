@@ -76,3 +76,35 @@
       from: "-"
       to: "executor reported incomplete: Chakra UI 3 への更新は依存を入れる段階で止めた。executor のサンドボックスでは npm・openfisca-japan での git・node -e が承認待ちで止まり、依存を入れられず spike/frontend-upgrade-all にも切り替えられなかった。openfisca-japan のコードは変えていな…"
   previous_event_id: reg_d88f060a57b24dfa9a44efaa67abe44a
+- v: 1
+  id: reg_169edc3743374a09bfdcb22dcc5414e2
+  ts: "2026-11-23T08:03:58Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: Chakra UI 3 への更新は依存を入れる段階で止めた。executor のサンドボックスでは npm・openfisca-japan での git・node -e が承認待ちで止まり、依存を入れられず spike/frontend-upgrade-all にも切り替えられなかった。openfisca-japan のコードは変えていな…"
+      to: "-"
+  previous_event_id: reg_86a2b96e619442c5b51e6b1236af2203
+- v: 1
+  id: reg_dd9ef589efbc4b729c7d102ac43166b8
+  ts: "2026-11-23T08:17:27Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
+  previous_event_id: reg_169edc3743374a09bfdcb22dcc5414e2
