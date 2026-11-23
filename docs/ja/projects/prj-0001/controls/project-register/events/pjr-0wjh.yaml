@@ -86,3 +86,16 @@
       from: "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2…"
       to: "-"
   previous_event_id: reg_8eb9ff9814d648d4b0a1384d9ad0ad36
+- v: 1
+  id: reg_769ba175657248b4a61496a45757a7bb
+  ts: "2026-11-23T05:08:23Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c049bcca30b248b791063ea32fe9bb63

@@ -45,3 +45,19 @@ specdojo:
 ## 4. 進め方
 
 再開の指示に従い、個票だけを直した。作業内容の状態を実績に合わせ、対応結果の検査の結果と残課題をオーケストレーターが確認した事実に置き換えた。返信の案の表現は上流の読み手に通じる形へ直した。個票は `npx markdownlint-cli2` で 0 件を確認し、`npx prettier --write` で整形した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-0WJH` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch             | exec branch                               | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------ | ----------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-0WJH` | `openfisca-japan` | `feature/frontend-test-report` | `feature/frontend-test-report-review-514` | merged | not applicable | `f504d17ab53d4e8c22c66b35ae72fd264624c739` | 2026-11-23T05:08:23.744Z |
+
+<!-- markdownlint-enable MD013 -->
