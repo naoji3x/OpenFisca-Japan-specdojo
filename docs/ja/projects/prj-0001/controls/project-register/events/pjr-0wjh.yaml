@@ -41,3 +41,16 @@
     - field: commit_type
       from: ""
       to: refactor
+- v: 1
+  id: reg_eac05b5ba9b144d69a88daad57dc6cd3
+  ts: "2026-11-23T04:55:41Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_04363a471c6246e593315d188b4174a4
