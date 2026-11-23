@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-93NG
   mode: edit
-  status: in_progress
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-93NG/pjr-93ng-20261123T013406Z-481a9675/plan.md
   started_at: "2026-11-23T01:34:06.918Z"
+  completed_at: "2026-11-23T01:40:25.268Z"
   agent: opus-executor
 ---
 

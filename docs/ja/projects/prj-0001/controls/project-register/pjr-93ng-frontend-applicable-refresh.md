@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: review
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T00:35:28Z"
   due_on: "2026-11-30"
-  block_reason: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-93NG/project. Generated docs are g…"
   derived_from:
     - PJR-R4TH
   commit_type: fix
@@ -54,7 +53,32 @@ applicable.tsx の制度の一覧を作る useEffect は、無限ループを避
 
 ## 5. 対応結果
 
--
+| 作業                                                             | 状態 | メモ                                                                                                                                  |
+| ---------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| (1) フロントエンドの結果だけが変わる場面があるかをコードで調べる | done | 起きない。根拠は下に書く                                                                                                              |
+| (2) 依存を足すと無限ループになるかを調べる                       | done | 今のコードでは理屈の上でループしない。実際の画面では確かめていない（直さないことにしたため）                                          |
+| (3) `it.fails` の扱いを決めてテストを直す                        | done | 直さない。`it.fails` を消し、実際の順序（フロントエンドの状態が先に入り、バックエンドの結果があとで届く）を確かめるテストに置き換えた |
+
+### (1) フロントエンドの結果だけが変わる場面
+
+起きない。`frontendHouseholdAtom` を書き換える場所は次の 2 つだけで、どちらも `result` が届く前に書き換える。
+
+- ふつうの見積もり、戻って答え直す: `question.tsx` が回答から `toFrontendHousehold` で `制度` まで計算して状態に入れ、そのあと `/result` に移る。`result` は `Result` ごとの local state（`useCalculate`）なので、画面に入るたびに `undefined` から始まり、届いた時点で最新のフロントエンドの結果を読む。答え直すと `Result` は一度外れるため、古い一覧は残らない。
+- 共有 URL から開く: `result.tsx` のマウント時の `useEffect` で状態を入れ直し、同じタイミングで送ったリクエストの応答があとで `result` に入る。状態を入れ直す時点では `result` はまだ無く、一覧はまだ作られていない。
+
+`result` が届いたあとでフロントエンドの結果だけが変わる流れは無く、実際のアプリで一覧が古いまま残ることは無い。PJR-NPC4 の共有 URL の story でフロントエンドの制度が出ていたことも、これと合う。
+
+### (2) 依存を足したときの無限ループ
+
+今のコードでは、`frontendHouseholdResult` は Recoil の atom の値そのもので、書き換えない限り参照は変わらない。`useEffect` の中で呼ぶ `setDisplayedResult` は `Applicable` だけを描き直し、親の props は変わらない。このため、依存に足してもループしない。2026-11-15 のテストの結果とも合う。
+
+ループが起きるのは、`useEffect` が起こした描き直しのたびにこの値が新しいオブジェクトになる形（例: `Applicable` の中や描画のたびに `calculateFrontendHouseHold(...)` を呼んで渡す）のときに限られる。`result.tsx` が `calculateFrontendHouseHold` を import したまま使っていないことから、NOTE を書いた当時はそういう渡し方だったと見られる。_ASSUMPTION_: Git の履歴では確かめていない。
+
+### (3) 判断とテスト
+
+- 直さない。実際の流れでは困らないうえ、元の作者が選んだ依存を変えるには、実際の画面でループしないことを確かめる必要があり、優先度 low の課題に見合わないため。`applicable.tsx` は変えていない。
+- `applicable.browser.test.tsx` の `it.fails`「refreshes programs when only the frontend calculation changes」を消した。代わりに「uses the frontend household set before the backend result arrives」を足した。`result` が無いうちにフロントエンドの結果が変わり、そのあと `result` が届く、という実際の順序で、最新のフロントエンドの制度だけが出ることを確かめる。13 件すべて通った。
+- 次の作業: 将来フロントエンドの結果を `result` のあとから変える機能（結果の画面で答えを変えるなど）を足すときは、依存に `frontendHouseholdResult` を足し、`it` のテストで更新を確かめる。
 
 ## 6. 関連ドキュメント
 
