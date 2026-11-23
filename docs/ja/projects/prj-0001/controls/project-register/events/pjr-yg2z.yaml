@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_b91a7ccb1aa940e3807554a9d5f30c4b
+  ts: "2026-11-23T10:14:34Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: spike の結果から、依存の更新の PR の単位を決めた（naoji の判断、2026-11-23、案 A）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: TypeScript 7 に上げる（typescript-eslint とテストのレポートの道具が対応してから）
+    - field: description
+      from: ""
+      to: TypeScript 7 には JavaScript の API がなく、typescript-eslint とテストのレポートの道具（source\_index.mjs）が止まるため、対応を待って上げる
+    - field: input
+      from: ""
+      to: '["2026-11-23 の naoji の判断（S5 の案 A）：4-14 を、ESLint 10 と @eslint-react（PJR-6KV3）・テストと道具の依存・pako 3 の 3 つの PR に分け、TypeScript 7 は見送る"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-23"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-HFQX","PJR-4V0A"]'
+    - field: commit_type
+      from: ""
+      to: build
