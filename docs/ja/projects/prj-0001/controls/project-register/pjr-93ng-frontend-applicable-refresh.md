@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-93ng-frontend-applicable-refresh
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T00:35:28Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T03:14:42Z"
+  conclusion: 直さない。フロントエンドの結果はバックエンドの結果が届く前にしか変わらず、一覧が古いまま残る流れはない。it.fails を、実際の順序で最新のフロントエンドの制度が出ることを確かめるテストに置き換えた（OpenFisca-Japan 99d7ee2。分類と文書の後始末は 061dcc7）
   derived_from:
     - PJR-R4TH
   commit_type: fix

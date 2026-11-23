@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_89eccc5077154ec782fec32565b20b9e
+- v: 1
+  id: reg_d5449de2df9f4e2280b360f0a79b32a8
+  ts: "2026-11-23T03:14:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: orchestrator が feature/frontend-flow-tests の e68b27a で test:ui を 3 回流して通ることと、分類の規則・説明・文書の後始末を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: 直さない。フロントエンドの結果はバックエンドの結果が届く前にしか変わらず、一覧が古いまま残る流れはない。it.fails を、実際の順序で最新のフロントエンドの制度が出ることを確かめるテストに置き換えた（OpenFisca-Japan 99d7ee2。分類と文書の後始末は 061dcc7）
+  previous_event_id: reg_942ed36d6162486a8537a45564f6c040
