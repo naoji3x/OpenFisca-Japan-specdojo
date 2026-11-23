@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T07:20:03Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Stopped before any upgrade. The sandbox blocks `npm` and `node` in `openfisca-japan` (including `npm outdated` and `npm install`), `npm view`, WebSearch and WebFetch, and…"
   derived_from:
     - PJR-6KV3
   depends_on:
