@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T01:56:39Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
   derived_from:
     - PJR-1EB8
   commit_type: test

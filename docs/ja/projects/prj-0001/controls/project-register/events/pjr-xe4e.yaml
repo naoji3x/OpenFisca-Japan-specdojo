@@ -67,3 +67,32 @@
       from: in-progress
       to: review
   previous_event_id: reg_2eb53be06cd848c3884e8b71dfee725d
+- v: 1
+  id: reg_453e77ac19b440cea7605d33b4afb49a
+  ts: "2026-11-23T03:15:44Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_475eccf85d8e48e990ae59c91766208a
+- v: 1
+  id: reg_0772e8d364064a3a9d7155f5f87f7ee0
+  ts: "2026-11-23T03:27:47Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
+  previous_event_id: reg_453e77ac19b440cea7605d33b4afb49a
