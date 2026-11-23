@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-NH2K",
+  "run_id": "pjr-nh2k-20261123T074310Z-e4a8eb6a",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T07:49:15.610Z",
+    "completed_at": "2026-11-23T07:52:20.868Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-nh2k.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/peers.js",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package-lock.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 9,
+    "summary": ".../controls/project-register/events/pjr-nh2k.yaml | 22 +++++-\n .../pjr-nh2k-spike-react19-router7.md              | 86 +++++++++++-----------\n .../pjr-nh2k-20261123T074310Z-e4a8eb6a/plan.md     |  6 ++\n 3 files changed, 69 insertions(+), 45 deletions(-)\n[openfisca-japan]\ndashboard/package-lock.json                        | 191 +++++++++------------\n dashboard/package.json                             |  10 +-\n dashboard/src/App.tsx                              |   4 -\n .../layout/uiCompatibility.browser.test.tsx        |   9 +-\n dashboard/src/components/result/helpDesk.tsx       |   2 +-\n dashboard/src/mocks/resultTestUtils.tsx            |  10 +-\n 6 files changed, 93 insertions(+), 133 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check openfisca-japan:dashboard/src/App.tsx openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "プロジェクトの package.json にこの script が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "プロジェクトの package.json にこの script が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "プロジェクトの package.json にこの script が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit -p .",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。executor の環境では `npm`・`npx` を dashboard で打つと承認待ちで止まるため、再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。直す前は 1,100 件が通った（オーケストレーター）。直したあとはオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。直す前は 141 件が通り、`it.fails` の 2 件が期待どおりに失敗した。直したあとはオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build-storybook",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で。再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e",
+      "status": "requires_human",
+      "summary": "`openfisca-japan:dashboard` で、`build` のあとに。再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "`openfisca-japan` のルートで。再開の指示に従ってオーケストレーターが流す"
+    },
+    {
+      "source": "executor",
+      "command": "bash e2e/visual/docker.sh compare",
+      "status": "requires_human",
+      "summary": "見た目の比較。Docker が要るので、オーケストレーターが流す"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "reason": ""
+    },
+    {
+      "target": "tmp/peers.js",
+      "status": "changed",
+      "path": "tmp/peers.js",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/App.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/App.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "reason": ""
+    }
+  ],
+  "final_message": "`openfisca-japan` の `dashboard` で、`tsc` の誤り 6 つを直した。`App.tsx` の `fallbackElement`・`future` と `GenericError` の import を消し、`resultTestUtils.tsx` と `uiCompatibility.browser.test.tsx` の `MemoryRouter` の `future` を 4 か所消し、`helpDesk.tsx` を `React.JSX.Element` にした。個票の作業内容を `done` にし、「5. 対応結果」に版・直したところ・動きの違い・詰まったこと・PR の単位・相談することを書いた。直したあとの検査はオーケストレーターが流す。",
+  "completion_status": "complete",
+  "handoff": [
+    "直したあとの検査（`npx tsc --noEmit -p .`・`npm run build`・`npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`、ルートの `make test-report`、`bash e2e/visual/docker.sh compare`）はオーケストレーターが流す。executor の環境では `npm`・`npx`・`git -C` が承認待ちで止まるため流していない。",
+    "`fallbackElement` の削除：ルートに `loader` が無いので、`GenericError` は 6 でも表示されておらず、表示は変わらない。読み込み中の表示が要るなら、ルートの `HydrateFallback` に置く。上流に相談する点として個票に書いた。",
+    "`react-router-dom` は 7 でも使えるので、`react-router` には改名していない。改名するかは PR の単位 2（React Router 7）で決める。",
+    "PR の単位の案：1) React 19 と型、2) React Router 7（`future` と `fallbackElement` を消す）、3) 見た目の比較や Storybook で Chakra UI 2 に差が出た場合だけ、Chakra UI 3 を先にする。",
+    "`tmp/peers.js` は 1 回目の使い捨てのファイルで、使っていない。`tmp/` はコミットから外れる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/executor.log",
+      "bytes": 7742,
+      "truncated": false
+    }
+  ]
+}

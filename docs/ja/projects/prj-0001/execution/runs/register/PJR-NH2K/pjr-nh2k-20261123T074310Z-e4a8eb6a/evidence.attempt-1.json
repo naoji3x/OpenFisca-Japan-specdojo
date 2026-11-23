@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-NH2K",
+  "run_id": "pjr-nh2k-20261123T074310Z-e4a8eb6a",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T07:44:18.463Z",
+    "completed_at": "2026-11-23T07:47:14.217Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-nh2k.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/peers.js",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/peers.js",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-nh2k-spike-react19-router7.md              | 61 +++++++++++++++++++---\n 1 file changed, 55 insertions(+), 6 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "passed",
+      "summary": "--write で整えたあと --check で通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-nh2k-spike-react19-router7.md",
+      "status": "requires_human",
+      "summary": "executor の環境では npx markdownlint が承認待ちで止まった。親 runner か人間が流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script が無い",
+      "reason": "プロジェクトの package.json に validate:history-links の script が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm ci (dashboard)",
+      "status": "requires_human",
+      "summary": "executor の環境では npm が承認待ちで止まった。依存を入れたあと、オーケストレーターか人間が dashboard の検査を流す"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "依存を入れていないので流していない。React 19 に上げたあと、オーケストレーターか人間が流す"
+    },
+    {
+      "source": "executor",
+      "command": "bash e2e/visual/docker.sh compare",
+      "status": "requires_human",
+      "summary": "完了条件のとおり、オーケストレーターが流す（依存を上げたあと）"
+    }
+  ],
+  "final_message": "executor の環境では npm・git -C・node <script> が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「5. 対応結果」に書いて止まった。openfisca-japan は変えていない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "止まった理由：executor の環境では `npm`（`npm --version` も含む）・`git -C <openfisca-japan>`・`node <script>` が承認待ちで止まった。`spike/frontend-upgrade-all` があるか、作業ツリーがどのブランチにいるかを確かめられず、`npm install` も検査も流せなかった。openfisca-japan のファイルは変えていない。",
+    "入れたい版：react・react-dom 18.3.1 → ^19、@types/react 18.3.31・@types/react-dom ^18.3.7 → ^19、react-router-dom 6.30.6 → react-router ^7。",
+    "打つコマンド（openfisca-japan で）：`git switch -c spike/frontend-upgrade-all`（あれば `git switch spike/frontend-upgrade-all`）→ `cd dashboard` → `npm install react@^19 react-dom@^19` → `npm install -D @types/react@^19 @types/react-dom@^19` → `npm uninstall react-router-dom && npm install react-router@^7`。peer の食い違いで止まったら、どの依存かを控えてから `--legacy-peer-deps` を付けて入れ直す。そのあと `npm ci`・`npm run build`・`npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`、ルートで `make test-report`、`bash e2e/visual/docker.sh compare` を流す。",
+    "直すところの見当：`v7_startTransition`・`v7_relativeSplatPath` の future フラグを消す（dashboard/src/App.tsx の 31・69 行、src/mocks/resultTestUtils.tsx の 28・54 行、src/components/layout/uiCompatibility.browser.test.tsx の 71・214 行）。src/components/result/helpDesk.tsx の 540 行の `JSX.Element` を `React.JSX.Element` に直す。合わせて 7 ファイル・10 行くらい。import を react-router に移すなら、さらに 20 ファイル・20 行くらい。",
+    "peer の範囲（いま入っている版）：Chakra UI 2.10.10（react >=18）・@chakra-ui/icons・framer-motion・@xstate/react・qrcode.react・@testing-library/react・vitest-browser-react は React 19 を含む。Storybook 10.6.5 と msw-storybook-addon 3.0.3 は確かめられていない。Chakra UI 2 が React 19 で実際に動くか、Chakra UI 3 を先にするかは、流した結果で決める。",
+    "設定の案（保護された設定なので書き換えていない）：この項目を executor で流し直すなら、executor の設定で `dashboard` の `npm`・`npx` と、openfisca-japan の `git switch` を許す。または、オーケストレーターか人間が上のコマンドを流す。",
+    "PR の単位の案：1) React 19 と型（helpDesk.tsx を含む）、2) React Router 7（future フラグを消す。react-router に改名するかもここで決める）、3) Chakra UI 2 が React 19 で動かない場合だけ、Chakra UI 3 を先にする。",
+    "tmp/peers.js は、調べるために作った使い捨てのファイル（node の実行が承認待ちで、使っていない）。tmp/ はコミットから外れる。"
+  ],
+  "block_reason": "executor reported incomplete: executor の環境では npm・git -C・node <script> が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「5. 対応結果」に書いて止まった。openfisca-japan は変えていない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/executor.attempt-1.log",
+      "bytes": 6964,
+      "truncated": false
+    }
+  ]
+}
