@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-93NG",
+  "run_id": "pjr-93ng-20261123T013919Z-119004ca",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T01:41:18.409Z",
+    "completed_at": "2026-11-23T01:44:06.966Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-93ng.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-93ng-frontend-applicable-refresh.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/applicable.browser.test.tsx",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-93ng-frontend-applicable-refresh.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/applicable.browser.test.tsx",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-93ng-frontend-applicable-refresh.md        | 27 +++++++++++++++++++++-\n 1 file changed, 26 insertions(+), 1 deletion(-)\n[openfisca-japan]\n.../components/result/applicable.browser.test.tsx  | 33 +++++++++++-----------\n 1 file changed, 16 insertions(+), 17 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.browser.config.mts --project browser src/components/result/applicable.browser.test.tsx (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "1 file, 13 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/components/result/applicable.browser.test.tsx (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/components/result/applicable.browser.test.tsx (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "no errors"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-93ng-frontend-applicable-refresh.md",
+      "status": "passed",
+      "summary": "Formatted with `--write`, then `--check` passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-93ng-frontend-applicable-refresh.md",
+      "status": "requires_human",
+      "summary": "Running markdownlint in the sandbox needed approval, so it could not run. A human should run it on the ticket."
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script not defined",
+      "reason": "The project repository's package.json has no `validate:history-links` script"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "placeholder script",
+      "reason": "The project repository's `test` script is the placeholder written by `npm init`"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "no catalog_path",
+      "reason": "`.specdojo/specdojo.config.json` does not set `catalog_path`"
+    }
+  ],
+  "final_message": "Investigation finished. In the app the frontend household (`frontendHouseholdAtom`) is set only before the backend `result` arrives (from the answers in `question.tsx`, or in the share-URL mount effect), so a stale list does not occur. With the current code, adding the dependency would not loop in theory. `applicable.tsx` is unchanged. The `it.fails` was replaced with a test of the actual order (frontend first, backend result after), and all 13 tests pass. The ticket's response section is updated.",
+  "completion_status": "complete",
+  "handoff": [
+    "Decision: no fix. In the app, `frontendHouseholdAtom` is written only by `question.tsx` (before moving to the result page) and by the mount effect in `result.tsx` (share URL). Both happen before the backend `result` arrives, so the frontend result never changes on its own afterwards. `applicable.tsx` is unchanged.",
+    "Infinite loop: with the current code, `frontendHouseholdResult` is the Recoil atom value itself and keeps the same reference, and `setDisplayedResult` redraws only `Applicable`, so adding the dependency would not loop in theory. This was not checked on the real screen because no fix was made. _ASSUMPTION_: `result.tsx` imports `calculateFrontendHouseHold` but does not use it, so the original NOTE probably dates from a version that recreated the value on each render. Not checked against Git history (the git log command needed approval).",
+    "Test: removed the `it.fails` 'refreshes programs when only the frontend calculation changes' from `openfisca-japan:dashboard/src/components/result/applicable.browser.test.tsx` and added 'uses the frontend household set before the backend result arrives'.",
+    "Next action: if a future feature changes the frontend result after the backend `result` arrives, add `frontendHouseholdResult` to the dependencies and confirm the refresh with a normal `it` test.",
+    "markdownlint on the ticket could not run because the command needed approval. A human should run `npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-93ng-frontend-applicable-refresh.md`."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-93NG/pjr-93ng-20261123T013919Z-119004ca/executor.log",
+      "bytes": 6575,
+      "truncated": false
+    }
+  ]
+}
