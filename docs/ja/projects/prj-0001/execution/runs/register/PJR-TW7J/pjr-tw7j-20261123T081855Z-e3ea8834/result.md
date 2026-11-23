@@ -51,3 +51,19 @@ specdojo:
 ## 4. 進め方
 
 個票の完了条件に沿い、上流の了解を確認したうえで重なる 313 件を削除した。削除後にレポートの数が下がらないよう `bindings` を `viewpoints.yaml` に追加し、レポートとテストノートを再生成した。状態の機械をわざと壊して、道すじのテストが失敗することも確かめた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-TW7J` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-TW7J` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-question-state-test-dedup` | merged | not applicable | `3574dcf1f8f5405f296363ee4a2157c7c16f55d0` | 2026-11-23T08:40:51.972Z |
+
+<!-- markdownlint-enable MD013 -->

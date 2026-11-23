@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-TW7J",
   "run_id": "pjr-tw7j-20261123T081855Z-e3ea8834",
-  "updated_at": "2026-11-23T08:40:43.239Z",
+  "updated_at": "2026-11-23T08:40:51.974Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,18 +21,22 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "claude-reporter",
       "attempts": 2,
       "started_at": "2026-11-23T08:40:43.239Z",
-      "completed_at": null,
+      "completed_at": "2026-11-23T08:40:51.974Z",
       "artifact_ref": null,
       "repos": {
         "project": {
-          "status": "failed",
+          "status": "merged",
           "commit": null,
-          "merged_at": null,
-          "error": "git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md:70 error MD058/blanks-around-tables Tables should be surrounded by blank lines [Context: \"| 未分類のテスト                   | ...\"]"
+          "merged_at": "2026-11-23T08:40:50.553Z"
+        },
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "3574dcf1f8f5405f296363ee4a2157c7c16f55d0",
+          "merged_at": "2026-11-23T08:40:50.551Z"
         }
       }
     }
