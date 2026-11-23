@@ -1,0 +1,22 @@
+スマホ幅で落ちる原因と見られるものを 2 つ見つけて直しました。ただし、直ったかどうかはまだ確かめていません。この環境では `npm`・vitest・Playwright・`git` を承認なしに動かせず、テストを流せなかったためです。
+
+**原因の見立て**（`@chakra-ui/react` 3.38.0 のソースとスタイル定義を読んで判断しました）
+1. **`AbsoluteCenter` が v3 で flex になった。** v3 では既定で `display: flex`（中央寄せ付き）ですが、v2 は普通の block でした。`NarrowWidth` がこれを使っているため、中の要素が親の幅に広がらず、中身の幅になって左右にはみ出します。テストの結果の画面では `Benefit` と `Loan` が横一列に並びます。報告にあった「中身の幅が 520.5px」はこれだと見ていますが、計算で数字を合わせきれてはいません。
+2. **`Button` が v3 で縮まなくなった。** v3 のボタンには既定で `flexShrink: "0"` が付いています。「前へ」「次へ」はどちらも `width="100%"` で横に並んでいるので、v2 のように幅を分け合わず、合わせて親の約 2 倍の幅になります。
+3. **E2E の重なり**も、この 2 つのはみ出しで「次へ」が画面の右外へずれ、クリックする点に別の要素が来るためだと見ています。デスクトップは、はみ出しても「次へ」の中心が画面内に残るので通ります。ログが無いので、重なっている `div` が何かは特定していません。
+4. `Dialog` や `Portal` の重なりは原因でないと見て、触っていません。デスクトップの E2E は通っており、同意のモーダルはトップページを離れると外れるためです。
+
+**直したファイル**（`openfisca-japan`、追加 5 行）
+- `dashboard/src/components/layout/narrowWidth.tsx`：`AbsoluteCenter` に `display="block"` と英語のコメントを足しました。`NarrowWidth` を使うすべての画面に効きます。
+- `dashboard/src/components/questions/template/questionFrame.tsx`：「前へ」「次へ」に `flexShrink={1}` を足しました。
+
+テストのコードと期待値は変えていません。個票には、「5. 対応結果」に「2 回目」の節を足し、作業内容の表に 4 行目（`done`）を足しました。1 回目の記録は残してあります。
+
+**検査**
+- Prettier：`narrowWidth.tsx` は通りました。`questionFrame.tsx` は指摘が出ます。1 回目に記録した、直す前からある入れ子の三項演算子の書き方の違いで、プロジェクト側の Prettier 3.8 と `dashboard` の 3.0.3 とで書き方が違うためです。個票は Prettier で整形し、通っています。
+- markdownlint：承認待ちで動かせず、個票は確かめていません。
+- 新しく出た型の指摘（`Icon`・`questionKeyHistory` を使っていない）は、私が触る前からあるものです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"スマホ幅で落ちる原因と見られるものを 2 つ直した。v3 の `AbsoluteCenter` が既定で flex になったことと、v3 の `Button` が `flexShrink: 0` で縮まないこと。直したのは `openfisca-japan:dashboard/src/components/layout/narrowWidth.tsx` と `openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx`。テストは流せず、直ったかは確かめていない。個票の「5. 対応結果」に「2 回目」の節を足し、作業内容の表に 4 行目を足した。","handoff":["`openfisca-japan` の `dashboard` で `npm run test:ui`（`uiCompatibility.browser.test.tsx` の「UI at 390 CSS pixels」）と、`npm run build` のあとの `npm run test:e2e`（`mobile-chromium`）を流し、2 回目の直しで通るかを確かめる。あわせて `npm run lint` と `npm run pretty:check` も流す。executor の環境では、承認待ちで流せなかった。","まだはみ出す場合に次に見る候補：flex の中にある、ほかの `width=\"100%\"` の `Button`（`multipleSelectionQuestionTemplate.tsx` など。v3 の `flexShrink: 0` が効く）と、`addressQuestionTemplate.tsx` の `NativeSelect.Root` に渡している `selectPrefectureSize` の幅。E2E が落ちたままなら、Playwright のエラーに出る `<div …> intercepts pointer events` の要素で見分ける。","見た目の差：v3 の `Field.Root` は縦の flex で `alignItems: flex-start` のため、質問のラベルと入力が左に寄る見込み。はみ出しの原因ではないので直していない。`compare` の結果で、直すかを判断する。","個票の markdownlint は、executor の環境では承認待ちで流せなかった。runner か pre-commit で確かめる。"],"validations":[{"command":"npx prettier --check openfisca-japan:dashboard/src/components/layout/narrowWidth.tsx","status":"passed","summary":"プロジェクトのリポジトリの Prettier 3.8 で、整形の差なし"},{"command":"npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx","status":"failed","summary":"指摘は、直す前からある入れ子の三項演算子の書き方の違い（Prettier 3.8 と、`dashboard` の 3.0.3 の違い）だけ。今回足した行には差がない"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-v1p3-spike-chakra-ui-v3.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-v1p3-spike-chakra-ui-v3.md","status":"requires_human","summary":"サンドボックスで実行の承認を求められて止まった（`npx` も `node_modules/.bin` の直の実行も）。人か runner が流して確かめる"},{"command":"npm --prefix openfisca-japan:dashboard run test:ui","status":"requires_human","summary":"サンドボックスで npm の実行に承認が要り、止まった。オーケストレーターが流す"},{"command":"npm --prefix openfisca-japan:dashboard run test:e2e","status":"requires_human","summary":"サンドボックスで npm の実行に承認が要る。オーケストレーターが `build` のあとに `mobile-chromium` を流して確かめる"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"プロジェクトのリポジトリにこの script が無い","reason":"package.json の scripts に `validate:history-links` が無い"},{"command":"npm test","status":"not_applicable","summary":"`npm init` が書くプレースホルダの script だけ","reason":"プロジェクトの package.json の `test` は `echo \"Error: no test specified\" && exit 1` で、無いものとして扱う"}]}
+</specdojo_executor_evidence>

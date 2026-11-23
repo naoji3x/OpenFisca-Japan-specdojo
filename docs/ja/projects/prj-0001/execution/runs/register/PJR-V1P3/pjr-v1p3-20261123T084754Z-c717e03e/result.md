@@ -4,43 +4,55 @@ specdojo:
   type: exec-result
   task_id: PJR-V1P3
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/plan.md
   started_at: "2026-11-23T08:50:09.367Z"
-  completed_at: "2026-11-23T08:56:22.589Z"
+  completed_at: "2026-11-23T09:08:28.653Z"
   agent: opus-executor
-  block_reason: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 2 回目として、スマホ幅（390px）で落ちていたテストの原因と見られる 2 点を直した。1 点目は、v3 の `AbsoluteCenter` が既定で flex になったこと。2 点目は、v3 の `Button` が `flexShrink: 0` で縮まないこと。
-- executor の環境では npm や vitest を流せず、`test:ui`・`test:e2e` で直ったかは確かめていない。個票の「5. 対応結果」に「2 回目」の節を足し、作業内容の表に 4 行目を足した。個票は runner 管理の変更で、`changed_files` には含めない。
-- 検証は、`narrowWidth.tsx` の Prettier が通った。`questionFrame.tsx` の Prettier は失敗した。指摘は直す前からある入れ子の三項演算子の書き方の違い（Prettier 3.8 と `dashboard` の 3.0.3 の違い）で、今回足した行には差がない。
-- 個票の markdownlint、`test:ui`、`test:e2e` は承認待ちで流せず `requires_human` になった。`validate:history-links` と `npm test` は `not_applicable` である。
+- PJR-V1P3 の個票について、作業内容の表と「2 回目」の節の検査結果を、オーケストレーターが確認した結果に合わせて更新した。コードは今回変えていない。
+- オーケストレーターの確認結果：dashboard の `npm ci`、`npx tsc --noEmit`、`npm run build`、`npm run test`（1,100 件）、`npm run test:ui`（141 件が通過、`it.fails` 2 件が期待どおりに失敗、390px 幅のテストも通過）、`npm run lint`、`npm run pretty:check`、`npm run build-storybook`、`npm run test:e2e`（30 件、`mobile-chromium` の 3 件も通過）、ルートの `make test-report`（未分類 0）がいずれも通った。見た目の比較は 26 画面すべてで差が出たが、合否にはしていない。
+- executor 自身の検査は、個票への `npx prettier --check` が通過した。`npx markdownlint` は承認待ちで実行できず `requires_human` のままである。
 
 ## 2. 変更ファイル
 
-- `openfisca-japan:dashboard/src/components/layout/narrowWidth.tsx`: スマホ幅で中身が 390px からはみ出す原因と見られる、v3 の `AbsoluteCenter` の既定の flex 化に合わせて直した。
-- `openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx`: v3 の `Button` が `flexShrink: 0` で縮まず、幅が溢れる、または「次へ」ボタンの上に別の `div` が重なる原因と見られる点を直した。
+- `openfisca-japan:dashboard/src/components/layout/narrowWidth.tsx`: スマホ幅（390px）で中身が 520.5px となってはみ出す問題への 2 回目の対応として、`display=block` を指定した。evidence 上、今回の executor 実行ではコードを変えていない。
+- `openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx`: 2 回目の対応として、`flexShrink=1` を指定した。今回の executor 実行ではコードを変えていない。変更が `mobile-chromium` の E2E 3 件を通す方向に働いたことは、オーケストレーターの確認結果による。
 
 ## 3. 申し送り
 
-- `openfisca-japan` の `dashboard` で `npm run test:ui`、`npm run build` のあとの `npm run test:e2e`（`mobile-chromium`）、`npm run lint`、`npm run pretty:check` を流し、直ったかを確かめる必要がある。
-- `openfisca-japan` の `dashboard` で `npm run test:ui`（`uiCompatibility.browser.test.tsx` の「UI at 390 CSS pixels」）と、`npm run build` のあとの `npm run test:e2e`（`mobile-chromium`）を流し、2 回目の直しで通るかを確かめる。あわせて `npm run lint` と `npm run pretty:check` も流す。executor の環境では、承認待ちで流せなかった。
-- まだはみ出す場合に次に見る候補：flex の中にある、ほかの `width="100%"` の `Button`（`multipleSelectionQuestionTemplate.tsx` など。v3 の `flexShrink: 0` が効く）と、`addressQuestionTemplate.tsx` の `NativeSelect.Root` に渡している `selectPrefectureSize` の幅。E2E が落ちたままなら、Playwright のエラーに出る `&lt;div …&gt; intercepts pointer events` の要素で見分ける。
-- 見た目の差：v3 の `Field.Root` は縦の flex で `alignItems: flex-start` のため、質問のラベルと入力が左に寄る見込み。はみ出しの原因ではないので直していない。`compare` の結果で、直すかを判断する。
-- 個票の markdownlint は、executor の環境では承認待ちで流せなかった。runner か pre-commit で確かめる。
-- 適用外の検証: `npm run validate:history-links`（package.json の scripts に `validate:history-links` が無い）
-- 適用外の検証: `npm test`（プロジェクトの package.json の `test` は `echo "Error: no test specified" && exit 1` で、無いものとして扱う）
-- 人の確認が必要: `npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-v1p3-spike-chakra-ui-v3.md`（サンドボックスで実行の承認を求められて止まった（`npx` も `node_modules/.bin` の直の実行も）。人か runner が流して確かめる）
-- 人の確認が必要: `npm --prefix openfisca-japan:dashboard run test:ui`（サンドボックスで npm の実行に承認が要り、止まった。オーケストレーターが流す）
-- 人の確認が必要: `npm --prefix openfisca-japan:dashboard run test:e2e`（サンドボックスで npm の実行に承認が要る。オーケストレーターが `build` のあとに `mobile-chromium` を流して確かめる）
+- `markdownlint` は executor 環境で実行できなかったため、runner か人が個票に対して実行すること。
+- PR に向けて未解決の点：520.5px のはみ出しの原因が `AbsoluteCenter` の display と `Button` の `flexShrink` のどちらかは切り分けていない。E2E で重なっていた `div` も特定していない。`Field.Root` による左寄せは見た目の差として残っている。
+- The screen-by-screen summary of visual differences (26 screens, `compare`) will be added later by the orchestrator.
+- markdownlint on the ticket (`npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-v1p3-spike-chakra-ui-v3.md`) couldn't run without approval in the executor environment. The runner or a person should run it.
+- Still open for the PR: which cause (the `AbsoluteCenter` display or the `Button` `flexShrink`) produced the 520.5px overflow wasn't isolated, the overlapping `div` in E2E wasn't identified, and the left alignment from `Field.Root` remains as a visual difference.
+- 適用外の検証: `npm run validate:history-links`（The project repository's package.json has no `validate:history-links` script.）
+- 適用外の検証: `npm run validate:catalog`（The project repository's package.json has no `validate:catalog` script.）
+- 人の確認が必要: `npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-v1p3-spike-chakra-ui-v3.md`（The command was blocked waiting for approval in the executor sandbox. Run it on the host.）
 
 ## 4. 進め方
 
-個票の 2 回目の指示に沿って、`@chakra-ui/react` v3 の型定義とレシピを根拠に、スマホ幅で落ちる原因を探して 2 ファイルを直した。テストを流せなかったため、直ったかは未確認で、結果は executor の handoff に従って後続で確かめる。
+executor は、オーケストレーターが worktree で確かめた結果に従い、コードは変えずに個票の作業内容の表と「2 回目」の節の検査結果だけを書き直した。reporter は、evidence にある変更パスごとに説明を付け、executor の `handoff` を繰り返さず、補足だけを申し送りに入れた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-V1P3` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch           | exec branch                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ---------------------------- | ---------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-V1P3` | `openfisca-japan` | `spike/frontend-upgrade-all` | `feature/spike-chakra-ui-v3` | merged | not applicable | `10c0427c5620eae4a13f39f6680ea763dc37ae59` | 2026-11-23T09:08:41.544Z |
+
+<!-- markdownlint-enable MD013 -->

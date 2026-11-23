@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T09:06:51.273Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが worktree で 2 回目の変更（narrowWidth.tsx の display=block、questionFrame.tsx の flexShrink=1）を確かめた（2026-11-23）。dashboard で npm ci・npx tsc --noEmit・npm run build・npm run test（1,100 件）・npm run test:ui（141 件が通り、it.fails 2 件が期待どおりに失敗。390px の幅のテストも通った）・npm run lint・npm run pretty:check（dashboard の prettier 3.0.3 で通る。ルートの prettier 3.8 での指摘は検査の対象外）・npm run build-storybook・npm run test:e2e（30 件。mobile-chromium の 3 件も通った）が通り、リポジトリのルートの make test-report も未分類 0 で通った。見た目の比較は 26 画面すべてで差が出た（合否にしない）。コードは変えず、個票の「2 回目」の節の検査の結果を上の事実に合わせて書き直し、作業内容を done にして完了にすること。見た目の差の画面ごとのまとめは、オーケストレーターがあとで足す。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
