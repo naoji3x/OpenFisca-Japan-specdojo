@@ -57,3 +57,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_98afb29f09464affa12293d8db90c973
+- v: 1
+  id: reg_5952c0d78f734eed8a9ce610c0d36d18
+  ts: "2026-11-23T07:32:11Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Recoil usage in openfisca-japan:dashboard/src is replaced with a new useSyncExternalStore-based store (`atomStore.tsx`) across 32 existing files, and no `recoil` import r…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Recoil usage in openfisca-japan:dashboard/src is replaced with a new useSyncExternalStore-based store (`atomStore.tsx`) across 32 existing files, and no `recoil` import r…"
+  previous_event_id: reg_1a54181b2bbf493a8307b20712485711

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:47Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Recoil usage in openfisca-japan:dashboard/src is replaced with a new useSyncExternalStore-based store (`atomStore.tsx`) across 32 existing files, and no `recoil` import r…"
   derived_from:
     - PJR-B1ZQ
   commit_type: chore
@@ -45,15 +46,69 @@ spike/frontend-upgrade-all で Recoil を React 標準の仕組みに置き換�
 
 ## 4. 作業内容
 
-| No  | 作業                                    | 担当 | 状態 | メモ |
-| --- | --------------------------------------- | ---- | ---- | ---- |
-| 1   | Recoil を使っているところを洗い出す     | DEV  | open | -    |
-| 2   | 小さな入れ物に置き換え、`recoil` を外す | DEV  | open | -    |
-| 3   | 検査を流し、結果と詰まったところを書く  | DEV  | open | -    |
+| No  | 作業                                    | 担当 | 状態 | メモ                                                                                                                                                                                                           |
+| --- | --------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Recoil を使っているところを洗い出す     | DEV  | done | 25 ファイル。使っていたのは `atom`・`useRecoilState`・`useRecoilValue`・`useSetRecoilState`・`RecoilRoot`（`initializeState`）・`MutableSnapshot`・`SetterOrUpdater`・`snapshot_UNSTABLE`（テスト 1 か所）だけ |
+| 2   | 小さな入れ物に置き換え、`recoil` を外す | DEV  | open | コードからの `recoil` の import はなくした。`dashboard/package.json` は executor の権限で編集を拒否され、`npm install` も承認が要るため、依存からはまだ外せていない（5. の変更案）                             |
+| 3   | 検査を流し、結果と詰まったところを書く  | DEV  | open | product リポジトリでのコマンドの実行（`npm`・`node`・`git`）がすべて承認待ちで止まり、検査は 1 つも流せていない。オーケストレーターが流す                                                                      |
 
 ## 5. 対応結果
 
--
+### 置き換えの方式
+
+- `openfisca-japan:dashboard/src/atomStore.tsx`（新規、約 120 行）に、`useSyncExternalStore` による小さな入れ物を置いた。`atom({ key, default })`・`useAtomValue`・`useSetAtom`・`useAtomState`・`AtomProvider`（`initializeState` 付き）・`SetterOrUpdater`・`InitializeState` を出す。値ごとに購読し、`Object.is` で同じ値なら知らせない。更新関数は `useCallback` で安定させた（`personNumQuestionTemplate.tsx` が effect の依存に入れているため）。
+- `AtomProvider` ごとに入れ物を作るので、アプリは `main.tsx` の 1 つを共有し、テストは mount ごとに新しい入れ物を持つ（Recoil の `RecoilRoot` と同じ挙動）。`AtomProvider` の外で hook を使うと例外を投げる。
+- 置き場所は `src/atomStore.tsx` にした。`src/state.ts` と `src/state/` が並んでいるため、`src/state/` の下に置くと `'../../state'` の解決と紛らわしくなるのを避けた。
+- `initializeState={({ set }) => ...}` の形を Recoil と同じにしたので、`TestProviders` を使うテストと story の呼び出し側は書き換えずに済んだ。
+
+### 変えたファイル（すべて `openfisca-japan:dashboard/src/` の下）
+
+| 種類         | ファイル                                                                                                                                                                                                                                                                                                                                                                                                             | 変えた内容                                                                                                                                                                     |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 新規         | `atomStore.tsx`                                                                                                                                                                                                                                                                                                                                                                                                      | 入れ物の本体                                                                                                                                                                   |
+| アプリ       | `state.ts`・`main.tsx`・`App.tsx`・`components/TermsModal.tsx`・`homeButton.tsx`・`top/topPage.tsx`・`result/{applicable,emptyResults,loan,helpDesk,result,benefit}.tsx`・`forms/validation/ErrorMessage.tsx`・`calculate/calculate.ts`・`questions/question.tsx`・`questions/template/{address,selection,age,amountOfMoney,yesNo,personNum,childrenAge,multipleSelection}QuestionTemplate.tsx`・`questionFrame.tsx` | import 先と hook の名前だけを機械的に置き換えた。`state.ts` では Recoil 専用の `dangerouslyAllowMutability` を 2 か所消した                                                    |
+| テストの補助 | `components/questions/template/questionTemplateTestUtils.tsx`                                                                                                                                                                                                                                                                                                                                                        | `TestProviders` の `RecoilRoot` を `AtomProvider` にし、`MutableSnapshot` を `InitializeState` にした                                                                          |
+| テスト       | `components/calculate/calculate.test.tsx`                                                                                                                                                                                                                                                                                                                                                                            | `RecoilRoot` を `AtomProvider`、`useSetRecoilState` を `useSetAtom`、`snapshot_UNSTABLE()` で初期値を読むところを `frontendHouseholdAtom.default` にした。期待値は変えていない |
+| テスト       | `components/questions/question.browser.test.tsx`                                                                                                                                                                                                                                                                                                                                                                     | `useRecoilValue` を `useAtomValue` にした。期待値は変えていない                                                                                                                |
+| コメント     | `mocks/{shareResultTestUtils,resultDetailsTestUtils,resultTestUtils}.tsx`・`questions/template/questionTemplates.device.test.tsx`・`hooks/calculate.ts`                                                                                                                                                                                                                                                              | Recoil に触れたコメントの言葉だけを直した                                                                                                                                      |
+
+行の数の見当：新規の約 120 行のほか、既存の 32 ファイルで約 80 行。アプリの動きは変えていない。
+
+### 依存の前と後（変更案、未反映）
+
+- `recoil`：`^0.7.7`（lock は 0.7.7）→ 削除。ほかの依存は変えない。
+- `dashboard/package.json` の `dependencies` から `"recoil": "^0.7.7",` の 1 行を消し、`dashboard` で `npm install` を打って `package-lock.json` を更新する（`npm uninstall recoil` でも同じ）。executor の権限では `package.json` の編集が拒否され、`npm` の実行も承認が要った。
+
+### 検査の結果
+
+product リポジトリでのコマンドがすべて承認待ちで止まり、次はどれも流せていない。オーケストレーターが、上の依存の変更のあとに流す。
+
+- `dashboard`：`npm ci`・`npm run build`・`npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`
+- ルート：`make test-report`
+- 見た目の比較：`bash e2e/visual/docker.sh compare`
+
+手で確かめたこと：`dashboard/src` に `recoil` の import が残っていないこと（`grep`）、`.storybook` に Recoil の利用がないこと、エディタの型の診断で新しい型エラーが出ていないこと（置き換えの途中に出た `RecoilState` と `Atom` の食い違いは、`state.ts` を置き換えると消えた）。
+
+### 詰まったこと・気をつけること
+
+- 権限：executor から product リポジトリで `npm`・`node`・`git` を打てず、`dashboard/package.json` の編集も拒否された。worktree が `spike/frontend-upgrade-all` にあるかも `git` で確かめられていない。
+- Recoil は開発時、`dangerouslyAllowMutability` のない値（`questionKeyAtom` など）を凍らせ、その場で書き換えると例外を投げていた。新しい入れ物は凍らせないので、その場での書き換えは例外にならず、知らせも出ない。今のコードに、その場で書き換えて同じ参照を渡すところは見つからなかった。
+- `calculate.test.tsx` のテスト名「uses the residence at the selected Recoil date ...」は、`tools/test_report/viewpoints.yaml` がこの名前で引いているため変えていない。
+- 入れ物そのものの単体テストは、この spike では置いていない。足すと `viewpoints.yaml` への分類が要り、`make test-report` の未分類が増えるため。
+- XState と重なる値：`questionKeyAtom`・`nextQuestionKeyAtom`・`defaultNextQuestionKeyAtom`・`questionKeyHistoryAtom` は、`homeButton.tsx`・`result.tsx` の `resetQuestionKeys` で初期値に戻すのと、`questionFrame.tsx` が `questionKeyHistoryAtom` を読むだけで、質問の流れは XState が持っている。要らない値の候補として残す（消すかは別に決める）。
+
+### PR にするときの単位の案
+
+1. 入れ物（`atomStore.tsx`）と、その単体テスト・`viewpoints.yaml` への分類。
+2. アプリとテストの補助の置き換え（機械的な import と名前の置き換え）。
+3. `recoil` を依存から外す（`package.json`・`package-lock.json`）。
+4. `docs/dev_note.md`・`docs/add_frontend_question.md` の Recoil の記述の更新。この spike では直していない。
+
+### 上流に相談したほうがよいこと
+
+- 依存を足さずに入れ物を自前で持つこと（Jotai などを使わない判断）の合意。
+- XState と重なる 4 つの値を消すかどうか。
+- テスト名の「Recoil」を変えるかどうか（変える場合は `viewpoints.yaml` も合わせて直す）。
 
 ## 6. 関連ドキュメント
 
