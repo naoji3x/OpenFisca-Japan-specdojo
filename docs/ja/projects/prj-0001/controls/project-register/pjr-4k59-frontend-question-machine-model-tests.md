@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4k59-frontend-question-machine-model-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-03T06:40:59Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T03:14:50Z"
+  conclusion: xstate/graph で状態の機械の定義から道すじを作り、すべての質問に行けること・行き止まりがないこと・進んで戻ると元に戻ること・答えが context に保存されることを確かめる unit を 13 件足した（OpenFisca-Japan e68b27a）。今の 546 件との遷移の比較は個票に書いた
   derived_from:
     - PJR-67TM
   depends_on:

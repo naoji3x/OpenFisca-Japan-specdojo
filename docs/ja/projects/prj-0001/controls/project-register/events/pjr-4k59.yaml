@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_cf147e4b98d7409fb77aa2cb400f5150
+- v: 1
+  id: reg_b48d769f575a473895ec5a38402ebc6d
+  ts: "2026-11-23T03:14:50Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: orchestrator が e68b27a で unit 1,100 件と検査が通ることを確かめた。レポートの遷移の数との食い違いは別の issue で調べる
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: xstate/graph で状態の機械の定義から道すじを作り、すべての質問に行けること・行き止まりがないこと・進んで戻ると元に戻ること・答えが context に保存されることを確かめる unit を 13 件足した（OpenFisca-Japan e68b27a）。今の 546 件との遷移の比較は個票に書いた
+  previous_event_id: reg_d642ffe65fb04b5daa896420cf7600cc
