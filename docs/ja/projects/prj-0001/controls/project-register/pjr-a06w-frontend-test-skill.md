@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a06w-frontend-test-skill
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T04:53:15Z"
   due_on: null
+  completed_at: "2026-11-23T11:33:14Z"
+  conclusion: フロントエンドのテストを作る skill（.agents/skills/frontend-test/SKILL.md と .claude/commands からの symlink）を足し、テストの文書からリンクし、質問を足す skill と手順の文書を重なるテストの整理のあとの手順に合わせた（feature/frontend-flow-tests の 798994c・9db7207・c4e660c）
   derived_from:
     - PJR-0WJH
   commit_type: docs
