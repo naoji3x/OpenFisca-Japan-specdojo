@@ -105,3 +105,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_97e279f43d9346899b05c0163e2859db
+- v: 1
+  id: reg_abf1d72c30de4cb7a149b89923dfe3e4
+  ts: "2026-11-23T09:35:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: executor の環境で npm が使えず、オーケストレーターが依存を上げて TypeScript 7 を試し、統合後の spike/frontend-upgrade-all で ci・tsc・build・test・test:ui・lint・pretty・storybook・E2E・見た目の比較・make test-report を流して結果を個票に記録した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: TypeScript 7 は JavaScript の API がなく lint とテストのレポートの道具が止まるため 6 に残した。ESLint 10 と @eslint-react、msw 3、pako 3、jsdom 31 などは上がり、型・build・単体・E2E・make test-report は通った。残ったのは lint の誤り 2 件（前からのフックの使い方）と、pako 3 で共有 URL のキーが変わる test:ui の 3 件（spike/frontend-upgrade-all の 122158c）
+  previous_event_id: reg_91090d4c2bec4d83bfcd4943835fc3cf

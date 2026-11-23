@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4v0a-spike-remaining-deps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T07:20:03Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T09:35:38Z"
+  conclusion: TypeScript 7 は JavaScript の API がなく lint とテストのレポートの道具が止まるため 6 に残した。ESLint 10 と @eslint-react、msw 3、pako 3、jsdom 31 などは上がり、型・build・単体・E2E・make test-report は通った。残ったのは lint の誤り 2 件（前からのフックの使い方）と、pako 3 で共有 URL のキーが変わる test:ui の 3 件（spike/frontend-upgrade-all の 122158c）
   derived_from:
     - PJR-6KV3
   depends_on:
