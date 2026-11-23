@@ -53,3 +53,19 @@ specdojo:
 ## 4. 進め方
 
 この環境では保護された設定に書き込めません。そのため executor は skill の全文と `add-question` の手順 5 の修正案を、個票の対応結果と handoff に記載しました。作業中の worktree には `tmp/` 配下に skill 全文を置いています。`openfisca-japan` 側では、手書きの文書 3 つに skill へのリンクとテスト項目を足しました。検証は、pytest、`--write-test-note` の再生成、`make test-report`、dashboard の lint と整形の確認です。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-A06W` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                   | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | ----------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-A06W` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-test-skill` | merged | not applicable | `798994cbd978422d5d3c6afbfcb10438740dd8e8` | 2026-11-23T11:09:58.746Z |
+
+<!-- markdownlint-enable MD013 -->
