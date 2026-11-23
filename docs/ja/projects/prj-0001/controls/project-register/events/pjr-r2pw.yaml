@@ -51,3 +51,29 @@
       from: "-"
       to: fix
   previous_event_id: reg_414ac02e82484b3aa96fbf5948a887ee
+- v: 1
+  id: reg_47e711fb64554170948a999fada7b799
+  ts: "2026-11-23T07:03:58Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_9efc0abc1d8f4b6a8892c01643bd2f12
+- v: 1
+  id: reg_833fcff9ef274a79896242ca6ec00c21
+  ts: "2026-11-23T07:19:02Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_47e711fb64554170948a999fada7b799
