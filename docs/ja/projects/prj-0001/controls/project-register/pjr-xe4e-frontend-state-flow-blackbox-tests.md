@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T01:56:39Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
   derived_from:
     - PJR-1EB8
   commit_type: test
@@ -57,10 +56,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                       | 担当 | 状態 | メモ                                                                                                                                                                     |
-| --- | ------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 状態に直接触れているテストを一覧にする     | DEV  | done | 「5. 対応結果」の「状態に直接触れている今のテスト」                                                                                                                      |
-| 2   | 画面の操作だけで流れを確かめるテストを足す | DEV  | done | `openfisca-japan:dashboard/src/appFlow.browser.test.tsx`。executor のサンドボックスでは製品リポジトリのコマンドを実行できず、検査は人が流す（「5. 対応結果」の「検査」） |
+| No  | 作業                                                      | 担当 | 状態 | メモ                                                                                                                                                                         |
+| --- | --------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 状態に直接触れているテストを一覧にする                    | DEV  | done | 「5. 対応結果」の「状態に直接触れている今のテスト」                                                                                                                          |
+| 2   | 画面の操作だけで流れを確かめるテストを足す                | DEV  | done | `openfisca-japan:dashboard/src/appFlow.browser.test.tsx`。executor のサンドボックスでは製品リポジトリのコマンドを実行できず、検査は人が流す（「5. 対応結果」の「検査」）     |
+| 3   | 2 回目: `it.fails` とテンプレート文字列の名前のタグを読む | DEV  | done | `source_index.mjs`・`test_report.py`・`docs/test_note.md` を直し、結果と網羅率を取り直した。`make check-style` は orchestrator が流して通った（「5. 対応結果」の「2 回目」） |
 
 ## 5. 対応結果
 
@@ -87,7 +87,7 @@ specdojo:
 
 - `changes an answer after going back from the result with the browser`: 結果の画面からブラウザーで戻ると、質問の画面が結果の状態のまま開き、すぐ結果へ移る。答えを変えられない。
 - `starts a new estimate from the home button after a result`: 結果のあとにホームから同じモードを選んでも、質問の状態機械が結果の状態で `reset` を受け付けず、前の結果へ戻される（`App.tsx` の「ホームボタンを押したらリセットする」の TODO と同じ問題）。
-- どちらも静的な読み取りによる判断で、まだ実行で確かめていない。`it.fails` が「通らない」と報告された場合は不具合でない可能性があり、期待値を見直す。
+- 2 回目（2026-11-23）に `test:ui` で流し、どちらの `it.fails` も成功した（正しい期待値が今のアプリでは満たされない）。不具合は別の issue で扱う。
 
 ### 状態に直接触れている今のテスト（PJR-B1ZQ で書き換える対象）
 
@@ -115,6 +115,25 @@ specdojo:
 - executor のサンドボックスでは、製品リポジトリでの `npm`・`node_modules/.bin`・`python` の実行が許可されず、`dashboard` の `npm run test`・`test:ui`・`build`・`lint`・`pretty:check`・`test:e2e`、`report.py --write-test-note`、`make test-report`、`python -m pytest tools/test_report` は流していない。統合のあとに人か orchestrator が流す。
 - プロジェクトの prettier（3.8）で、足したテストの整形が合うことは確かめた（製品の prettier は 3.0.3）。
 - アプリのコード・依存・保護された設定は変えていない。Python は変えていないため `make check-style` は不要である。
+
+### 2 回目（2026-11-23）
+
+変更したファイル（`openfisca-japan:` からの相対）:
+
+- `tools/test_report/source_index.mjs`: 読む関数の形に `fails` を足した。名前が変数を含むテンプレート文字列のときは、書いたままの文字（`${…}` を残す）を名前にする。突き合わせは今までどおり行で行う。
+- `tools/test_report/test_report.py`: `it.fails` と、変数を含むテンプレート文字列の名前のタグが読まれ、展開したあとの名前と行で `source_tags` が同じタグを返すことを確かめるテストを足した。
+- 同じファイルの `test_current_target_inventory_and_definition_consistency`: 名前が変数を含む宣言は、名前の規則（`classification_rules`）での判定から外した。名前の規則は展開したあとの名前に当たるためで、未分類は `make test-report` で確かめる。新しく読むようになった宣言のうち、タグのない `resultShare.browser.test.tsx` の `` `restores ${format} data and $name mode …` `` がこれに当たる（実行時の名前は今の規則で分類される）。
+- `docs/test_note.md`: フロントエンドの件数を 1,273 件（単体 9 ファイル 1,100・コンポーネント 14 ファイル 143・E2E 4 ファイル 30）、テストのない確認ケースを 120 か所に直し、「起こりうること」に結果から戻って答え直せないことを足した。冒頭の「数の時点」（11 月 22 日）はバックエンドの数を含むため変えていない。
+
+検査の結果:
+
+- `tools/test_report/README.md` の手順で、`dashboard` の `npm run test`（`trace.config.mjs`）・`test:ui`・`build`・`test:e2e`（`PLAYWRIGHT_JSON_OUTPUT_NAME` を前に置く形はサンドボックスで許可されず、`npm run --silent test:e2e -- --reporter=json` の標準出力を `tmp/test-report/e2e.results.json` に書いた）・`test:unit -- --coverage`・`test:ui -- --coverage` を流した。
+- `make test-report`: 1,273 件すべて成功、未分類 0 件、テストのない確認ケース 120 か所。`appFlow.browser.test.tsx` の 7 件はすべて分類され、成功した。
+- `python -m pytest tools/test_report tools/make_docs`: 63 件通った。
+- `python tools/test_report/report.py --write-test-note`: `docs/frontend_test_note.md` の前後のハッシュが同じで、差は出ない。
+- `dashboard` の `npm run test`（1,100 件）・`lint`・`pretty:check` が通った。`source_index.mjs` も製品の prettier で整形が合う。
+- 流せなかったもの: `make check-style`（`flake8`・`ruff check` を直接流す形も含め、サンドボックスで実行を許可されない）。足した Python は `setup.cfg` の flake8 の設定と `ruff.toml` の `COM` に合わせて書いたが、executor では実行できず、下の orchestrator の確かめで流した。
+- orchestrator の確かめ（2026-11-23、specdojo-orchestrator）: この worktree の `openfisca-japan` のルートで `make check-style` を流し、flake8 と `ruff check` が通った（終了コード 0）。`test_current_target_inventory_and_definition_consistency` で、名前が変数を含む宣言を名前の規則の判定から外したことは、実行時の名前で分類され `make test-report` の未分類で確かめられるため、妥当と判断した。
 
 ## 6. 関連ドキュメント
 

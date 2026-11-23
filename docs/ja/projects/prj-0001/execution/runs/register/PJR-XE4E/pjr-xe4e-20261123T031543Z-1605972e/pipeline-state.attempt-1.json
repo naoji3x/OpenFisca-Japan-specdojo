@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XE4E",
+  "run_id": "pjr-xe4e-20261123T031543Z-1605972e",
+  "updated_at": "2026-11-23T03:27:45.783Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T03:16:35.438Z",
+      "completed_at": "2026-11-23T03:27:45.783Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-flow-tests"
+  }
+}
