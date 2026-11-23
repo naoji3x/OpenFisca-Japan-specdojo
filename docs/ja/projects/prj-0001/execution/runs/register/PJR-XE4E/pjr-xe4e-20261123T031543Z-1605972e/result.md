@@ -46,3 +46,19 @@ specdojo:
 ## 4. 進め方
 
 executor の evidence にある変更と検証結果だけを根拠に、変更ファイルごとの内容を整理した。個票は runner 管理の変更として扱い、`changed_files` には含めていない。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-XE4E` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-XE4E` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-state-flow-blackbox-tests` | merged | not applicable | `e3ea9019ee26f3cfcf5a75824a7c29feeec49e96` | 2026-11-23T03:30:12.677Z |
+
+<!-- markdownlint-enable MD013 -->
