@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v1p3-spike-chakra-ui-v3
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:58Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T09:09:43Z"
+  conclusion: Chakra UI 3.38.0 に上げ、約 30 ファイルの部品の置き換えと、スマホ幅の 2 か所（AbsoluteCenter の display、ボタンの flexShrink）の直しで、型・テスト・E2E（スマホ幅を含む）が通った。見た目は 26 画面すべてで差が出たが、配置は保たれ、差はテーマの色・文字の太さ・部品の既定の引き継ぎ漏れによる（spike/frontend-upgrade-all の 10c0427）
   derived_from:
     - PJR-ERDK
   depends_on:
