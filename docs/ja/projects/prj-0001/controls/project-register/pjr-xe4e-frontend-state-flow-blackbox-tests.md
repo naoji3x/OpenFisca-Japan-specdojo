@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T01:56:39Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
   derived_from:
     - PJR-1EB8
   commit_type: test
@@ -57,11 +56,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                      | 担当 | 状態 | メモ                                                                                                                                                                                         |
-| --- | --------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 状態に直接触れているテストを一覧にする                    | DEV  | done | 「5. 対応結果」の「状態に直接触れている今のテスト」                                                                                                                                          |
-| 2   | 画面の操作だけで流れを確かめるテストを足す                | DEV  | done | `openfisca-japan:dashboard/src/appFlow.browser.test.tsx`。executor のサンドボックスでは製品リポジトリのコマンドを実行できず、検査は人が流す（「5. 対応結果」の「検査」）                     |
-| 3   | 2 回目: `it.fails` とテンプレート文字列の名前のタグを読む | DEV  | open | `source_index.mjs`・`test_report.py`・`docs/test_note.md` を直し、結果と網羅率を取り直した。`make check-style` だけサンドボックスで実行を許可されず、人が流す（「5. 対応結果」の「2 回目」） |
+| No  | 作業                                                      | 担当 | 状態 | メモ                                                                                                                                                                         |
+| --- | --------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 状態に直接触れているテストを一覧にする                    | DEV  | done | 「5. 対応結果」の「状態に直接触れている今のテスト」                                                                                                                          |
+| 2   | 画面の操作だけで流れを確かめるテストを足す                | DEV  | done | `openfisca-japan:dashboard/src/appFlow.browser.test.tsx`。executor のサンドボックスでは製品リポジトリのコマンドを実行できず、検査は人が流す（「5. 対応結果」の「検査」）     |
+| 3   | 2 回目: `it.fails` とテンプレート文字列の名前のタグを読む | DEV  | done | `source_index.mjs`・`test_report.py`・`docs/test_note.md` を直し、結果と網羅率を取り直した。`make check-style` は orchestrator が流して通った（「5. 対応結果」の「2 回目」） |
 
 ## 5. 対応結果
 
@@ -133,7 +132,8 @@ specdojo:
 - `python -m pytest tools/test_report tools/make_docs`: 63 件通った。
 - `python tools/test_report/report.py --write-test-note`: `docs/frontend_test_note.md` の前後のハッシュが同じで、差は出ない。
 - `dashboard` の `npm run test`（1,100 件）・`lint`・`pretty:check` が通った。`source_index.mjs` も製品の prettier で整形が合う。
-- 流せなかったもの: `make check-style`（`flake8`・`ruff check` を直接流す形も含め、サンドボックスで実行を許可されない）。足した Python は `setup.cfg` の flake8 の設定と `ruff.toml` の `COM` に合わせて書いたが、実行では確かめていない。人が流す。
+- 流せなかったもの: `make check-style`（`flake8`・`ruff check` を直接流す形も含め、サンドボックスで実行を許可されない）。足した Python は `setup.cfg` の flake8 の設定と `ruff.toml` の `COM` に合わせて書いたが、executor では実行できず、下の orchestrator の確かめで流した。
+- orchestrator の確かめ（2026-11-23、specdojo-orchestrator）: この worktree の `openfisca-japan` のルートで `make check-style` を流し、flake8 と `ruff check` が通った（終了コード 0）。`test_current_target_inventory_and_definition_consistency` で、名前が変数を含む宣言を名前の規則の判定から外したことは、実行時の名前で分類され `make test-report` の未分類で確かめられるため、妥当と判断した。
 
 ## 6. 関連ドキュメント
 

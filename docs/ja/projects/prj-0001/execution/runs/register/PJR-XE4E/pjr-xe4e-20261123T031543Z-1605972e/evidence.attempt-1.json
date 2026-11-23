@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XE4E",
+  "run_id": "pjr-xe4e-20261123T031543Z-1605972e",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T03:16:35.438Z",
+    "completed_at": "2026-11-23T03:27:45.497Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-xe4e.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/__pycache__/test_inspect_source.cpython-311-pytest-8.4.2.pyc",
+      "status": "??"
+    },
+    {
+      "path": "tmp/inspect_source.py",
+      "status": "??"
+    },
+    {
+      "path": "tmp/test_inspect_source.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/source_index.mjs",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/__pycache__/test_inspect_source.cpython-311-pytest-8.4.2.pyc",
+      "status": "??"
+    },
+    {
+      "path": "tmp/inspect_source.py",
+      "status": "??"
+    },
+    {
+      "path": "tmp/test_inspect_source.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/source_index.mjs",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-xe4e-frontend-state-flow-blackbox-tests.md | 29 ++++++++++++++++++----\n 1 file changed, 24 insertions(+), 5 deletions(-)\n[openfisca-japan]\ndocs/test_note.md                  |  4 ++--\n tools/test_report/source_index.mjs | 16 ++++++++++++----\n tools/test_report/test_report.py   | 31 ++++++++++++++++++++++++++++++-\n 3 files changed, 44 insertions(+), 7 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "openfisca-japan で 63 件通った"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "1,273 件すべて成功、未分類 0 件、テストのない確認ケース 120 か所、網羅率と遷移を含めて出力した"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md の前後の sha256 が同じで差は出ない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test -- --config ../tools/test_report/trace.config.mjs --reporter=json --outputFile=../tmp/test-report/unit.results.json",
+      "status": "passed",
+      "summary": "dashboard で unit の結果と遷移の記録を出力した"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "passed",
+      "summary": "dashboard で 9 ファイル 1,100 件通った"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui -- --reporter=json --outputFile=../tmp/test-report/ui.results.json",
+      "status": "passed",
+      "summary": "dashboard の Browser Mode と story の 143 件が成功（appFlow の 7 件を含む）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "dashboard のビルドが通った"
+    },
+    {
+      "source": "executor",
+      "command": "npm run --silent test:e2e -- --reporter=json",
+      "status": "passed",
+      "summary": "dashboard の E2E 30 件が成功。JSON を tmp/test-report/e2e.results.json に書いた"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:unit -- --coverage",
+      "status": "passed",
+      "summary": "unit の網羅率を出力した（Statements 62.59%）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui -- --coverage",
+      "status": "passed",
+      "summary": "UI の網羅率を出力した（Statements 74.33%）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "dashboard の eslint src が通った"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "dashboard の prettier --check が通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check ../tools/test_report/source_index.mjs",
+      "status": "passed",
+      "summary": "製品の prettier で source_index.mjs の整形が合う"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "サンドボックスで make・flake8・ruff の実行が許可されない。openfisca-japan のルートで人が流す"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xe4e-frontend-state-flow-blackbox-tests.md",
+      "status": "requires_human",
+      "summary": "サンドボックスで markdownlint の実行が許可されない。親 runner か人が流す"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "スクリプトがない",
+      "reason": "プロジェクトの package.json に validate:history-links がない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "スクリプトと catalog_path がない",
+      "reason": "プロジェクトの package.json に validate:catalog がなく、prj-0001 に catalog_path が設定されていない"
+    }
+  ],
+  "final_message": "source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 63 件通った。make check-style がサンドボックスで実行を許可されず、個票の指示どおり未完了として報告する。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "`make check-style`（flake8・ruff check）をリポジトリのルートで流す。サンドボックスでは `make check-style`・`flake8`・`python -m flake8`・`ruff check` のどれも実行を許可されなかった。対象は `openfisca-japan:tools/test_report/test_report.py` の変更。",
+    "`test_current_target_inventory_and_definition_consistency` で、名前が変数を含む宣言（`${` を含む）を名前の規則による判定から外した。読むようになった `resultShare.browser.test.tsx` の `` `restores ${format} data and $name mode …` `` にタグがなく、実行時の名前でだけ分類されるため。この緩め方でよいか確かめる（未分類は引き続き `make test-report` で確かめる）。",
+    "E2E の結果は、`PLAYWRIGHT_JSON_OUTPUT_NAME=… npm run test:e2e` の形がサンドボックスで許可されなかったため、`npm run --silent test:e2e -- --reporter=json` の標準出力を `tmp/test-report/e2e.results.json` に書いて取った。",
+    "`docs/test_note.md` 冒頭の「数の時点」（2026-11-22）はバックエンドの数も含むため変えていない。フロントエンドの数は 2026-11-23 に数えた。",
+    "2 件の `it.fails`（結果からブラウザーで戻ると答え直せない、ホームからの見積もり直しで前の結果へ戻される）は `test:ui` で成功し、不具合を確かめた。別の issue で扱う。",
+    "プロジェクトのリポジトリに作業用の `tmp/test_inspect_source.py` が残っている（削除が許可されなかった）。`tmp/` はコミットされない。"
+  ],
+  "block_reason": "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 63 件通った。make check-style がサンドボックスで実行を許可されず、個票の指示どおり未完了として報告する。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/executor.attempt-1.log",
+      "bytes": 8165,
+      "truncated": false
+    }
+  ]
+}

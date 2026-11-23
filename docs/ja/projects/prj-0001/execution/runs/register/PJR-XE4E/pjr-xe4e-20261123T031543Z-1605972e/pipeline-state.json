@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XE4E",
+  "run_id": "pjr-xe4e-20261123T031543Z-1605972e",
+  "updated_at": "2026-11-23T03:30:01.615Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T03:28:47.784Z",
+      "completed_at": "2026-11-23T03:29:55.040Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T03:29:55.045Z",
+      "completed_at": "2026-11-23T03:30:01.374Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T03:30:01.615Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-flow-tests"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-23T03:28:47.774Z",
+      "notes": [
+        "orchestrator が worktree の openfisca-japan のルートで make check-style を流し、flake8 と ruff check が通った。個票の作業内容の 3 を done にし、検査の節に結果を書いた。残っている作業はないので、変更をそのまま確かめて完了と報告する。tmp/ のファイルは commit しない。"
+      ]
+    }
+  ]
+}
