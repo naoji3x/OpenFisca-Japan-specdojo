@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T07:39:48.191Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが worktree で次を済ませた（2026-11-23）。(1) dashboard で npm uninstall recoil を流し、package.json から recoil の 1 行、package-lock.json から 38 行が消えた。再び編集しない。(2) 変更のあとの状態で次がすべて通った：npm ci、npx tsc --noEmit、npm run build、npm run test（9 ファイル・1,100 件）、npm run test:ui（14 ファイル・141 件が通り、it.fails の 2 件が期待どおりに失敗）、npm run lint、npm run pretty:check、npm run build-storybook、npm run test:e2e（30 件）、bash e2e/visual/docker.sh compare（期待値を変えずに通った。tmp/playwright-visual/test-results/.last-run.json が passed）、リポジトリのルートで make test-report（1,273 件、未分類 0 件）。コードは変えず、個票だけを直して完了にすること：作業内容の 2 と 3 を done にし、5. 対応結果の検査の結果・依存の前と後・残課題を上の事実に合わせて書き直す。テストの名前に Recoil が残っていることと、入れ物の単体テストがないことは、PR にするときの残課題として書く。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
