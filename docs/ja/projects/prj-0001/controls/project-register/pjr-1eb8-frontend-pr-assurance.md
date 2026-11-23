@@ -233,6 +233,8 @@ push の前に、exec のやり直しで同じになっていた commit のタ�
 
 レビュー（PR #514、2026-11-23、Syuparn）: 道具の pytest は CI に入れなくてよい、形の検査は `jsonschema` に任せる、`bindings` の推定は見送ってよい、`redhat.vscode-yaml` を devcontainer に足す、の回答と、テストを作る skill を作って `frontend_test_note.md` からリンクする提案をもらった。naoji の判断で、skill は質問の流れのテストと XState のテストの整理に合わせて区切り 6.5 に回し（[[prj-0001:pjr-a06w-frontend-test-skill\|PJR-A06W]]）、残りを [[prj-0001:pjr-0wjh-frontend-test-report-review-514\|PJR-0WJH]] で直した（`f504d17`。`setup.py` の `dev` に `jsonschema` を足し、自前の検査を消した。道具の pytest は 63 件）。`f504d17` の push のあとの CI（2026-11-23）は通った。`feature/frontend-flow-tests` には `7f21aa4` で取り込んだ（道具の pytest は 64 件）。
 
+merge（PR #514、2026-11-23）: 上流の `develop` に、merge の commit `4b790d1` で入った（squash ではない）。上流の `develop` の中身は `f504d17` と同じである。
+
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
 #### どの区切りでも行うこと
