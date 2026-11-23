@@ -40,3 +40,19 @@ specdojo:
 ## 4. 進め方
 
 executor は、オーケストレーターが worktree で確かめた結果に従い、コードは変えずに個票の作業内容の表と「2 回目」の節の検査結果だけを書き直した。reporter は、evidence にある変更パスごとに説明を付け、executor の `handoff` を繰り返さず、補足だけを申し送りに入れた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-V1P3` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch           | exec branch                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ---------------------------- | ---------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-V1P3` | `openfisca-japan` | `spike/frontend-upgrade-all` | `feature/spike-chakra-ui-v3` | merged | not applicable | `10c0427c5620eae4a13f39f6680ea763dc37ae59` | 2026-11-23T09:08:41.544Z |
+
+<!-- markdownlint-enable MD013 -->
