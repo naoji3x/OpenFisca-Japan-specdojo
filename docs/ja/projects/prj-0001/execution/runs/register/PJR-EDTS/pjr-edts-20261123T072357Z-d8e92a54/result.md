@@ -81,3 +81,19 @@ specdojo:
 ## 4. 進め方
 
 executor が実行できなかった product repo の検査は、オーケストレーターの実行結果を根拠にした。今回の再開では、コードを変えずに個票だけを更新した。個票の更新内容は evidence の説明のみを根拠にしており、個票そのものは確認していない。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-EDTS` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch           | exec branch                    | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ---------------------------- | ------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-EDTS` | `openfisca-japan` | `spike/frontend-upgrade-all` | `feature/spike-recoil-removal` | merged | not applicable | `ae69e02aec6d197749ef3463dd16fef12d851298` | 2026-11-23T07:42:04.983Z |
+
+<!-- markdownlint-enable MD013 -->
