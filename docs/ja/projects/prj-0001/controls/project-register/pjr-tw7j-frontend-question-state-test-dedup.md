@@ -34,18 +34,30 @@ questionState.test.ts の 546 件のうち、道すじのテスト（questionSta
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 着手の前に、上流（`project-inclusive/OpenFisca-Japan`）の了解が得られている。了解の場所（PR とコメント）を「5. 対応結果」に書く。了解が得られなければ着手せず、`reject` か `defer` にする。
+- `openfisca-japan:dashboard/src/state/questionState.test.ts` から、名前が「値が設定されている」のテスト（157 件）と「next->backで元の質問に戻る」のテスト（156 件）だけを消す。名前が「次の質問が」や「結果へ」を含む行き先のテスト（229 件）と、そのほかの 4 件（「かんたん見積もりの質問遷移」「最初の質問に戻り別の見積もりモードを設定できる」など）は残す。消した件数と残した件数を書く。消すと使われなくなる補助の関数があれば一緒に消す。
+- 消す前と後で、`make test-report` の確認ケースのうちテストのあるものの数と、状態機械の遷移の通過の数が下がらない（PJR-R2PW で、道すじのテストの遷移がレポートに入ったあとに比べる）。下がる場合は消さずに、どのケースが下がるかを書く。
+- `openfisca-japan:dashboard/src/state/questionState.model.test.ts` の 2 つの性質（答えた値の保存、`next` → `back` で元に戻る）について、わざと状態の機械を壊したときの失敗の表示に、壊れた状態（質問・世帯員・答え）が出ることを確かめ、表示を「5. 対応結果」に書く。出なければ、出るようにテストの書き方を直す。確かめたら壊した変更は戻す。
+- 消したテストの分類に使っていた `openfisca-japan:tools/test_report/viewpoints.yaml` の規則と説明を直し、`python tools/test_report/report.py --write-test-note` で作り直す。`make test-report` で未分類が 0 件のまま、`python -m pytest tools/test_report tools/make_docs` が通る。
+- `openfisca-japan:docs/dev_note.md` の、質問を足すときのテストの手順を、行き先のテストだけを書けばよく、答えの保存と戻る動きは道すじのテストが確かめる形に直す。
+- `dashboard` で `npm run test`・`npm run lint`・`npm run pretty:check`・`npm run build` が通る。アプリのコードは変えない。
+- 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。保護された設定は書き換えず、変更が要る場合は案を「5. 対応結果」と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                      | 担当 | 状態 | メモ |
+| --- | ----------------------------------------- | ---- | ---- | ---- |
+| 1   | 上流の了解を確かめる                      | DEV  | open | -    |
+| 2   | 道すじのテストの失敗の表示を確かめる      | DEV  | open | -    |
+| 3   | 重なる 313 件を消し、レポートの数を比べる | DEV  | open | -    |
+| 4   | 分類の定義と開発ドキュメントを直す        | DEV  | open | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+-
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-4k59-frontend-question-machine-model-tests|PJR-4K59]]（道すじのテストと、今の 546 件との遷移の比較）
+- 先行: [[prj-0001:pjr-r2pw-frontend-test-report-model-transitions|PJR-R2PW]]（道すじのテストの遷移をレポートに入れる）
+- 相談の場: [[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8]]（区切り 6.5 の PR）
