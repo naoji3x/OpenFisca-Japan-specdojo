@@ -102,3 +102,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_aeef781b348945fa9c3383b27babc061
+- v: 1
+  id: reg_2b5245cf4a78465bba15aff252cf2a8e
+  ts: "2026-11-23T07:42:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: executor の環境で npm が使えず、オーケストレーターが worktree で recoil を外し、ci・tsc・build・test・test:ui・lint・pretty・storybook・E2E・見た目の比較・make test-report を流して通ったことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: Recoil は useSyncExternalStore の小さな入れ物（atomStore.tsx）と 32 ファイルの機械的な置き換えで外せ、今のテストと見た目の比較が期待値を変えずに通った（spike/frontend-upgrade-all の ae69e02）
+  previous_event_id: reg_e42255a6b269489bb08a8fa908ddabb4

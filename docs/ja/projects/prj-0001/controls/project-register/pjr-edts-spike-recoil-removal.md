@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-edts-spike-recoil-removal
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:47Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T07:42:56Z"
+  conclusion: Recoil は useSyncExternalStore の小さな入れ物（atomStore.tsx）と 32 ファイルの機械的な置き換えで外せ、今のテストと見た目の比較が期待値を変えずに通った（spike/frontend-upgrade-all の ae69e02）
   derived_from:
     - PJR-B1ZQ
   commit_type: chore
