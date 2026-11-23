@@ -164,6 +164,13 @@ description: dashboard（フロントエンド）のテストを足す・直す�
 
 - 別に気づいたこと（このタスクでは直していない）: `docs/add_frontend_question.md` のチェックリストの「`npm run typecheck` が通る」は、`dashboard/package.json` に `typecheck` の script がない。また「コンポーネントファイルを作成した」は、同じ文書の Step 4 と `add-question` の skill の注意書き（今は汎用の描画のため作らない）に合わない。直すかどうかは人が決める。
 
+### オーケストレーターが当てたもの（2026-11-23）
+
+- naoji の承認のもと、`feature/frontend-flow-tests` に `9db7207` で当てた：`.agents/skills/frontend-test/SKILL.md`（上の全文のとおり）、`.claude/commands/frontend-test.md` から `../../.agents/skills/frontend-test/SKILL.md` への symlink（既にある skill と同じ形。symlink にするかは naoji が判断した）、`.agents/skills/add-question/SKILL.md` の 5 の手順と最後の 1 文（上の案のとおり）。
+- naoji の依頼で、`docs/add_frontend_question.md` の古い手順を `c4e660c` で直した：概要の表からもうないディレクトリの行を外し、Step 4 を「画面のコンポーネントは作らない」に置き換え、チェックリストの「コンポーネントファイルを作成した」を回答の変換（`convert.ts`）の項目に、`npm run typecheck`（script がない）を `npx tsc --noEmit` にした。
+- skill に書いたコマンド（`test:unit`・`test:stories`・`test:browser`・`test:e2e`）、ファイル、`trace_files.mjs` の `traceTestFiles`、README と `dev_note.md` の節の名前が実在することを確かめた。
+- executor の環境でコンポーネントの一覧が取れなかったのは、オーケストレーターが spike で Playwright 1.65 のブラウザーを入れたときに 1.64.1 のブラウザーが消えていたためだった。入れ直したあとの `make test-report` は 960 件（単体 787・コンポーネント 143・E2E 30）を集め、未分類 0 件、説明のないファイルなしだった。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-0wjh-frontend-test-report-review-514|PJR-0WJH]]（#514 のレビューの提案）
