@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_319918f6a6ff405aa5856f48e29cc267
+  ts: "2026-11-23T07:19:53Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 依存の更新を最後まで行けるかを早めに確かめる spike（naoji の判断、2026-11-23、案 A）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: spike：React 19 と React Router 7 に上げて、今のテストと見た目の比較が通るかを確かめる
+    - field: description
+      from: ""
+      to: spike/frontend-upgrade-all で React・React DOM を 19、React Router を 7 に上げ、今のテストと見た目の比較が期待値を変えずに通るかと、詰まるところを確かめる
+    - field: input
+      from: ""
+      to: '["2026-11-23 の naoji の判断（案 A）：PR の merge を待たずに、使い捨ての spike/frontend-upgrade-all で依存の更新を最後まで通し、行けるかを早めに確かめる。PR の単位のブランチは、spike の結果を見てから作る。担当は DEV、期限は 2026-11-30"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-23"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-6B0Q"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-EDTS"]'
+    - field: commit_type
+      from: ""
+      to: chore
