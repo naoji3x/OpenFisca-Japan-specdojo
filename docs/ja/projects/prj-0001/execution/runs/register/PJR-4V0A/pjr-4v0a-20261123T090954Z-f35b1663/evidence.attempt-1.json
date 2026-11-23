@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4V0A",
+  "run_id": "pjr-4v0a-20261123T090954Z-f35b1663",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T09:11:16.232Z",
+    "completed_at": "2026-11-23T09:13:44.277Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-4v0a.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../pjr-4v0a-spike-remaining-deps.md               | 32 ++++++++++++++++++----\n 1 file changed, 26 insertions(+), 6 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "passed",
+      "summary": "The ticket passes Prettier (after `--write`)"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval to run markdownlint, so it did not run. A person or the parent runner needs to run it on the changed ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npm outdated (openfisca-japan:dashboard)",
+      "status": "requires_human",
+      "summary": "The sandbox blocks npm in the product repo and network access. Someone with access needs to run it and record the list"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build / test / test:ui / lint / pretty:check / build-storybook / test:e2e (openfisca-japan:dashboard)",
+      "status": "requires_human",
+      "summary": "Dependencies were not installed and npm cannot run in the product repo. These need to run after the upgrade"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan)",
+      "status": "requires_human",
+      "summary": "node cannot run in the product repo. This needs to run after the TypeScript 7 upgrade"
+    },
+    {
+      "source": "executor",
+      "command": "bash e2e/visual/docker.sh compare (openfisca-japan:dashboard)",
+      "status": "requires_human",
+      "summary": "The ticket says the orchestrator runs this. It needs to run after the upgrade"
+    }
+  ],
+  "final_message": "Stopped before any upgrade. The sandbox blocks `npm` and `node` in `openfisca-japan` (including `npm outdated` and `npm install`), `npm view`, WebSearch and WebFetch, and `git` on the product repo. As the ticket requires in that case, section 5 of the ticket records the current versions (from `package-lock.json`), the target versions, the commands to run, the expected TypeScript 7 problems for `tools/test_report/source_index.mjs` and typescript-eslint, fallback options, the topic to raise with upstream, and a proposed PR split. All three work-table rows stay `open` with reasons. No product files were changed.",
+  "completion_status": "incomplete",
+  "handoff": [
+    "Dependencies could not be installed: the executor sandbox does not allow `npm` or `node` in the `openfisca-japan` worktree, `npm view`, WebSearch or WebFetch, or `git` on the product repo. Someone with that access (the orchestrator or a person) needs to run the steps in section 5 of the ticket: create `spike/frontend-upgrade-all` from `feature/frontend-test-upgrade`, run `npm outdated` and keep the list, `npm uninstall eslint-plugin-react`, `npm install -D eslint@^10 @eslint/js@^10 @eslint-react/eslint-plugin@latest typescript@^7 typescript-eslint@latest eslint-config-prettier@latest`, then upgrade the rest to `@latest`, then rerun the executor.",
+    "Check that the product worktree is on `spike/frontend-upgrade-all` before rerunning. The integration branch for this repo is `feature/frontend-test-upgrade` with ff integration, so spike changes must not reach it. The executor could not check the branch.",
+    "_ASSUMPTION_ (not verified): `tools/test_report/source_index.mjs` imports `dashboard/node_modules/typescript/lib/typescript.js` directly. If the TypeScript 7 package has no JS API or no `lib/typescript.js`, `make test-report` fails on import, and typescript-eslint may not accept TypeScript 7 as a peer. Fallback options are in the ticket: option 1 keeps a TypeScript 6 alias such as `typescript6@npm:typescript@~6.0.3` for the report tool and lint; option 2 stays on TypeScript 6 for now.",
+    "prettier is pinned at 3.0.3. Upgrading it will likely produce `pretty:check` differences; decide during the spike whether to upgrade it.",
+    "Not yet run: `npm ci`, `npm run build`, `npm run test`, `npm run test:ui`, `npm run lint`, `npm run pretty:check`, `npm run build-storybook`, `npm run test:e2e`, `make test-report`, `bash e2e/visual/docker.sh compare`."
+  ],
+  "block_reason": "executor reported incomplete: Stopped before any upgrade. The sandbox blocks `npm` and `node` in `openfisca-japan` (including `npm outdated` and `npm install`), `npm view`, WebSearch and WebFetch, and `git` on the product repo. As the ticket requires in that case, section 5 of the ticket records the current versions (from `package-lock.json`), the target versions, the commands to run, the expected TypeScript 7 problems for `tools/test_report/source_index.mjs` and typescript-eslint, fallback options, the topic to raise with upstream, and a proposed PR split. All three work-table rows stay `open` with reasons. No product files were changed.",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/executor.attempt-1.log",
+      "bytes": 5561,
+      "truncated": false
+    }
+  ]
+}
