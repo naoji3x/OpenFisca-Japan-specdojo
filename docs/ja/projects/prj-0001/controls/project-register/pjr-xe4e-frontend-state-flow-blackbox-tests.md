@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -47,14 +47,64 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                       | 担当 | 状態 | メモ |
-| --- | ------------------------------------------ | ---- | ---- | ---- |
-| 1   | 状態に直接触れているテストを一覧にする     | DEV  | open | -    |
-| 2   | 画面の操作だけで流れを確かめるテストを足す | DEV  | open | -    |
+| No  | 作業                                       | 担当 | 状態 | メモ                                                                                                                                                                     |
+| --- | ------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 状態に直接触れているテストを一覧にする     | DEV  | done | 「5. 対応結果」の「状態に直接触れている今のテスト」                                                                                                                      |
+| 2   | 画面の操作だけで流れを確かめるテストを足す | DEV  | done | `openfisca-japan:dashboard/src/appFlow.browser.test.tsx`。executor のサンドボックスでは製品リポジトリのコマンドを実行できず、検査は人が流す（「5. 対応結果」の「検査」） |
 
 ## 5. 対応結果
 
--
+### 足したテスト
+
+`openfisca-japan:dashboard/src/appFlow.browser.test.tsx`（Browser Mode、7 件）。準備では `TestProviders` に初期値を渡さずに `App` を描画し、`fetch` を差し替えて計算の API の応答だけを返す。テストのファイルは状態の名前・型・置き場所を読み込まない。
+
+| 完了条件                                      | テスト                                                                                                                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3 モードで同意・答える・結果に期待する制度    | `shows the calculated result in <モード>`（3 件）。結果の貸付の制度とモードの表示、送った住所と子一覧を確かめる                                                                                                     |
+| 途中で戻ると前の答えが入っている              | `restores earlier answers when going back in the middle of the questions`。前へで金額と住所が戻り、その答えで送ることを確かめる                                                                                     |
+| 結果から戻って答えを変えると結果が変わる      | `it.fails` の 2 件（下の「見つけた不具合」）                                                                                                                                                                        |
+| 共有 URL を新しい描画で開くと同じ結果とモード | `reopens the copied result link in a new render with the same result and mode`。コピーした URL を描画し直して開き、同じ制度・モード・送る住所と子一覧が出ること、同意が残らないこと（状態が空であること）を確かめる |
+
+- 応答は `calculateFixtures` の `loan-only`（子どもなし）と `both`（子どもあり）を、送られた世帯の子一覧で選ぶ。答えで結果が変わることを画面で見分けるためである。
+- 応答の日付は、送られた世帯の日付に置き換える。アプリは日付を状態の既定値（今日）から決めるため、状態に日付を入れずに固定の応答と合わせるには、時計を固定するか応答を合わせるかになる。時計の固定はモジュールを読み込む時点に依存するため、応答の側を合わせた。
+
+### 状態への依存が残る箇所と、その理由
+
+- `TestProviders`（`questionTemplateTestUtils.tsx`）。`App` は `main.tsx` と同じ provider がないと描画できず、アプリのコードは変えないため、既存の共有の provider を初期値なしで使う。PJR-B1ZQ ではこの部品の中身だけを置き換え、テストのファイルは書き換えない。
+- PJR-B1ZQ の入れ物がモジュールに 1 つだけ置く形になる場合、描画ごとに状態が空から始まらないと、共有のテストの最後の確認（同意を求め直す）が落ちる。描画のたびに新しい入れ物を作るか、`TestProviders` で空に戻せるようにする必要がある。この確認は、状態が描画をまたいで残ることを見つけるために置いた。
+
+### 見つけた不具合（`it.fails`）
+
+- `changes an answer after going back from the result with the browser`: 結果の画面からブラウザーで戻ると、質問の画面が結果の状態のまま開き、すぐ結果へ移る。答えを変えられない。
+- `starts a new estimate from the home button after a result`: 結果のあとにホームから同じモードを選んでも、質問の状態機械が結果の状態で `reset` を受け付けず、前の結果へ戻される（`App.tsx` の「ホームボタンを押したらリセットする」の TODO と同じ問題）。
+- どちらも静的な読み取りによる判断で、まだ実行で確かめていない。`it.fails` が「通らない」と報告された場合は不具合でない可能性があり、期待値を見直す。
+
+### 状態に直接触れている今のテスト（PJR-B1ZQ で書き換える対象）
+
+| ファイル                                                          | 触れ方                                                                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `src/components/questions/template/questionTemplateTestUtils.tsx` | `TestProviders`（`RecoilRoot` と `initializeState`）、`QuestionValidity` が `questionValidatedAtom` を読む |
+| `src/mocks/resultTestUtils.tsx`                                   | `ResultTestPage` が `currentDateAtom`・`householdAtom` を入れる                                            |
+| `src/mocks/shareResultTestUtils.tsx`                              | `SharedResultTestPage` が `currentDateAtom` を入れる                                                       |
+| `src/mocks/resultDetailsTestUtils.tsx`                            | `ResultDetailsTestPage` が `currentDateAtom`・`householdAtom` を入れる                                     |
+| `src/components/calculate/calculate.test.tsx`                     | `RecoilRoot` を直接使い、`currentDateAtom`・`householdAtom` を入れ、`frontendHouseholdAtom` を読む         |
+| `src/App.browser.test.tsx`                                        | `currentDateAtom` を入れる                                                                                 |
+| `src/components/questions/question.browser.test.tsx`              | `currentDateAtom` を入れ、`householdAtom`・`frontendHouseholdAtom` を読む                                  |
+| `src/components/result/applicable.browser.test.tsx`               | `currentDateAtom`・`householdAtom` を入れる                                                                |
+| `src/components/layout/uiCompatibility.browser.test.tsx`          | `currentDateAtom` を入れる                                                                                 |
+
+上の補助を通して間接に触れるもの: `result.stories.tsx`・`errors.stories.tsx`（`resultTestUtils`）、`resultShare.browser.test.tsx`・`resultShare.stories.tsx`（`shareResultTestUtils`）、`resultDetails.browser.test.tsx`・`resultDetails.stories.tsx`（`resultDetailsTestUtils`）、`questionTemplates.test.tsx`・`questionTemplates.device.test.tsx`・`questionTemplates.input.browser.test.tsx`・`questionTemplates.stories.tsx`・`ageQuestionTemplate.browser.test.tsx`（`TestProviders`・`QuestionValidity`）。パスは `openfisca-japan:dashboard/` からの相対である。
+
+### テストのレポートの定義
+
+- 足したテストは宣言にタグを書き、`openfisca-japan:tools/test_report/viewpoints.yaml` の `bindings` で `file:src/App.tsx`・`route:/result`・3 つのモードとルート・`topPage.tsx`・`TermsModal.tsx`・`question.tsx`・`result.tsx` に結び付けた。`test_descriptions` に確かめていること・確かめていないことを足し、`features` の「質問」と「共有」に置いた。
+- `openfisca-japan:docs/frontend_test_note.md` の生成の区間は、`report.py` の生成の規則に合わせて手で直した（コマンドを実行できなかったため）。人が書く「既知の制約」に答え直せない不具合を足した。
+
+### 検査
+
+- executor のサンドボックスでは、製品リポジトリでの `npm`・`node_modules/.bin`・`python` の実行が許可されず、`dashboard` の `npm run test`・`test:ui`・`build`・`lint`・`pretty:check`・`test:e2e`、`report.py --write-test-note`、`make test-report`、`python -m pytest tools/test_report` は流していない。統合のあとに人か orchestrator が流す。
+- プロジェクトの prettier（3.8）で、足したテストの整形が合うことは確かめた（製品の prettier は 3.0.3）。
+- アプリのコード・依存・保護された設定は変えていない。Python は変えていないため `make check-style` は不要である。
 
 ## 6. 関連ドキュメント
 
