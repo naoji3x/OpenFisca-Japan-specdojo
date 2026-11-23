@@ -1,0 +1,43 @@
+I added 13 model-based tests for the question state machine in `dashboard/src/state/questionState.model.test.ts`. All checks pass except `markdownlint` on the ticket, which the sandbox blocked and needs a human run. The existing 546 tests and the app code are unchanged.
+
+**How the paths are built:** I used `getAdjacencyMap` and `getShortestPaths` from `xstate/graph`. States are told apart only by the values the guards read (mode, current family member, current answer, illness answer, child and parent counts). The graph has 4,410 states and 22,498 transitions.
+
+Representative answers:
+- **Yes/no:** both.
+- **Number of people:** 0, 1 and 2.
+- **Single choice:** each option.
+- **Multiple choice:** every combination when there are 3 options or fewer, otherwise none, each one alone, and all.
+- **Not included:** unanswered values, because the screen blocks them.
+
+At first I used only none / each one / all for multiple choice. That never took the "home care → disability certificate" branch (injury plus disability), so I switched small multiple-choice questions to every combination.
+
+**What the tests check (per mode, plus one test across all modes):**
+- Every question can be reached in some mode, and each mode reaches exactly its own list of questions.
+- No dead ends: every state leads to the result. 2,221 path ends are replayed through a real actor and finish at the result.
+- Next then back returns to the same question, family member and answers (3,312 states).
+- An answer is saved as given for the current member, and nothing else in the context changes (3,816 answers).
+
+To confirm the tests catch bugs, I broke the machine three ways (a dead end, saving every answer to the first member, back keeping its history). Each break failed 3 tests. I reverted all three; the full suite passing afterwards confirms that.
+
+**Questions not reachable in a mode** are skipped on purpose by the mode guards. The reasons are in section 5.3 of the ticket. No question is unreachable in all modes.
+
+**Coverage compared with the existing 546 tests** (330 declared transitions):
+
+| Passed by | Count |
+| --- | ---: |
+| Both | 267 |
+| Existing tests only | 2 (`reset`) |
+| New tests only | 4 |
+| Neither | 57 (mostly `reset` from other questions) |
+
+The table, the method, one example table of expected transitions and a replacement proposal for upstream are in sections 5.4–5.5 of the ticket.
+
+**Speed and count:** unit tests went from 1,087 to 1,100 (+13). The full unit run went from 10.58 s to 10.66 s / 10.34 s, so there's no real slowdown.
+
+**Report definitions:** in `viewpoints.yaml` I added the new file's link to `questionState.ts`, its description, and an update to the question feature's guarantees and risks. I regenerated `docs/frontend_test_note.md`.
+
+**Open issue:** `make test-report` shows 5 unclassified tests. All are in `src/appFlow.browser.test.tsx`, which I didn't touch, and none of the 13 new tests is unclassified. Those 5 have tags, but the report doesn't pick them up: three have names built from a template literal and two are `it.fails`.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added 13 model-based tests built with xstate/graph (getAdjacencyMap / getShortestPaths) in openfisca-japan:dashboard/src/state/questionState.model.test.ts. They check, for each of the 3 modes: every question is reachable; no dead ends, with every path reaching the result; next then back restores the question, family member and answers; each answer is saved as given. Registered the file in viewpoints.yaml (link to questionState.ts, test description, question feature) and regenerated docs/frontend_test_note.md. Unit tests went from 1,087 to 1,100; the run took 10.58 s before and 10.66 s / 10.34 s after. Transition comparison (330 declared): both 267, existing tests only 2, new tests only 4, neither 57. The ticket's work table and results section are updated. The existing 546 tests and the app code are unchanged.","handoff":["The 5 unclassified tests in make test-report are all in src/appFlow.browser.test.tsx (not touched by this task): tests whose names are template literals and it.fails tests. They have tags but are not classified, so the report's source parsing needs checking in a separate item. None of the 13 added tests is unclassified.","Only one reset transition (from the age question) is passed by the existing 546 tests, and the new tests do not send reset. 54 reset transitions are passed by neither. Whether to add a mode-switch property depends first on deciding whether answers and history should be kept after reset.","The report's transition trace (transitions.trace.json) still records only questionState.test.ts. Showing the new tests' transitions in the report would need changes to the recording target and version hash in testReportTrace.mjs and report.py (not changed here). The comparison in section 5.4 was taken with a scratch config under tmp/ using the same @xstate.microstep recording.","Upstream replacement proposal (ticket section 5.5): turn the 'next question is X' checks among the 546 into per-question expected-transition tables run with test.each, starting from states chosen out of the generated paths. The 'next->back returns' and 'value is set' types are candidates for replacement by the new property tests. The 546 tests are kept as they are.","npx markdownlint on the ticket could not run because the sandbox requires approval for it. Run it on the host (Prettier passed).","No protected configuration was changed."],"validations":[{"command":"npm run test (openfisca-japan:dashboard)","status":"passed","summary":"9 files, 1100 tests passed (1087 before, +13). Duration 10.66s / test:unit 10.34s; baseline before was 10.58s"},{"command":"npm run lint (openfisca-japan:dashboard)","status":"passed","summary":"eslint src: no problems"},{"command":"npm run pretty:check (openfisca-japan:dashboard)","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run build (openfisca-japan:dashboard)","status":"passed","summary":"tsc && vite build succeeded"},{"command":"python tools/test_report/report.py --write-test-note (openfisca-japan)","status":"passed","summary":"docs/frontend_test_note.md regenerated with the new file's description"},{"command":"make test-report (openfisca-japan)","status":"passed","summary":"1273 tests listed; the 13 new tests are classified (state: 3, transition: 10). 5 unclassified tests are pre-existing ones in src/appFlow.browser.test.tsx"},{"command":"python -m pytest tools/test_report (openfisca-japan)","status":"passed","summary":"56 passed"},{"command":"make -o encode-jananese-filename check-style (openfisca-japan)","status":"not_applicable","summary":"No Python files changed","reason":"The completion condition requires check-style only when Python is changed; only TypeScript, YAML and Markdown were changed"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md","status":"passed","summary":"Ticket formatted"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-4k59-frontend-question-machine-model-tests.md","status":"requires_human","summary":"The sandbox requires approval to run markdownlint (also via npx markdownlint-cli and node_modules/.bin), so it could not run. Run it on the host"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not defined","reason":"The project repository package.json has no validate:history-links script"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"catalog_path not set","reason":"Project prj-0001 in .specdojo/specdojo.config.json does not set catalog_path"},{"command":"npm test","status":"not_applicable","summary":"Project repo test script is the npm init placeholder","reason":"The project package.json test script is the placeholder 'echo \"Error: no test specified\" && exit 1', which counts as absent"}]}
+</specdojo_executor_evidence>
