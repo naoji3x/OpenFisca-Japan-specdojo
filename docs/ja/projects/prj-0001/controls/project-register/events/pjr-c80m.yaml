@@ -134,3 +134,16 @@
       from: "executor reported incomplete: Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, r…"
       to: "-"
   previous_event_id: reg_23c8c883ab564d4d995af01f498520e0
+- v: 1
+  id: reg_80bd16c2ccf744449e78a768508a78ff
+  ts: "2026-11-23T02:01:17Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_cd00aeb75aef43e4bf1193790b62aa5e
