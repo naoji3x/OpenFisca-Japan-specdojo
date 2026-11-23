@@ -136,6 +136,14 @@ TypeScript 7 は、上の案のどちらにするかが決まるまで PR にし
 - TypeScript 7：6 に残すか、`source_index.mjs` と lint のために 6 系を別の名前で持つか。
 - Playwright の版を上げるとき、CI の workflow と `docker.sh` の固定をそろえて替えてよいか（workflow は保護された設定）。
 
+### 統合後の検査の結果（オーケストレーター、2026-11-23）
+
+`spike/frontend-upgrade-all` の `122158c` で、`npm ci`・`npx tsc --noEmit`・`npm run build`・`npm run test`（1,100 件）・`npm run pretty:check`・`npm run build-storybook`・`npm run test:e2e`（30 件）・`make test-report`（1,273 件、未分類 0）が通った。落ちたものは次のとおり。
+
+- `npm run lint`：誤り 2 件、警告 69 件。誤りは `@eslint-react/rules-of-hooks` で、`src/components/calculate/calculate.ts` の `calculateFrontendHouseHold`（フックでも部品でもない関数）が `useAtomValue` を呼んでいる（8・9 行目）。前からある書き方を、新しい規則が見つけたもの。直すには、値を引数で受け取る形など、関数の作りを変える。警告は `no-array-index-key`・`set-state-in-effect`・`exhaustive-deps`・`use-state` などで、PR にするときに直すか規則を調整するかを決める。
+- `npm run test:ui`：`resultShare.browser.test.tsx` の 3 件（簡易・詳細・災害のモードで、共有 URL をコピーし QR に同じ URL を渡す）。共有 URL のキーの文字列が期待値と違う。pako 3 で圧縮の結果のバイト列が変わったためと見ている。前に作った共有 URL を pako 3 で読めるか（読み込み側の互換）を、PR にする前に確かめる。共有 URL は利用者に渡っているため、上げるときは上流に相談する。
+- 見た目の比較：26 画面すべてで差（S3 の Chakra UI 3 の差と同じ種類）。Playwright 1.65.1 のイメージで流れた。
+
 ## 6. 関連ドキュメント
 
 - 元の項目: [[prj-0001:pjr-6kv3-frontend-eslint10-eslint-react|PJR-6KV3]]
