@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-11-23T07:19:58Z"
   due_on: "2026-11-30"
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
+  block_reason: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
   derived_from:
     - PJR-ERDK
   depends_on:
