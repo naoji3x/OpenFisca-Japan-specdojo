@@ -125,6 +125,11 @@ Slack の予定は、テストを作る skill を区切り 6.5 の PR に回し�
 - この項目の executor の範囲に残課題はない。
 - PR #514 の本文の直し、レビューへの返信、Slack の予定の直しは、上の案をもとにオーケストレーターと利用者が行う。
 
+### push と CI
+
+- 2026-11-23 に利用者が `feature/frontend-test-report` の `f504d17` を push し、PR #514 の CI が通った。
+- `feature/frontend-flow-tests` には `7f21aa4` で取り込んだ。6.5 で足した道具のテストが 1 件あるため、`docs/test_note.md` の道具のテストの件数を 64 件（`test_report.py` 58 件）に直した。merge のあとの状態で、pytest 64 件・`make test-report`（未分類 0）・`--write-test-note` の差なし・`make check-style`・`make check-docs` が通った。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8]]（PR #514）
