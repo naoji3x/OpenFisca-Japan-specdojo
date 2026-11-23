@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-C80M
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-C80M/pjr-c80m-20261123T014457Z-be9099b4/plan.md
   started_at: "2026-11-23T01:46:26.249Z"
+  completed_at: "2026-11-23T01:55:21.043Z"
   agent: opus-executor
+  block_reason: "executor reported incomplete: Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, r…"
 ---
 
 # Edit Result

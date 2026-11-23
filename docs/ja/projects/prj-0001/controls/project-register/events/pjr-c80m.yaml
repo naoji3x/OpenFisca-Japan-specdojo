@@ -102,3 +102,19 @@
       from: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-C80M/project. Generated docs are g…"
       to: "-"
   previous_event_id: reg_6c21a2d618314862b5b8421dd306c090
+- v: 1
+  id: reg_23c8c883ab564d4d995af01f498520e0
+  ts: "2026-11-23T01:55:22Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, r…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, r…"
+  previous_event_id: reg_a09e520efdc84cd68d42ec92d1ab19b5
