@@ -60,3 +60,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_178b726524ca497bb186f3373f4b3fc1
+- v: 1
+  id: reg_597e20844b294f15a535e29bfc90f833
+  ts: "2026-11-23T09:13:46Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Stopped before any upgrade. The sandbox blocks `npm` and `node` in `openfisca-japan` (including `npm outdated` and `npm install`), `npm view`, WebSearch and WebFetch, and…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Stopped before any upgrade. The sandbox blocks `npm` and `node` in `openfisca-japan` (including `npm outdated` and `npm install`), `npm view`, WebSearch and WebFetch, and…"
+  previous_event_id: reg_07f9c801b37941e79bee7110f4a4ff62
