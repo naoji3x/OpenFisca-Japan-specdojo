@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-EDTS",
+  "run_id": "pjr-edts-20261123T072357Z-d8e92a54",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T07:39:48.204Z",
+    "completed_at": "2026-11-23T07:41:34.181Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-edts.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/replace-recoil.mjs",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package-lock.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/TermsModal.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/calculate/calculate.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/calculate/calculate.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/forms/validation/ErrorMessage.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/homeButton.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/question.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/question.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/addressQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/ageQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/amountOfMoneyQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/childrenAgeQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/multipleSelectionQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/personNumQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplateTestUtils.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplates.device.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/selectionQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/yesNoQuestionTemplate.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/applicable.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/benefit.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/emptyResults.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/loan.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/result.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/top/topPage.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/hooks/calculate.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/main.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/resultDetailsTestUtils.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/shareResultTestUtils.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/atomStore.tsx",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 38,
+    "summary": ".../controls/project-register/events/pjr-edts.yaml | 20 +++++++++-\n .../pjr-edts-spike-recoil-removal.md               | 43 ++++++++++++++--------\n .../pjr-edts-20261123T072357Z-d8e92a54/plan.md     |  6 +++\n 3 files changed, 52 insertions(+), 17 deletions(-)\n[openfisca-japan]\ndashboard/package-lock.json                        | 38 ----------------------\n dashboard/package.json                             |  1 -\n dashboard/src/App.tsx                              |  4 +--\n dashboard/src/components/TermsModal.tsx            |  4 +--\n .../src/components/calculate/calculate.test.tsx    | 12 +++----\n dashboard/src/components/calculate/calculate.ts    |  6 ++--\n .../components/forms/validation/ErrorMessage.tsx   |  4 +--\n dashboard/src/components/homeButton.tsx            | 10 +++---\n .../components/questions/question.browser.test.tsx |  8 ++---\n dashboard/src/components/questions/question.tsx    | 12 +++----\n .../questions/template/addressQuestionTemplate.tsx |  4 +--\n .../questions/template/ageQuestionTemplate.tsx     |  4 +--\n .../template/amountOfMoneyQuestionTemplate.tsx     |  4 +--\n .../template/childrenAgeQuestionTemplate.tsx       |  4 +--\n .../template/multipleSelectionQuestionTemplate.tsx |  4 +--\n .../template/personNumQuestionTemplate.tsx         |  4 +--\n .../questions/template/questionFrame.tsx           |  4 +--\n .../template/questionTemplateTestUtils.tsx         | 14 +++++---\n .../template/questionTemplates.device.test.tsx     |  4 +--\n .../template/selectionQuestionTemplate.tsx         |  4 +--\n .../questions/template/yesNoQuestionTemplate.tsx   |  4 +--\n dashboard/src/components/result/applicable.tsx     |  4 +--\n dashboard/src/components/result/benefit.tsx        |  4 +--\n dashboard/src/components/result/emptyResults.tsx   |  4 +--\n dashboard/src/components/result/helpDesk.tsx       | 14 ++++----\n dashboard/src/components/result/loan.tsx           |  4 +--\n dashboard/src/components/result/result.tsx         | 14 ++++----\n dashboard/src/components/top/topPage.tsx           |  4 +--\n dashboard/src/hooks/calculate.ts                   |  2 +-\n dashboard/src/main.tsx                             |  6 ++--\n dashboard/src/mocks/resultDetailsTestUtils.tsx     |  2 +-\n dashboard/src/mocks/resultTestUtils.tsx            |  2 +-\n dashboard/src/mocks/shareResultTestUtils.tsx       |  2 +-\n dashboard/src/state.ts                             |  4 +--\n 34 files changed, 90 insertions(+), 129 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "status": "passed",
+      "summary": "Formatted the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Project repo has only the npm init placeholder test script",
+      "reason": "package.json test script is the npm init placeholder"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "No validate:schema:file script in project package.json and no YAML deliverable changed by executor"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "No validate:history-links script in project package.json"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "No validate:catalog script in project package.json"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-edts-spike-recoil-removal.md",
+      "reason": ""
+    },
+    {
+      "target": "tmp/replace-recoil.mjs",
+      "status": "unchanged",
+      "reason": "Scratch helper script under tmp/ used by the first attempt for mechanical replacement; tmp/ is excluded from commits and is not a deliverable"
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/App.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/App.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/TermsModal.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/TermsModal.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/calculate/calculate.test.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/calculate/calculate.test.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/calculate/calculate.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/calculate/calculate.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/forms/validation/ErrorMessage.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/forms/validation/ErrorMessage.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/homeButton.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/homeButton.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/question.browser.test.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/question.browser.test.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/question.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/question.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/addressQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/addressQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/ageQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/ageQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/amountOfMoneyQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/amountOfMoneyQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/childrenAgeQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/childrenAgeQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/multipleSelectionQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/multipleSelectionQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/personNumQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/personNumQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/questionTemplateTestUtils.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplateTestUtils.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/questionTemplates.device.test.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplates.device.test.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/selectionQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/selectionQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/questions/template/yesNoQuestionTemplate.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/questions/template/yesNoQuestionTemplate.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/applicable.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/applicable.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/benefit.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/benefit.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/emptyResults.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/emptyResults.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/helpDesk.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/loan.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/loan.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/result.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/result.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/top/topPage.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/top/topPage.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/hooks/calculate.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/hooks/calculate.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/main.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/main.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/mocks/resultDetailsTestUtils.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/mocks/resultDetailsTestUtils.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/mocks/resultTestUtils.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/mocks/shareResultTestUtils.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/mocks/shareResultTestUtils.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/state.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/state.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/atomStore.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/atomStore.tsx",
+      "reason": ""
+    }
+  ],
+  "final_message": "Recoil removal spike complete. The previous attempt replaced Recoil in dashboard/src with a useSyncExternalStore store; the orchestrator removed recoil via npm uninstall and ran every required check on the worktree. All passed with unchanged expectations: unit 1,100, ui 141 with 2 expected it.fails, e2e 30, visual compare passed, make test-report 1,273 with 0 unclassified. The executor could not run these product-repo commands itself (they required approval) and records the orchestrator's results. This attempt only updated the ticket: work rows 2 and 3 are done, and the results section has the dependency before/after, the check results, and remaining PR issues.",
+  "completion_status": "complete",
+  "handoff": [
+    "The executor could not run commands in the openfisca-japan repo, so dependency removal and all product checks were run by the orchestrator (2026-11-23): npm ci, npx tsc --noEmit, npm run build, npm run test (9 files / 1,100), npm run test:ui (14 files / 141 passed, 2 it.fails expected failures), npm run lint, npm run pretty:check, npm run build-storybook, npm run test:e2e (30), bash e2e/visual/docker.sh compare (passed, expectations unchanged), make test-report (1,273, 0 unclassified).",
+    "Dependency: recoil ^0.7.7 removed via `npm uninstall recoil` (package.json -1 line, package-lock.json -38 lines). No other dependency changes.",
+    "Remaining issue for PR: a test name still says Recoil (calculate.test.tsx 'uses the residence at the selected Recoil date ...'). tools/test_report/viewpoints.yaml matches on it, so rename both together.",
+    "Remaining issue for PR: no unit tests for atomStore.tsx; adding them needs viewpoints.yaml classification to keep make test-report at 0 unclassified.",
+    "Remaining issue for PR: docs/dev_note.md and docs/add_frontend_question.md still describe Recoil.",
+    "Not verified by executor: that the openfisca-japan worktree is on spike/frontend-upgrade-all (git commands required approval).",
+    "Decide separately: remove the 4 atoms that overlap XState (questionKeyAtom, nextQuestionKeyAtom, defaultNextQuestionKeyAtom, questionKeyHistoryAtom). Suggested PR split: (1) atomStore + unit tests, (2) mechanical replacement, (3) remove recoil from package.json/lock, (4) docs update."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EDTS/pjr-edts-20261123T072357Z-d8e92a54/executor.log",
+      "bytes": 12119,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-EDTS",
+  "run_id": "pjr-edts-20261123T072357Z-d8e92a54",
+  "updated_at": "2026-11-23T07:42:04.984Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T07:39:48.204Z",
+      "completed_at": "2026-11-23T07:41:34.600Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EDTS/pjr-edts-20261123T072357Z-d8e92a54/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T07:41:34.606Z",
+      "completed_at": "2026-11-23T07:41:54.357Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EDTS/pjr-edts-20261123T072357Z-d8e92a54/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T07:41:54.593Z",
+      "completed_at": "2026-11-23T07:42:04.984Z",
+      "artifact_ref": null,
+      "repos": {
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "ae69e02aec6d197749ef3463dd16fef12d851298",
+          "merged_at": "2026-11-23T07:42:03.626Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-23T07:42:03.628Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EDTS/pjr-edts-20261123T072357Z-d8e92a54/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EDTS/pjr-edts-20261123T072357Z-d8e92a54/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "spike/frontend-upgrade-all"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-23T07:39:48.191Z",
+      "notes": [
+        "オーケストレーターが worktree で次を済ませた（2026-11-23）。(1) dashboard で npm uninstall recoil を流し、package.json から recoil の 1 行、package-lock.json から 38 行が消えた。再び編集しない。(2) 変更のあとの状態で次がすべて通った：npm ci、npx tsc --noEmit、npm run build、npm run test（9 ファイル・1,100 件）、npm run test:ui（14 ファイル・141 件が通り、it.fails の 2 件が期待どおりに失敗）、npm run lint、npm run pretty:check、npm run build-storybook、npm run test:e2e（30 件）、bash e2e/visual/docker.sh compare（期待値を変えずに通った。tmp/playwright-visual/test-results/.last-run.json が passed）、リポジトリのルートで make test-report（1,273 件、未分類 0 件）。コードは変えず、個票だけを直して完了にすること：作業内容の 2 と 3 を done にし、5. 対応結果の検査の結果・依存の前と後・残課題を上の事実に合わせて書き直す。テストの名前に Recoil が残っていることと、入れ物の単体テストがないことは、PR にするときの残課題として書く。"
+      ]
+    }
+  ]
+}
