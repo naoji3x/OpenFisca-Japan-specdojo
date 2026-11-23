@@ -147,3 +147,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_cd00aeb75aef43e4bf1193790b62aa5e
+- v: 1
+  id: reg_a07a6143f6774bde93eb837cee908847
+  ts: "2026-11-23T03:14:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: orchestrator が feature/frontend-flow-tests の e68b27a で E2E を 2 回（30 件）、lint・pretty・pytest・--write-test-note の差なしを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: 地震被災者支援のモードで、同意から結果までを通す E2E（DisasterCalculation.spec.ts）を足し、5 つの project で 2 回とも通った。レポートの分類・説明・保証のまとめを直した（OpenFisca-Japan 061dcc7）
+  previous_event_id: reg_80bd16c2ccf744449e78a768508a78ff

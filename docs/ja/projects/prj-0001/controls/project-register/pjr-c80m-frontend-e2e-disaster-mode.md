@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c80m-frontend-e2e-disaster-mode
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-22T06:53:14Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T03:14:46Z"
+  conclusion: 地震被災者支援のモードで、同意から結果までを通す E2E（DisasterCalculation.spec.ts）を足し、5 つの project で 2 回とも通った。レポートの分類・説明・保証のまとめを直した（OpenFisca-Japan 061dcc7）
   derived_from:
     - PJR-DX50
   commit_type: test
