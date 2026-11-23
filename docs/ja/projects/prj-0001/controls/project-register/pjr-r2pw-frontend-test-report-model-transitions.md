@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r2pw-frontend-test-report-model-transitions
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T03:15:06Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T07:22:20Z"
+  conclusion: 状態の機械を動かす unit のテストファイル 3 つの遷移の記録をファイルごとに書き出し、照合に入れてレポートで合わせた。遷移の通過は 269 から 273 / 330 になり、増えた 4 つは道すじのテストだけが通すもので PJR-4K59 の比較と一致した（feature/frontend-flow-tests の c4d516a）
   derived_from:
     - PJR-4K59
   commit_type: fix

@@ -77,3 +77,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_47e711fb64554170948a999fada7b799
+- v: 1
+  id: reg_bec6ad10cddd42868d42ea9d703c7595
+  ts: "2026-11-23T07:22:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分と対応結果で確かめ、統合後に trace の設定で unit を流し直して 273 / 330 を再現した。make check-style・make check-docs・pytest 68 件・文書の再生成の差なしも流した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: 状態の機械を動かす unit のテストファイル 3 つの遷移の記録をファイルごとに書き出し、照合に入れてレポートで合わせた。遷移の通過は 269 から 273 / 330 になり、増えた 4 つは道すじのテストだけが通すもので PJR-4K59 の比較と一致した（feature/frontend-flow-tests の c4d516a）
+  previous_event_id: reg_833fcff9ef274a79896242ca6ec00c21
