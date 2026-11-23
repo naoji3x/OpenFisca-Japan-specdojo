@@ -92,3 +92,16 @@
       from: "executor reported incomplete: executor の環境では npm・git -C・node `<script>` が承認待ちで止まったため、依存を入れられず検査も流せなかった。完了条件に従い、入れたい版・打つコマンド・コードを読んでわかった詰まりそうなところ（future フラグ 6 か所、helpDesk.tsx の JSX.Element）・PR の単位の案を個票の「…"
       to: "-"
   previous_event_id: reg_ead671f9be444cb591d25ff65ba62044
+- v: 1
+  id: reg_0e4e4d6f2d634846b3dcf957609a9372
+  ts: "2026-11-23T07:52:40Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c514612ad77545fbb47675136faf5e40
