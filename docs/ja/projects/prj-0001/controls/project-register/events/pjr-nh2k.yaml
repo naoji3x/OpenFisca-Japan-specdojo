@@ -47,3 +47,16 @@
     - field: commit_type
       from: ""
       to: chore
+- v: 1
+  id: reg_a9f29b8281954c05aa1d2dd0901bd729
+  ts: "2026-11-23T07:43:12Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_319918f6a6ff405aa5856f48e29cc267
