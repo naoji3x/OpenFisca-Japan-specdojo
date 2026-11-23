@@ -125,3 +125,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_e9ec85ecc06d49f98eb86cdd6557e49f
+- v: 1
+  id: reg_fea255ee62634fa0a703e0be8156ed80
+  ts: "2026-11-23T03:35:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: orchestrator が feature/frontend-flow-tests の e3ea901 で、unit 1,100・test:ui 3 回（141 件と it.fails 2 件）・E2E 2 回（30 件）・lint・build・make test-report（未分類 0）・pytest 63・make check-style・make test を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: 状態に初期値を入れずに App を描画し、計算の API の応答だけを差し替えて、3 つのモードの通し・途中で戻る・共有 URL を新しい描画で開くことを確かめる Browser Mode のテストを 7 件足した。結果から戻って答え直すことは、見つけた不具合 2 件として it.fails で残した（PJR-J6W1・PJR-W014）。状態に直接触れている今のテストを一覧にした。レポートの道具が it.fails と変数を含む名前のタグを読むようにした（OpenFisca-Japan 9cee1fe・e3ea901）
+  previous_event_id: reg_80129fdd483e421d9e5cda61aa5ebbc6

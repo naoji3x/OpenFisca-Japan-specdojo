@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xe4e-frontend-state-flow-blackbox-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T01:56:39Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T03:35:19Z"
+  conclusion: 状態に初期値を入れずに App を描画し、計算の API の応答だけを差し替えて、3 つのモードの通し・途中で戻る・共有 URL を新しい描画で開くことを確かめる Browser Mode のテストを 7 件足した。結果から戻って答え直すことは、見つけた不具合 2 件として it.fails で残した（PJR-J6W1・PJR-W014）。状態に直接触れている今のテストを一覧にした。レポートの道具が it.fails と変数を含む名前のタグを読むようにした（OpenFisca-Japan 9cee1fe・e3ea901）
   derived_from:
     - PJR-1EB8
   commit_type: test
