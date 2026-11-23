@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-XE4E
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-XE4E/pjr-xe4e-20261123T031543Z-1605972e/plan.md
   started_at: "2026-11-23T03:15:43.835Z"
+  completed_at: "2026-11-23T03:27:45.787Z"
   agent: opus-executor
+  block_reason: "executor reported incomplete: source_index.mjs が `it.fails` と変数を含むテンプレート文字列の名前のタグを読むようにし、test_report.py にテストを足し、docs/test_note.md の件数と要約を直した。結果と網羅率を取り直し、make test-report は 1,273 件成功・未分類 0 件、pytest は 6…"
 ---
 
 # Edit Result
