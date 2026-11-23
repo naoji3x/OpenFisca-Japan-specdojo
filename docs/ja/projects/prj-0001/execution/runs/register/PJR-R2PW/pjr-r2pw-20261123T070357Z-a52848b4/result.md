@@ -50,3 +50,19 @@ specdojo:
 ## 4. 進め方
 
 遷移が増えない原因は、`afterAll` が `questionState.test.ts` の記録だけを書き、他は捨てていたことと、worker ごとに記録が分かれることだった。そこで、レポートに入れる方向で対応した。記録をテストファイルごとに書き出して `report.py` で統合し、`fingerprint` の対象も記録する全ファイルに広げた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-R2PW` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                      | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | ------------------------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-R2PW` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-test-report-model-transitions` | merged | not applicable | `c4d516ab9819a9d41b25afe1ad23a4ae605f032c` | 2026-11-23T07:19:02.834Z |
+
+<!-- markdownlint-enable MD013 -->
