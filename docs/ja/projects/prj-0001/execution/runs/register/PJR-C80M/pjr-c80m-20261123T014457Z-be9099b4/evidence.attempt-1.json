@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-C80M",
+  "run_id": "pjr-c80m-20261123T014457Z-be9099b4",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T01:47:29.433Z",
+    "completed_at": "2026-11-23T01:55:20.535Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-c80m.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-c80m-frontend-e2e-disaster-mode.md             | 18 ++++++++++++------\n 1 file changed, 12 insertions(+), 6 deletions(-)\n[openfisca-japan]\ndashboard/e2e/helpers.ts           | 43 ++++++++++++++++++++++++--------------\n dashboard/src/App.browser.test.tsx |  2 +-\n docs/frontend_test_note.md         | 24 ++++++++++++---------\n docs/test_note.md                  |  4 ++--\n tools/test_report/viewpoints.yaml  | 20 ++++++++++++++++--\n 5 files changed, 62 insertions(+), 31 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run build (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "tsc and vite build succeeded"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e (openfisca-japan/dashboard, run 1)",
+      "status": "passed",
+      "summary": "30 passed across chromium, firefox, webkit, mobile-safari, mobile-chromium including DisasterCalculation.spec.ts"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e (openfisca-japan/dashboard, run 2)",
+      "status": "passed",
+      "summary": "30 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "eslint src: no errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan)",
+      "status": "passed",
+      "summary": "1,253 tests; new E2E classified in all 5 projects; unclassified still 1 (pre-existing applicable.browser.test.tsx test); 123 gap candidates unchanged"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note (openfisca-japan)",
+      "status": "passed",
+      "summary": "Regenerated the generated region of docs/frontend_test_note.md"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report (openfisca-japan)",
+      "status": "failed",
+      "summary": "55 passed, 1 failed: test_current_target_inventory_and_definition_consistency, due to the pre-existing unclassified test in applicable.browser.test.tsx, not the new E2E"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "passed",
+      "summary": "Ticket formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "requires_human",
+      "summary": "The sandbox refused the command because it needed approval; run markdownlint on the ticket on the host"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "No such script in the project package.json",
+      "reason": "The project repository package.json does not define validate:schema:file"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "No such script in the project package.json",
+      "reason": "The project repository package.json does not define validate:history-links"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "Project has no catalog_path",
+      "reason": "prj-0001 in .specdojo/specdojo.config.json does not set catalog_path"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Placeholder test script",
+      "reason": "The project package.json test script is the npm init placeholder, which counts as absent"
+    }
+  ],
+  "final_message": "Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, regenerated the frontend test note, and rewrote risk item 3. The required check `python -m pytest tools/test_report` still fails: an older test in applicable.browser.test.tsx has no tag or classification rule. It was already unclassified before this change and needs a human to decide its tags.",
+  "completion_status": "incomplete",
+  "handoff": [
+    "`python -m pytest tools/test_report` fails 1 of 56 (`test_current_target_inventory_and_definition_consistency`). Cause: `openfisca-japan:dashboard/src/components/result/applicable.browser.test.tsx` test 'uses the frontend household set before the backend result arrives' has no tag and no `classification_rules` match. It already appeared as unclassified (1) in `make test-report` before this task. Next action: the owner chooses its viewpoint tags and adds a `classification_rules` entry in `tools/test_report/viewpoints.yaml` or a `tags` option on the test, then reruns pytest and `make test-report` (expected unclassified 0). Ticket work row 3 stays `open` until then.",
+    "The ticket refers to `openfisca-japan:docs/test_note.md` for risk item 3, but the item is in `openfisca-japan:docs/frontend_test_note.md`, which is also the default output of `--write-test-note`. Item 3 and its evidence were rewritten there. `docs/test_note.md` got updated counts (1,253 tests; E2E 4 files 30 tests) and its summary sentence.",
+    "The new E2E reuses `src/mocks/calculate/loan-only.response.json`; no new fixture was added. The disaster entry button has no `data-testid`, and app code must not change, so the test selects it by link name '地震被災者支援制度見積もり'.",
+    "Not covered by the new E2E: households with spouse, children or parents, and the questions about family members who died in the disaster or the breadwinner's death. Recorded in `test_descriptions` `does_not_verify` and in the feature `risks`.",
+    "markdownlint on the ticket could not run (the command needed approval). Prettier was applied to it."
+  ],
+  "block_reason": "executor reported incomplete: Added the disaster-mode E2E (consent → answers → request check → result). It passed twice across all 5 projects. Updated the report bindings, descriptions and features, regenerated the frontend test note, and rewrote risk item 3. The required check `python -m pytest tools/test_report` still fails: an older test in applicable.browser.test.tsx has no tag or classification rule. It was already unclassified before this change and needs a human to decide its tags.",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C80M/pjr-c80m-20261123T014457Z-be9099b4/executor.attempt-1.log",
+      "bytes": 8598,
+      "truncated": false
+    }
+  ]
+}

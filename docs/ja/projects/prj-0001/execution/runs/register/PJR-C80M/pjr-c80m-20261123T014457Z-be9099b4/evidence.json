@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-C80M",
+  "run_id": "pjr-c80m-20261123T014457Z-be9099b4",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T01:58:00.784Z",
+    "completed_at": "2026-11-23T02:00:53.801Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-c80m.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../controls/project-register/events/pjr-c80m.yaml | 18 +++++++++++++++-\n .../pjr-c80m-frontend-e2e-disaster-mode.md         | 24 ++++++++++++++--------\n .../pjr-c80m-20261123T014457Z-be9099b4/plan.md     |  6 ++++++\n 3 files changed, 39 insertions(+), 9 deletions(-)\n[openfisca-japan]\ndashboard/e2e/helpers.ts           | 43 ++++++++++++++++++++++++--------------\n dashboard/src/App.browser.test.tsx |  2 +-\n docs/frontend_test_note.md         | 30 +++++++++++++-------------\n docs/test_note.md                  |  4 ++--\n tools/test_report/viewpoints.yaml  | 26 ++++++++++++++++++-----\n 5 files changed, 67 insertions(+), 38 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run build && npm run test:e2e (x2, openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "Passed twice in attempt 1, 30 tests each (5 projects x 6). Not rerun because the resumed changes touch only report config and docs."
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "1253 tests, 0 unclassified, 123 coverage gaps"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "Regenerated docs/frontend_test_note.md"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "56 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "eslint src clean (openfisca-japan/dashboard)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style (openfisca-japan/dashboard)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "passed",
+      "summary": "Formatted ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "package.json has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "package.json has no validate:catalog script"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c80m-frontend-e2e-disaster-mode.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "changed",
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:docs/test_note.md",
+      "status": "changed",
+      "path": "openfisca-japan:docs/test_note.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "changed",
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "Finished the PJR-93NG cleanup. In viewpoints.yaml, the classification_rules name now matches the new test, and the it.fails known-bug text is gone from test_descriptions and risks. The known-bug item and evidence entry were removed from frontend_test_note.md and the known-bug count from test_note.md (test:ui recount 136, unchanged). The note was regenerated with --write-test-note. make test-report shows 0 unclassified and pytest passes 56/56. The disaster-mode E2E from the first attempt passed twice on all 5 projects.",
+  "completion_status": "complete",
+  "handoff": [
+    "The ticket's input says risk item 3 is in openfisca-japan:docs/test_note.md, but it is in openfisca-japan:docs/frontend_test_note.md, which is also the default output of --write-test-note. Item 3 was rewritten there.",
+    "The new E2E reuses src/mocks/calculate/loan-only.response.json and adds no fixture. The disaster entry button has no data-testid and app code must not change, so the test selects it by link name '地震被災者支援制度見積もり'.",
+    "The new E2E does not cover households with spouse, children or parents, or the questions about family members who died in the disaster or the breadwinner's death. This is recorded in the `does_not_verify` field of `test_descriptions` and in the feature `risks`.",
+    "PJR-93NG cleanup: (1) the `classification_rules` name for applicable.browser.test.tsx was changed to 'uses the frontend household set before the backend result arrives', keeping tags display:present and display:absent. (2) The it.fails sentence was removed from that file's `test_descriptions` and replaced with the new verification, and the same known bug was removed from the results feature's risks. (3) frontend_test_note.md item 6 and its known-bug evidence entry were removed (no renumbering needed), and '既知の不具合 1 件' was removed from test_note.md. test:ui is still 136 and the total is still 1,253.",
+    "The E2E was not rerun in this resumed attempt because the cleanup touches only report config and docs. It passed twice (30 each) in attempt 1."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C80M/pjr-c80m-20261123T014457Z-be9099b4/executor.log",
+      "bytes": 6796,
+      "truncated": false
+    }
+  ]
+}

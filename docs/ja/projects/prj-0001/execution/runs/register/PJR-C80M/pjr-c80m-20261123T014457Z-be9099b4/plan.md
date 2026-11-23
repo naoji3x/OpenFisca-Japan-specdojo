@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T01:58:00.773Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 未分類の 1 件は前からあったテストではなく、先に統合した PJR-93NG が it.fails「refreshes programs when only the frontend calculation changes」を消して足した「uses the frontend household set before the backend result arrives」である。オーケストレーターの判断で、この項目の中で次の後始末も行う。(1) openfisca-japan:tools/test_report/viewpoints.yaml の classification_rules で、applicable.browser.test.tsx の name の「refreshes programs when only the frontend calculation changes」を新しいテストの名前に置き換える（タグは元と同じ display:present・display:absent）。(2) 同じファイルの test_descriptions の applicable.browser.test.tsx の説明から「フロントの結果だけが変わったときの入れ替えは既知の失敗（it.fails）として残す」をやめ、フロントエンドの結果がバックエンドの結果より先に入る順序で、最新のフロントエンドの制度だけが出ることを確かめる、と書く。features の guarantees・risks にある同じ既知の不具合の記述も消す。(3) docs/frontend_test_note.md の手で書いた部分の「フロントエンドの計算結果だけが変わったときに、表示する制度が入れ替わらない」の項目と「既知の不具合」の項目を消し、番号を詰める。docs/test_note.md の「既知の不具合 1 件」を消し、test:ui の件数（it.fails がなくなった）を数え直す。(4) --write-test-note で作り直し、make test-report で未分類 0 件、python -m pytest tools/test_report が全件通ることを確かめる。(5) 個票の対応結果に「PJR-93NG の後始末」の小見出しを立てて、(1)〜(3) を分けて書く。上流の文書・コードに登録簿の ID を書かない。tmp/source_index.json は commit しない。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
