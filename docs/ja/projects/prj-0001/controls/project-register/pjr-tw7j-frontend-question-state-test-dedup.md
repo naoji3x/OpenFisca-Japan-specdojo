@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tw7j-frontend-question-state-test-dedup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T03:39:33Z"
   due_on: null
+  completed_at: "2026-11-23T08:45:45Z"
+  conclusion: questionState.test.ts から、道すじのテストと重なる 313 件（値が設定されている 157・next->back 156）を消し、行き先の 229 件とそのほかの 4 件を残した。確認ケースのテストありは 304 から 308、遷移の通過は 273 / 330 のまま。道すじのテストの失敗の表示に壊れた状態が出ることを確かめた（feature/frontend-flow-tests の 3574dcf）
   derived_from:
     - PJR-4K59
   depends_on:

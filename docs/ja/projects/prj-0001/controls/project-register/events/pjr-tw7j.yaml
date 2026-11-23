@@ -102,3 +102,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c04ef25004c4409ea98b7620a597dbd7
+- v: 1
+  id: reg_161104d4366d4cef86334edabc368c4d
+  ts: "2026-11-23T08:45:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 残したテストの中身が変わっていないことをテストごとに比べ、統合後に test（787 件）・lint・pretty・build・trace の設定での遷移 273 / 330・make test-report（未分類 0）・pytest 70 件・check-style・check-docs・文書の再生成の差なしを確かめた。上流の了解は Slack で得た。add-question の skill の手順の直しと、bindings と reachable をそろえる手順は PJR-A06W で扱う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: questionState.test.ts から、道すじのテストと重なる 313 件（値が設定されている 157・next->back 156）を消し、行き先の 229 件とそのほかの 4 件を残した。確認ケースのテストありは 304 から 308、遷移の通過は 273 / 330 のまま。道すじのテストの失敗の表示に壊れた状態が出ることを確かめた（feature/frontend-flow-tests の 3574dcf）
+  previous_event_id: reg_f0fc3626063948128bf69c65c72b6026
