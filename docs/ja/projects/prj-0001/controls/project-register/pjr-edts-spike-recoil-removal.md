@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:47Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Recoil usage in openfisca-japan:dashboard/src is replaced with a new useSyncExternalStore-based store (`atomStore.tsx`) across 32 existing files, and no `recoil` import r…"
   derived_from:
     - PJR-B1ZQ
   commit_type: chore
