@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-V1P3",
+  "run_id": "pjr-v1p3-20261123T084754Z-c717e03e",
+  "updated_at": "2026-11-23T08:56:22.584Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T08:51:18.002Z",
+      "completed_at": "2026-11-23T08:56:15.281Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T08:56:15.286Z",
+      "completed_at": "2026-11-23T08:56:22.584Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "spike/frontend-upgrade-all"
+  }
+}

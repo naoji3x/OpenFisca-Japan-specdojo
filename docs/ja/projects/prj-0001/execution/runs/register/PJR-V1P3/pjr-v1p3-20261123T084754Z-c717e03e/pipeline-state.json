@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-V1P3",
+  "run_id": "pjr-v1p3-20261123T084754Z-c717e03e",
+  "updated_at": "2026-11-23T09:08:28.718Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:06:51.301Z",
+      "completed_at": "2026-11-23T09:08:19.660Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:08:19.667Z",
+      "completed_at": "2026-11-23T09:08:28.422Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:08:28.718Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T084754Z-c717e03e/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "spike/frontend-upgrade-all"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-23T09:06:51.273Z",
+      "notes": [
+        "オーケストレーターが worktree で 2 回目の変更（narrowWidth.tsx の display=block、questionFrame.tsx の flexShrink=1）を確かめた（2026-11-23）。dashboard で npm ci・npx tsc --noEmit・npm run build・npm run test（1,100 件）・npm run test:ui（141 件が通り、it.fails 2 件が期待どおりに失敗。390px の幅のテストも通った）・npm run lint・npm run pretty:check（dashboard の prettier 3.0.3 で通る。ルートの prettier 3.8 での指摘は検査の対象外）・npm run build-storybook・npm run test:e2e（30 件。mobile-chromium の 3 件も通った）が通り、リポジトリのルートの make test-report も未分類 0 で通った。見た目の比較は 26 画面すべてで差が出た（合否にしない）。コードは変えず、個票の「2 回目」の節の検査の結果を上の事実に合わせて書き直し、作業内容を done にして完了にすること。見た目の差の画面ごとのまとめは、オーケストレーターがあとで足す。"
+      ]
+    }
+  ]
+}

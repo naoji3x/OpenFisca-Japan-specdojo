@@ -140,3 +140,19 @@
       from: "-"
       to: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
   previous_event_id: reg_06fd4cd414764931975fceb83cfa88ef
+- v: 1
+  id: reg_ee788a2eac024670923757047304aab6
+  ts: "2026-11-23T09:06:47Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
+      to: "-"
+  previous_event_id: reg_23372cd53db14bfdafca8d24fac4438e

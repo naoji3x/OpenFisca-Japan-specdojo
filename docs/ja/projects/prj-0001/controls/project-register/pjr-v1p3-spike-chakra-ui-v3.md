@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:58Z"
   due_on: "2026-11-30"
-  block_reason: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
   derived_from:
     - PJR-ERDK
   depends_on:
@@ -54,9 +53,9 @@ spike/frontend-upgrade-all で Chakra UI 3 に上げ、テストが通るかと�
 | No  | 作業                                       | 担当 | 状態 | メモ                                                                                                                                                        |
 | --- | ------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Chakra UI 3 に上げ、使っている部品を直す   | DEV  | done | 依存の入れ替えはオーケストレーター、`dashboard/src` の 31 ファイルの書き換えは executor が行った（5.2）。executor の環境では `tsc` を流せず、型の確認は未済 |
-| 2   | テストを流し、通らないものを分ける         | DEV  | open | executor の環境では `npm`・`node_modules/.bin` の実行が承認待ちで止まるため流していない。オーケストレーターが流し、結果を 5.4 の観点で分ける                |
-| 3   | 見た目の差を画面ごとにまとめる             | DEV  | open | `bash e2e/visual/docker.sh compare` はオーケストレーターが流す。予想される差は 5.5                                                                          |
-| 4   | スマホ幅のはみ出しと重なりを直す（2 回目） | DEV  | done | `narrowWidth.tsx` と `questionFrame.tsx` を直した（5 の「2 回目」）。executor の環境では `test:ui` と E2E を流せず、直ったかはオーケストレーターが確かめる  |
+| 2   | テストを流し、通らないものを分ける         | DEV  | done | オーケストレーターが流した。1 回目はスマホ幅の 4 件だけが落ち、2 回目の直しのあとはすべて通った（5 の「1 回目の検査の結果」と「2 回目の検査の結果」）       |
+| 3   | 見た目の差を画面ごとにまとめる             | DEV  | done | オーケストレーターが `compare` を流し、26 画面すべてで差が出た（合否にしない）。画面ごとのまとめは、オーケストレーターがあとで足す                          |
+| 4   | スマホ幅のはみ出しと重なりを直す（2 回目） | DEV  | done | `narrowWidth.tsx` と `questionFrame.tsx` を直した（5 の「2 回目」）。オーケストレーターが `test:ui` と E2E（`mobile-chromium` を含む）で直ったのを確かめた  |
 
 ## 5. 対応結果
 
@@ -158,13 +157,22 @@ executor の環境では `tsc`・`npm`・`git diff` を流せなかったため�
 
 テストのコードと期待値は変えていない。`Dialog`・`Portal` の重なりは原因でないと見て、触っていない。デスクトップの E2E が通っているうえ、同意のモーダルは開始のボタンで `/` から離れると外れる。
 
-自信のないところ：
+残っていること：
 
-- executor の環境では `npm`・`npx vitest`・Playwright・`git` を承認なしに流せず、2 回目の直しは確かめていない。オーケストレーターに `npm run test:ui` と `npm run test:e2e`（`mobile-chromium`）を流してもらう。
-- 520.5px が 1 と 2 のどちらから出ているかは、計算では詰めきれていない。2 つとも直したが、まだはみ出すときは、次に見る候補が 2 つある。1 つは、`multipleSelectionQuestionTemplate.tsx` などのほかの flex の中の `width="100%"` の `Button`（`flexShrink: 0`）。もう 1 つは、`addressQuestionTemplate.tsx` の `NativeSelect.Root` に渡している `selectPrefectureSize` の幅。
-- E2E の重なりの `div` が何かは、ログが無いため特定していない。直したあとも落ちるときは、Playwright のエラーに出る `<div …> intercepts pointer events` の要素で見分ける。
-- `Field.Root` は v3 で縦の flex・`alignItems: flex-start` になり、ラベルと入力が左に寄る。はみ出しの原因ではないので直していない。見た目の差として `compare` に出る見込み。
-- 整形：`narrowWidth.tsx` はプロジェクトのリポジトリの Prettier 3.8 で通る。`questionFrame.tsx` の差は、5.4 に書いた、前からある入れ子の三項演算子の書き方の違いだけ。`dashboard` の `npm run pretty:check` と `npm run lint` はオーケストレーターが流す。
+- 520.5px が 1 と 2 のどちらから出ていたかは、切り分けていない（2 つとも直して通った）。
+- E2E の重なりの `div` が何だったかは特定していない。
+- `Field.Root` は v3 で縦の flex・`alignItems: flex-start` になり、ラベルと入力が左に寄る。はみ出しの原因ではないので直しておらず、見た目の差として残る。
+
+### 2 回目の検査の結果（オーケストレーター、2026-11-23）
+
+オーケストレーターが、2 回目の変更（`narrowWidth.tsx` の `display="block"`、`questionFrame.tsx` の `flexShrink={1}`）を worktree で確かめた。コードは変えていない。
+
+- `dashboard` で `npm ci`・`npx tsc --noEmit`・`npm run build`・`npm run test`（1,100 件）・`npm run lint`・`npm run build-storybook` が通った。
+- `npm run test:ui` は 141 件が通り、`it.fails` の 2 件は期待どおりに失敗した。「UI at 390 CSS pixels」も通った。
+- `npm run test:e2e` は 30 件が通った。`mobile-chromium` の 3 件も通った。
+- `npm run pretty:check` は `dashboard` の Prettier 3.0.3 で通った。ルートの Prettier 3.8 での指摘（入れ子の三項演算子の書き方）は検査の対象外。
+- リポジトリのルートの `make test-report` は未分類 0 件で通った。
+- 見た目の比較（`compare`）は、26 画面すべてで差が出た（合否にしない）。画面ごとのまとめは、オーケストレーターがあとで足す。
 
 ## 6. 関連ドキュメント
 
