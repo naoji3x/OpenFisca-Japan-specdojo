@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T10:14:33Z"
+  conclusion: typescript-eslint（peer が typescript <6.1.0）と、テストのレポートの道具（tools/test_report/source_index.mjs が TypeScript の JavaScript の API を読む）が TypeScript 7 に対応するまで、6 に残す
   derived_from:
     - PJR-HFQX
     - PJR-4V0A

@@ -44,3 +44,19 @@
     - field: commit_type
       from: ""
       to: build
+- v: 1
+  id: reg_1650cbbf851c46a5b4e8e63864a46a8c
+  ts: "2026-11-23T10:14:50Z"
+  action: defer
+  actor: naoji
+  from_status: open
+  to_status: deferred
+  reason: spike の S4 で、TypeScript 7.0.2 では lint と make test-report が止まると分かったため（S5 の案 A）
+  changes:
+    - field: status
+      from: open
+      to: deferred
+    - field: conclusion
+      from: "-"
+      to: typescript-eslint（peer が typescript <6.1.0）と、テストのレポートの道具（tools/test_report/source_index.mjs が TypeScript の JavaScript の API を読む）が TypeScript 7 に対応するまで、6 に残す
+  previous_event_id: reg_b91a7ccb1aa940e3807554a9d5f30c4b
