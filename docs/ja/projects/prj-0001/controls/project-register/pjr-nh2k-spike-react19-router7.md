@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nh2k-spike-react19-router7
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:53Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-23T07:58:13Z"
+  conclusion: React・React DOM 19.3.1 と React Router 7.18.6 に上げ、future のフラグ・fallbackElement・JSX の名前空間の型の誤りだけを直して、Chakra UI 2 のまま今のテストと見た目の比較が期待値を変えずに通った（spike/frontend-upgrade-all の f7042c4）
   derived_from:
     - PJR-6B0Q
   depends_on:

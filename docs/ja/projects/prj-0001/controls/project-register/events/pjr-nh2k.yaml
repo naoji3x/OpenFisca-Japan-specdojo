@@ -105,3 +105,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c514612ad77545fbb47675136faf5e40
+- v: 1
+  id: reg_38a34b6f42934fd5a678f0ec29168c63
+  ts: "2026-11-23T07:58:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: executor の環境で npm が使えず、オーケストレーターが依存を上げて型の誤りを渡した。統合後の spike/frontend-upgrade-all で ci・tsc・build・test・test:ui・lint・pretty・storybook・E2E・見た目の比較・make test-report が通ったことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-23"
+    - field: conclusion
+      from: "-"
+      to: React・React DOM 19.3.1 と React Router 7.18.6 に上げ、future のフラグ・fallbackElement・JSX の名前空間の型の誤りだけを直して、Chakra UI 2 のまま今のテストと見た目の比較が期待値を変えずに通った（spike/frontend-upgrade-all の f7042c4）
+  previous_event_id: reg_0e4e4d6f2d634846b3dcf957609a9372
