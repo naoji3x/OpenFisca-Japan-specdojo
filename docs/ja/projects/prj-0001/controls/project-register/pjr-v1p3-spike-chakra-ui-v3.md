@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:58Z"
   due_on: "2026-11-30"
+  block_reason: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
   derived_from:
     - PJR-ERDK
   depends_on:
@@ -50,11 +51,12 @@ spike/frontend-upgrade-all で Chakra UI 3 に上げ、テストが通るかと�
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当 | 状態 | メモ                                                                                                                                                        |
-| --- | ---------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Chakra UI 3 に上げ、使っている部品を直す | DEV  | done | 依存の入れ替えはオーケストレーター、`dashboard/src` の 31 ファイルの書き換えは executor が行った（5.2）。executor の環境では `tsc` を流せず、型の確認は未済 |
-| 2   | テストを流し、通らないものを分ける       | DEV  | open | executor の環境では `npm`・`node_modules/.bin` の実行が承認待ちで止まるため流していない。オーケストレーターが流し、結果を 5.4 の観点で分ける                |
-| 3   | 見た目の差を画面ごとにまとめる           | DEV  | open | `bash e2e/visual/docker.sh compare` はオーケストレーターが流す。予想される差は 5.5                                                                          |
+| No  | 作業                                       | 担当 | 状態 | メモ                                                                                                                                                        |
+| --- | ------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Chakra UI 3 に上げ、使っている部品を直す   | DEV  | done | 依存の入れ替えはオーケストレーター、`dashboard/src` の 31 ファイルの書き換えは executor が行った（5.2）。executor の環境では `tsc` を流せず、型の確認は未済 |
+| 2   | テストを流し、通らないものを分ける         | DEV  | open | executor の環境では `npm`・`node_modules/.bin` の実行が承認待ちで止まるため流していない。オーケストレーターが流し、結果を 5.4 の観点で分ける                |
+| 3   | 見た目の差を画面ごとにまとめる             | DEV  | open | `bash e2e/visual/docker.sh compare` はオーケストレーターが流す。予想される差は 5.5                                                                          |
+| 4   | スマホ幅のはみ出しと重なりを直す（2 回目） | DEV  | done | `narrowWidth.tsx` と `questionFrame.tsx` を直した（5 の「2 回目」）。executor の環境では `test:ui` と E2E を流せず、直ったかはオーケストレーターが確かめる  |
 
 ## 5. 対応結果
 
@@ -139,6 +141,30 @@ executor の環境では `tsc`・`npm`・`git diff` を流せなかったため�
 - 落ちたのはスマホ幅だけだった。`test:ui` の `uiCompatibility.browser.test.tsx` の「UI at 390 CSS pixels」の 1 件で、中身の幅が 520.5px になり、390px の幅からはみ出した。E2E の `mobile-chromium` の 3 件では、「次へ」のボタンの上に別の `div` が重なってクリックを受け取り、時間切れになった。デスクトップの幅の E2E は通った。
 - 見た目の比較は、26 画面すべてで差が出た（合否にしない）。
 - スマホ幅の直しは、2 回目の実行で行う。
+
+### 2 回目：スマホ幅の直し（executor、2026-11-23）
+
+原因の見立て（`dashboard/node_modules/@chakra-ui/react` 3.38.0 の `components/absolute-center/absolute-center.js` と `theme/recipes/button.js`・`field.js` を読んだ）：
+
+1. 主因は `AbsoluteCenter` の既定の違い。v3 の `AbsoluteCenter` の基本のスタイルは `display: flex`・`alignItems: center`・`justifyContent: center`。v2 は位置と `transform` だけの block だった。`NarrowWidth` はこれを使っているため、v3 では子が横に並ぶ flex の項目になる。子の幅は親の幅ではなく中身の幅になり、中央に寄せたまま親の左右へはみ出す。テストの「結果」では `Benefit` と `Loan` が横に並び、質問の画面では中の `div` が中身の幅に縮む。「中身の幅が 520.5px」はこれと見ている。
+2. 次の原因は `Button` の既定の違い。v3 のボタンのレシピの基本のスタイルには `flexShrink: "0"` がある。`QuestionFrame` の「前へ」「次へ」は、どちらも `width="100%"` で、同じ `Center`（flex）に並ぶ。v2 は縮んで分け合っていたが、v3 では縮まず、2 つで親の約 2 倍の幅になる。E2E の `mobile-chromium` で「次へ」の上に `div` が重なるのは、1 と 2 のはみ出しで「次へ」が画面の右の外へずれ、クリックの点に別の要素が来るためと見ている。デスクトップの幅では、`NarrowWidth` が 50〜80% の幅で、はみ出しても「次へ」の中央が画面に残るため、通る。
+
+直したファイル（`openfisca-japan` の `dashboard/src`、2 ファイル、追加 5 行）：
+
+| ファイル                                          | 直したこと                                                                                                                                   |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/layout/narrowWidth.tsx`               | `AbsoluteCenter` に `display="block"` を足し、v2 と同じ block に戻した（理由は英語のコメントにした）。`NarrowWidth` を使うすべての画面に効く |
+| `components/questions/template/questionFrame.tsx` | 「前へ」「次へ」の `Button` に `flexShrink={1}` を足し、v2 と同じく 2 つで幅を分け合うようにした                                             |
+
+テストのコードと期待値は変えていない。`Dialog`・`Portal` の重なりは原因でないと見て、触っていない。デスクトップの E2E が通っているうえ、同意のモーダルは開始のボタンで `/` から離れると外れる。
+
+自信のないところ：
+
+- executor の環境では `npm`・`npx vitest`・Playwright・`git` を承認なしに流せず、2 回目の直しは確かめていない。オーケストレーターに `npm run test:ui` と `npm run test:e2e`（`mobile-chromium`）を流してもらう。
+- 520.5px が 1 と 2 のどちらから出ているかは、計算では詰めきれていない。2 つとも直したが、まだはみ出すときは、次に見る候補が 2 つある。1 つは、`multipleSelectionQuestionTemplate.tsx` などのほかの flex の中の `width="100%"` の `Button`（`flexShrink: 0`）。もう 1 つは、`addressQuestionTemplate.tsx` の `NativeSelect.Root` に渡している `selectPrefectureSize` の幅。
+- E2E の重なりの `div` が何かは、ログが無いため特定していない。直したあとも落ちるときは、Playwright のエラーに出る `<div …> intercepts pointer events` の要素で見分ける。
+- `Field.Root` は v3 で縦の flex・`alignItems: flex-start` になり、ラベルと入力が左に寄る。はみ出しの原因ではないので直していない。見た目の差として `compare` に出る見込み。
+- 整形：`narrowWidth.tsx` はプロジェクトのリポジトリの Prettier 3.8 で通る。`questionFrame.tsx` の差は、5.4 に書いた、前からある入れ子の三項演算子の書き方の違いだけ。`dashboard` の `npm run pretty:check` と `npm run lint` はオーケストレーターが流す。
 
 ## 6. 関連ドキュメント
 

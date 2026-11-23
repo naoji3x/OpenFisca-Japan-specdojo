@@ -124,3 +124,19 @@
       from: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
       to: "-"
   previous_event_id: reg_dd9ef589efbc4b729c7d102ac43166b8
+- v: 1
+  id: reg_23372cd53db14bfdafca8d24fac4438e
+  ts: "2026-11-23T08:56:24Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npx prettier --check openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx"
+  previous_event_id: reg_06fd4cd414764931975fceb83cfa88ef
