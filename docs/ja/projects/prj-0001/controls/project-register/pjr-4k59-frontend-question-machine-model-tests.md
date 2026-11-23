@@ -46,6 +46,7 @@ xstate/graph で状態の機械の定義から道すじを作り、すべての�
 - 答えの値を持つ event は、質問ごとに試す値の代表（例: 人数は 0・1・2 以上、はい・いいえ、選択肢のそれぞれ）を決めて与える。決め方と理由を「5. 対応結果」に書く。道すじの数が増えすぎないよう、使う関数（`getShortestPaths` など）と、遷移を一度は通す絞り方を executor が決め、理由とテストの件数・時間を書く。unit のテスト全体が今より大きく遅くならないこと（流れる時間を記録する）。
 - 遷移のうち、今の 546 件が通しているものと、新しいテストだけが通すものの数を比べ、「5. 対応結果」に書く。比べ方（遷移の記録の取り方）と、上流に置き換えを相談するときの材料（期待する遷移の表 1 件と、性質のテストへの置き換えの案）を書く。
 - 足したテストには、`viewpoints.yaml` の観点を当てる（タグか、規則か。PJR-DT1Q の決まりに従う）。
+- 足したテストを、`openfisca-japan:tools/test_report/viewpoints.yaml` の観点のタグか規則（`bindings`）で分類し、`test_descriptions` に確かめていること・確かめていないことの説明を足す（手順は `openfisca-japan:docs/dev_note.md` の「テストを足すときに、テストのレポートの定義で直すこと」）。`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` を作り直し、`make test-report` で未分類が 0 件のまま、`python -m pytest tools/test_report` が通る。Python を変えた場合は、リポジトリのルートで `make check-style` も通る。
 - 今の 546 件は変えない。`dashboard` で `npm run test`・`lint`・`pretty:check`・`build` が通る。足したテストの件数のぶん、unit の件数が増える（増えた件数を書く）。
 - 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。登録簿との対応は commit メッセージの `Refs:` 行だけで取る。
 - 保護された設定（`.github/workflows/**`・`.agents/skills/**` など）は書き換えない。変更が要る場合は、変更案（差分）を「5. 対応結果」と報告の `handoff` に書く。反映は naoji の承認のもとで行う。

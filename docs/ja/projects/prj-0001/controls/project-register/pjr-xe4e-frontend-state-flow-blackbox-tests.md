@@ -42,6 +42,7 @@ specdojo:
 - 状態管理の置き換え（PJR-B1ZQ）のあとも、**このテストを書き換えずに**通すことを前提にする。そのため、状態の名前・型・置き場所に依存するコードをテストに書かない（読み込む補助も含む）。依存してしまう箇所があれば、その理由を書く。
 - 今のテストのうち、準備で状態に直接触れているものを一覧にし、「5. 対応結果」に書く（B1ZQ で書き換える対象になる）。
 - `dashboard` で `npm run test`・`test:ui`・`build`・`lint`・`pretty:check`・`test:e2e` が通る。アプリのコードは変えない。
+- 足したテストを、`openfisca-japan:tools/test_report/viewpoints.yaml` の観点のタグか規則（`bindings`）で分類し、`test_descriptions` に確かめていること・確かめていないことの説明を足す（手順は `openfisca-japan:docs/dev_note.md` の「テストを足すときに、テストのレポートの定義で直すこと」）。`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` を作り直し、`make test-report` で未分類が 0 件のまま、`python -m pytest tools/test_report` が通る。Python を変えた場合は、リポジトリのルートで `make check-style` も通る。
 - 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。保護された設定（`dashboard/package.json`・`.github/workflows/**` など）は書き換えず、変更が要る場合は変更案を「5. 対応結果」と報告の `handoff` に書く。
 
 ## 4. 作業内容
