@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-0WJH",
+  "run_id": "pjr-0wjh-20261123T045540Z-db43c934",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T04:56:42.241Z",
+    "completed_at": "2026-11-23T05:05:24.572Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-0wjh.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/probe/__pycache__/test_probe.cpython-311-pytest-8.4.2.pyc",
+      "status": "??"
+    },
+    {
+      "path": "tmp/probe/test_probe.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:setup.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/probe/__pycache__/test_probe.cpython-311-pytest-8.4.2.pyc",
+      "status": "??"
+    },
+    {
+      "path": "tmp/probe/test_probe.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:setup.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 10,
+    "summary": ".../pjr-0wjh-frontend-test-report-review-514.md    | 79 +++++++++++++++++++---\n 1 file changed, 71 insertions(+), 8 deletions(-)\n[openfisca-japan]\ndocs/dev_note.md                 |   4 +-\n docs/test_note.md                |   5 +-\n setup.py                         |   2 +\n tools/test_report/README.md      |   8 ++-\n tools/test_report/report.py      | 125 +++++++++++----------------------------\n tools/test_report/test_report.py |  77 +++++++++++-------------\n 6 files changed, 81 insertions(+), 140 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "63 passed (openfisca-japan)"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "Regenerated; the pytest comparing the generated region with the committed docs/frontend_test_note.md passed. A git diff confirmation is left to a human."
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "1248 tests, 153 targets, 0 unavailable lists, 0 unclassified tests"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "The executor sandbox refused permission for make check-style, flake8 and ruff; run at the openfisca-japan root"
+    },
+    {
+      "source": "executor",
+      "command": "make check-docs",
+      "status": "requires_human",
+      "summary": "The executor sandbox refused permission (uses git diff); run at the openfisca-japan root"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "eslint src passed in openfisca-japan/dashboard"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style (openfisca-japan/dashboard)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "passed",
+      "summary": "Formatted with prettier --write after the edit"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "requires_human",
+      "summary": "The executor sandbox refused permission for markdownlint; run on the changed ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json of the project repository has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json of the project repository has no validate:schema:file script, and no yaml file was changed"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "No catalog configured",
+      "reason": "Project prj-0001 does not set catalog_path in .specdojo/specdojo.config.json"
+    }
+  ],
+  "final_message": "Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2 added; 63 total) and documented the manual tool-pytest operation. The devcontainer redhat.vscode-yaml change was refused because the file is protected and is proposed in handoff. PR #514 description, review reply and Slack updates are drafted in the ticket for a human to post. make check-style, make check-docs and markdownlint need a human run.",
+  "completion_status": "incomplete",
+  "handoff": [
+    "Protected configuration proposal: in `openfisca-japan:.devcontainer/devcontainer.json`, add the following after `\"esbenp.prettier-vscode\",` in `customizations.vscode.extensions`: the comments `// tools/test_report/viewpoints.yaml の補完と誤りの表示。先頭の` and ``// `# yaml-language-server: $schema=./viewpoints.schema.json` でスキーマを当てる。``, then `\"redhat.vscode-yaml\",`. The executor edit was refused as a sensitive file. Work table row 3 stays `open`.",
+    "Human checks: run `make check-style` and `make check-docs` at the `openfisca-japan` root, and `git diff --exit-code -- docs/frontend_test_note.md` after `python tools/test_report/report.py --write-test-note`. The executor sandbox did not allow make check-style/check-docs, flake8, ruff or git in the product repo. The pytest that compares the regenerated note with the committed one passed.",
+    "Confirm that the `openfisca-japan` worktree branch is `feature/frontend-test-report` (PR #514), as the completion condition requires. The executor could not run git in the product repo.",
+    "Human posting: update the PR #514 description, reply to the Syuparn review, and update the Slack plan (the test-writing skill moves to the 6.5 PR). Drafts are in the ticket's 5. 対応結果. Send the reply after the devcontainer change is applied. Work table row 5 stays `open`.",
+    "Test counts for the result: deleted `test_checker_applies_every_schema_keyword` (1); updated `test_shape_errors_name_the_key_path` and `test_cli_checks_shape_before_reading_tests` (2); added `test_shape_errors_list_every_problem` and `test_shape_check_asks_for_make_install_without_jsonschema` (2). `test_report.py` goes from 56 to 57 and the tool pytest total from 62 to 63."
+  ],
+  "block_reason": "executor reported incomplete: Replaced the hand-written viewpoints.yaml shape check with jsonschema Draft7Validator, added jsonschema to the dev extras, updated the tool tests (1 deleted, 2 updated, 2 added; 63 total) and documented the manual tool-pytest operation. The devcontainer redhat.vscode-yaml change was refused because the file is protected and is proposed in handoff. PR #514 description, review reply and Slack updates are drafted in the ticket for a human to post. make check-style, make check-docs and markdownlint need a human run.",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/executor.attempt-1.log",
+      "bytes": 8468,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-0WJH",
+  "run_id": "pjr-0wjh-20261123T045540Z-db43c934",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T05:07:04.271Z",
+    "completed_at": "2026-11-23T05:08:07.904Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-0wjh.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "M"
+    },
+    {
+      "path": "tmp/probe/__pycache__/test_probe.cpython-311-pytest-8.4.2.pyc",
+      "status": "??"
+    },
+    {
+      "path": "tmp/probe/test_probe.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:.devcontainer/devcontainer.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:setup.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 11,
+    "summary": ".../controls/project-register/events/pjr-0wjh.yaml | 20 +++++++++-\n .../pjr-0wjh-frontend-test-report-review-514.md    | 43 ++++++++++------------\n .../pjr-0wjh-20261123T045540Z-db43c934/plan.md     |  6 +++\n 3 files changed, 44 insertions(+), 25 deletions(-)\n[openfisca-japan]\n.devcontainer/devcontainer.json  |   3 +\n docs/dev_note.md                 |   4 +-\n docs/test_note.md                |   5 +-\n setup.py                         |   2 +\n tools/test_report/README.md      |   8 ++-\n tools/test_report/report.py      | 125 +++++++++++----------------------------\n tools/test_report/test_report.py |  77 +++++++++++-------------\n 7 files changed, 84 insertions(+), 140 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "passed",
+      "summary": "formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script not defined",
+      "reason": "package.json has no validate:history-links script"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-0wjh-frontend-test-report-review-514.md",
+      "reason": ""
+    },
+    {
+      "target": "tmp/probe/__pycache__/test_probe.cpython-311-pytest-8.4.2.pyc",
+      "status": "unchanged",
+      "reason": "Scratch file a previous attempt left under tmp/, which commits exclude; not a deliverable"
+    },
+    {
+      "target": "tmp/probe/test_probe.py",
+      "status": "unchanged",
+      "reason": "Scratch file a previous attempt left under tmp/, which commits exclude; not a deliverable"
+    },
+    {
+      "target": "openfisca-japan:docs/dev_note.md",
+      "status": "changed",
+      "path": "openfisca-japan:docs/dev_note.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:docs/test_note.md",
+      "status": "changed",
+      "path": "openfisca-japan:docs/test_note.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:setup.py",
+      "status": "changed",
+      "path": "openfisca-japan:setup.py",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:tools/test_report/README.md",
+      "status": "changed",
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:tools/test_report/report.py",
+      "status": "changed",
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "changed",
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "reason": ""
+    }
+  ],
+  "final_message": "Updated only the ticket: work rows 3 and 5 are done, the check results and remaining items now match the orchestrator's verified facts, the devcontainer section records the applied change, and the upstream-facing drafts now say 'the next PR that adds the question-flow tests' instead of '区切り 6.5 の PR'. No code or product docs were changed in this attempt.",
+  "completion_status": "complete",
+  "handoff": [
+    "The PR #514 description update, the reply to Syuparn's review and the Slack plan update are left to the orchestrator and the user. The drafts are in the ticket's 5. 対応結果."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-0WJH/pjr-0wjh-20261123T045540Z-db43c934/executor.log",
+      "bytes": 4600,
+      "truncated": false
+    }
+  ]
+}

@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T05:07:04.261Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが worktree で次を済ませた。(1) openfisca-japan の .devcontainer/devcontainer.json に、案どおり redhat.vscode-yaml とコメント 2 行を足した（利用者が 2026-11-23 に承認済み。再び編集しない）。(2) リポジトリのルートで make check-style と make check-docs が通った。(3) python tools/test_report/report.py --write-test-note のあと git diff --exit-code -- docs/frontend_test_note.md の差はなかった。(4) python -m pytest tools/test_report tools/make_docs は 63 件が通った。(5) 個票の markdownlint は 0 件。(6) 作業のブランチは feature/frontend-test-report から切った worktree で、統合先は feature/frontend-test-report。コードと文書は変えず、個票だけを直して完了にすること：作業内容の 3 を done にし、5 は「PR の本文・Slack・返信はオーケストレーターと利用者が行う（この項目の executor の範囲外）」として done にする。対応結果の検査の結果と残課題を、上の事実に合わせて書き直す。レビューへの返信の案の『区切り 6.5 の PR』は、上流の読み手に通じるように『質問の流れのテストを足す次の PR』に直す。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
