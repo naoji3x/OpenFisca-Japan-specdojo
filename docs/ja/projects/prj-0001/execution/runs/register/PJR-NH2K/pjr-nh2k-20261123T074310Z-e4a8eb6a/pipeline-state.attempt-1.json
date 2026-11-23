@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-NH2K",
+  "run_id": "pjr-nh2k-20261123T074310Z-e4a8eb6a",
+  "updated_at": "2026-11-23T07:47:14.446Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T07:44:18.463Z",
+      "completed_at": "2026-11-23T07:47:14.446Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NH2K/pjr-nh2k-20261123T074310Z-e4a8eb6a/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "spike/frontend-upgrade-all"
+  }
+}

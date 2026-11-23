@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-23T07:49:15.592Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが worktree の dashboard で npm install react@19 react-dom@19 @types/react@19 @types/react-dom@19 react-router-dom@7 を流した（package.json と package-lock.json は更新済み。再び編集しない）。入った版は react・react-dom 19.3.1、@types/react・@types/react-dom 19.3.0、react-router-dom 7.18.6 で、peer の誤りは出なかった。この状態で npm run test（1,100 件）と npm run test:ui（141 件が通り、it.fails 2 件が期待どおりに失敗）はそのまま通った。npx tsc --noEmit -p . の誤りは次の 6 つだけなので、これを直すこと：(1) src/App.tsx(30,9) RouterProvider に fallbackElement と future がない（7 では fallbackElement はなくなり、読み込み中の表示はルートの HydrateFallback か消してよい。動きの違いを書く）。(2)(3) src/components/layout/uiCompatibility.browser.test.tsx(71,13)・(214,11) MemoryRouter に future がない。(4)(5) src/mocks/resultTestUtils.tsx(28,7)・(54,7) 同じ。(6) src/components/result/helpDesk.tsx(540,38) JSX の名前空間がない（React.JSX.Element にする）。react-router-dom の import は 7 でも使えるので、react-router への置き換えはしない。直したあとの検査（tsc・build・test・test:ui・lint・pretty・storybook・E2E・見た目の比較・make test-report）はオーケストレーターが流すので、流せなくても止まらず、直した内容を 5. 対応結果に書いて完了にすること。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
