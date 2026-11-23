@@ -57,3 +57,19 @@ specdojo:
 ## 4. 進め方
 
 既存テストは準備で RecoilRoot に状態を直接入れているため、状態管理を置き換えると比較に使えない。そこで共有の `TestProviders` 以外では状態に触れず、画面の操作と計算 API のスタブだけで流れを確かめる Browser Mode テストを新規に足した。見つけた不具合は正しい期待値で `it.fails` にし、個票の作業内容と対応結果にも記録した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-XE4E` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-XE4E` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-state-flow-blackbox-tests` | merged | not applicable | `9cee1fe0218e2ad6861cac88c622eeb17a4af73c` | 2026-11-23T02:19:31.100Z |
+
+<!-- markdownlint-enable MD013 -->
