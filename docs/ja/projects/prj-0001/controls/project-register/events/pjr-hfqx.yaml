@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ac165db59f0c48a3beecd85f1ac837c2
+  ts: "2026-11-23T07:20:09Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 依存の更新を最後まで行けるかを早めに確かめる spike（naoji の判断、2026-11-23、案 A）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: spike の結果から、依存の更新の PR の単位・順番・上流に相談することを決める
+    - field: description
+      from: ""
+      to: spike の S1〜S4 の結果を見て、依存の更新の PR の単位と順番、Chakra UI 3 などで上流に相談することを決め、PR の単位のブランチを作る前提にする
+    - field: input
+      from: ""
+      to: '["2026-11-23 の naoji の判断（案 A）：PR の merge を待たずに、使い捨ての spike/frontend-upgrade-all で依存の更新を最後まで通し、行けるかを早めに確かめる。PR の単位のブランチは、spike の結果を見てから作る。担当は DEV、期限は 2026-11-30"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-23"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-EDTS","PJR-NH2K","PJR-V1P3","PJR-4V0A"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-4V0A"]'
