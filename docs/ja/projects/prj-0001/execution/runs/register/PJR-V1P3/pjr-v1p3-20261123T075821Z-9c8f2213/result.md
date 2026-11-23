@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-V1P3
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md
   started_at: "2026-11-23T07:58:22.360Z"
-  completed_at: "2026-11-23T08:17:17.155Z"
+  completed_at: "2026-11-23T08:50:09.367Z"
   agent: opus-executor
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
 ---
 
 # Edit Result

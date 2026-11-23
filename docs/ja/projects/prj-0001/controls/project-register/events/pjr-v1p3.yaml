@@ -108,3 +108,19 @@
       from: "-"
       to: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
   previous_event_id: reg_169edc3743374a09bfdcb22dcc5414e2
+- v: 1
+  id: reg_06fd4cd414764931975fceb83cfa88ef
+  ts: "2026-11-23T08:50:11Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/execution/runs/register/PJR-V1P3/pjr-v1p3-20261123T075821Z-9c8f2213/plan.md:71:662 error MD049/emphasis-style Emph…"
+      to: "-"
+  previous_event_id: reg_dd9ef589efbc4b729c7d102ac43166b8
