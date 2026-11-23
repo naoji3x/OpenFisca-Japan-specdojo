@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a46d955245d541f48884f671dd417921
+  ts: "2026-11-23T03:15:14Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: PJR-XE4E のテストで見つけ、orchestrator が test:ui を 3 回流して期待どおりに失敗することを確かめた
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 結果のあとにトップから同じモードを選ぶと、前の結果に戻される
+    - field: description
+      from: ""
+      to: 結果のあとにトップへ戻って同じ見積もりモードを選んでも、質問の状態の機械が結果の状態で reset を受け付けず、前の結果へ戻される。App.tsx の「ホームボタンを押したらリセットする」の TODO と同じ問題。appFlow.browser.test.tsx の it.fails で失敗を確かめた
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-23"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XE4E"]'
