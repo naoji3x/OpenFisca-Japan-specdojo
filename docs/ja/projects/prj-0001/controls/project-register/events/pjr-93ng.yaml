@@ -41,3 +41,32 @@
     - field: commit_type
       from: ""
       to: fix
+- v: 1
+  id: reg_dad220b24faa40d0889a42c05e0bfff9
+  ts: "2026-11-23T01:34:07Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_20f87fc0c35b4622807f7b591a1f9f0a
+- v: 1
+  id: reg_326dae528f5b4708bfcdc3d49fde5b67
+  ts: "2026-11-23T01:34:49Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-93NG/project. Generated docs are g…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-93NG/project. Generated docs are g…"
+  previous_event_id: reg_dad220b24faa40d0889a42c05e0bfff9

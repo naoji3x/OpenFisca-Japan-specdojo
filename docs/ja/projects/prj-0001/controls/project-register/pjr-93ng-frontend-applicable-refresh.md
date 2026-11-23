@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: waiting
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T00:35:28Z"
   due_on: "2026-11-30"
+  block_reason: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-93NG/project. Generated docs are g…"
   derived_from:
     - PJR-R4TH
   commit_type: fix
