@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-TW7J",
+  "run_id": "pjr-tw7j-20261123T081855Z-e3ea8834",
+  "updated_at": "2026-11-23T08:40:43.239Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T08:22:03.281Z",
+      "completed_at": "2026-11-23T08:38:11.097Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T08:38:11.108Z",
+      "completed_at": "2026-11-23T08:38:23.170Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "claude-reporter",
+      "attempts": 2,
+      "started_at": "2026-11-23T08:40:43.239Z",
+      "completed_at": null,
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md:70 error MD058/blanks-around-tables Tables should be surrounded by blank lines [Context: \"| 未分類のテスト                   | ...\"]"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-flow-tests"
+  }
+}

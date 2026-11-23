@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-TW7J
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/plan.md
   started_at: "2026-11-23T08:19:10.084Z"
-  completed_at: "2026-11-23T08:38:23.185Z"
+  completed_at: "2026-11-23T08:40:43.019Z"
   agent: opus-executor
-  block_reason: "integrate failed: project: git commit failed: markdownlint: docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md:70 error MD058/blanks-around-tables Table…"
 ---
 
 # Edit Result

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-TW7J",
+  "run_id": "pjr-tw7j-20261123T081855Z-e3ea8834",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T08:22:03.281Z",
+    "completed_at": "2026-11-23T08:38:09.851Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-tw7j.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 7,
+    "summary": ".../pjr-tw7j-frontend-question-state-test-dedup.md | 28 ++++++++++++++++++----\n 1 file changed, 24 insertions(+), 4 deletions(-)\n[openfisca-japan]\ndashboard/src/state/questionState.test.ts | 8326 ++++-------------------------\n docs/dev_note.md                          |    3 +\n docs/frontend_test_note.md                |    4 +-\n tools/test_report/test_report.py          |    7 +-\n tools/test_report/viewpoints.yaml         |   85 +-\n 5 files changed, 1272 insertions(+), 7153 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run test (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "9 files, 787 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "eslint src: no errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "vite build succeeded"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test -- --config ../tools/test_report/trace.config.mjs --reporter=json --outputFile=../tmp/test-report/unit.results.json (openfisca-japan/dashboard)",
+      "status": "passed",
+      "summary": "Traced unit run before and after the deletion; all tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan)",
+      "status": "passed",
+      "summary": "Unclassified 0; check cases with tests 304 -> 308 of 454; transitions passed 273 -> 273 of 330 (判定不能 0)"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note (openfisca-japan)",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md regenerated"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs (openfisca-japan)",
+      "status": "passed",
+      "summary": "70 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --project unit src/state/questionState.model.test.ts (with the state machine broken on purpose, then reverted)",
+      "status": "passed",
+      "summary": "Both property tests failed with the broken state (question, mode, member, answer) at the start of the message; questionState.ts restored to its original content"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md",
+      "status": "passed",
+      "summary": "Ticket formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for markdownlint (npx and node_modules/.bin); a human should run it on the edited ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "The project package.json has no validate:schema:file script, and the project repo has no changed yaml/yml file"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "No catalog configured",
+      "reason": ".specdojo/specdojo.config.json does not set catalog_path for the project"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Placeholder script",
+      "reason": "The project package.json test script is the npm init placeholder (echo \"Error: no test specified\" && exit 1)"
+    }
+  ],
+  "final_message": "Deleted 313 overlapping tests from openfisca-japan:dashboard/src/state/questionState.test.ts (157 value-set, 154 next->back to original question, 2 next->back to original member); 233 kept (229 destination + 4 other), unit total 1,100 -> 787, no helper became unused. To keep the report from dropping, added per-mode `bindings` in viewpoints.yaml linking the model test's save/back tests to each question that mode reaches (lists match `reachable`; 見積もりモード excluded because the model test does not check it). Report before -> after: check cases with tests 304 -> 308 of 454, transitions passed 273 -> 273 of 330, unclassified 0 -> 0. Deliberately breaking the machine showed the broken state (question, mode, member, answer) at the start of both property failures; the break was reverted. Updated `classification_rules`, `test_descriptions` and `features`, regenerated frontend_test_note.md, updated the test_report.py fixtures, and added question-adding test steps to dev_note.md. Recorded everything in the ticket.",
+  "completion_status": "complete",
+  "handoff": [
+    "Upstream approval was given in a Slack thread on 2026-11-23, not in a PR comment. The completion condition asks for 'PR とコメント'; the ticket records the Slack thread. A human should decide whether that is enough or whether the approval should also be linked in the 区切り 6.5 PR.",
+    "Protected location: openfisca-japan:.agents/skills/add-question/SKILL.md (symlinked from .claude/commands/add-question.md) could not be edited. Proposed change to step 5: replace the questionState.test.ts bullet with '- `dashboard/src/state/questionState.test.ts` の `skipUntil` 系ヘルパー関数すべてに新質問のステップを追加し、遷移先が変わったテストを修正する。新質問について書くのは行き先のテスト（`次の質問が「…」` など）だけにする' and add '- 答えた値の保存と次へ進んでから戻る動きは `dashboard/src/state/questionState.model.test.ts` がすべての状態で確かめるため書かない。新質問を、そのモードの `reachable` と `tools/test_report/viewpoints.yaml` の `questionState.model.test.ts` の `bindings` に追加する'.",
+    "PJR-A06W (frontend test skill) is still open and the skill does not exist, so there was nothing to update for that condition. When it is written it should follow the same rule: destination tests only, and add new questions to `reachable` and the model-test `bindings`.",
+    "The new model-test `bindings` in openfisca-japan:tools/test_report/viewpoints.yaml list questions explicitly per mode and must stay in step with `reachable` in questionState.model.test.ts. If a question is missing, the report shows it as テストなし instead of erroring. dev_note.md now says to update both.",
+    "npx prettier --check flags openfisca-japan:docs/dev_note.md and tools/test_report/viewpoints.yaml, but both were already off Prettier style before these edits (for example the unaligned table in dev_note.md) and upstream does not format them with Prettier. They were left unformatted to avoid unrelated diffs.",
+    "markdownlint on the edited ticket could not run in the sandbox (the command needs approval); a human should run `npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md`."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/executor.log",
+      "bytes": 10187,
+      "truncated": false
+    }
+  ]
+}
