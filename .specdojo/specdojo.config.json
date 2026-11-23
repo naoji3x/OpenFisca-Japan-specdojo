@@ -29,5 +29,11 @@
         }
       ]
     }
+  },
+  "external_projects": {
+    "specdojo": {
+      "path": "../specdojo",
+      "project_id": "prj-0001"
+    }
   }
 }
