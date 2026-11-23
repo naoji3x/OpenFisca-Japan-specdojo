@@ -56,7 +56,7 @@ specdojo:
 | 1   | skill の全文を書く                                                     | DEV  | done | 全文を「5. 対応結果」に載せた。ファイルの場所・コマンド・キーは `feature/frontend-flow-tests` の今のファイルで確かめた                       |
 | 2   | 文書から skill へリンクし、質問を足す手順のチェックリストを直す        | DEV  | done | `docs/frontend_test_note.md` の「流し方」（生成の区間の外）、`docs/dev_note.md` の該当の節、`docs/add_frontend_question.md` のチェックリスト |
 | 3   | `add-question` の skill の直しの案を書く                               | DEV  | done | 案を「5. 対応結果」に載せた                                                                                                                  |
-| 4   | skill を置き、symlink を張る（オーケストレーター、利用者の承認のもと） | DEV  | open | `.agents/skills/` と `.claude/` は保護された設定で executor は書けないため、オーケストレーターが利用者の承認のもとで行う                     |
+| 4   | skill を置き、symlink を張る（オーケストレーター、利用者の承認のもと） | DEV  | done | `9db7207` で当てた。`add_frontend_question.md` の直しは `c4e660c`                                                                            |
 
 ## 5. 対応結果
 
