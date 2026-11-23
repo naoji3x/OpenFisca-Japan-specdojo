@@ -47,3 +47,32 @@
     - field: commit_type
       from: ""
       to: chore
+- v: 1
+  id: reg_d88f060a57b24dfa9a44efaa67abe44a
+  ts: "2026-11-23T07:58:23Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_47086594e0484a6386f9ec01050871bc
+- v: 1
+  id: reg_86a2b96e619442c5b51e6b1236af2203
+  ts: "2026-11-23T08:02:50Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Chakra UI 3 への更新は依存を入れる段階で止めた。executor のサンドボックスでは npm・openfisca-japan での git・node -e が承認待ちで止まり、依存を入れられず spike/frontend-upgrade-all にも切り替えられなかった。openfisca-japan のコードは変えていな…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Chakra UI 3 への更新は依存を入れる段階で止めた。executor のサンドボックスでは npm・openfisca-japan での git・node -e が承認待ちで止まり、依存を入れられず spike/frontend-upgrade-all にも切り替えられなかった。openfisca-japan のコードは変えていな…"
+  previous_event_id: reg_d88f060a57b24dfa9a44efaa67abe44a

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-23T07:19:58Z"
   due_on: "2026-11-30"
+  block_reason: "executor reported incomplete: Chakra UI 3 への更新は依存を入れる段階で止めた。executor のサンドボックスでは npm・openfisca-japan での git・node -e が承認待ちで止まり、依存を入れられず spike/frontend-upgrade-all にも切り替えられなかった。openfisca-japan のコードは変えていな…"
   derived_from:
     - PJR-ERDK
   depends_on:
