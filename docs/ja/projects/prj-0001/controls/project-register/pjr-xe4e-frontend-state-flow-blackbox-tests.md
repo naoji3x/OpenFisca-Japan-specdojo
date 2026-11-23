@@ -45,6 +45,15 @@ specdojo:
 - 足したテストを、`openfisca-japan:tools/test_report/viewpoints.yaml` の観点のタグか規則（`bindings`）で分類し、`test_descriptions` に確かめていること・確かめていないことの説明を足す（手順は `openfisca-japan:docs/dev_note.md` の「テストを足すときに、テストのレポートの定義で直すこと」）。`python tools/test_report/report.py --write-test-note` で `docs/frontend_test_note.md` を作り直し、`make test-report` で未分類が 0 件のまま、`python -m pytest tools/test_report` が通る。Python を変えた場合は、リポジトリのルートで `make check-style` も通る。
 - 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。保護された設定（`dashboard/package.json`・`.github/workflows/**` など）は書き換えず、変更が要る場合は変更案を「5. 対応結果」と報告の `handoff` に書く。
 
+2 回目（2026-11-23、orchestrator の確かめで見つかったこと）:
+
+- `openfisca-japan:tools/test_report/source_index.mjs` が、`it.fails(…)` と、名前が変数を含むテンプレート文字列（例: `` `shows … in ${mode.name}` ``）のテストのタグを読めるようにする。今は読む関数の形に `fails` がなく、名前が文字列でない宣言を読み飛ばすため、`appFlow.browser.test.tsx` の 5 件がタグを書いても未分類になる。行で突き合わせる今の仕組みは変えない。
+- `openfisca-japan:tools/test_report/test_report.py` に、上の 2 つの書き方のタグが読まれることを確かめるテストを足す。`python -m pytest tools/test_report tools/make_docs` がすべて通る。
+- 結果と網羅率を `openfisca-japan:tools/test_report/README.md` の手順で取り直し、`make test-report` で未分類が 0 件になる。
+- `openfisca-japan:docs/test_note.md` のフロントエンドの件数を、今の数（単体 9 ファイル 1,100・コンポーネント 14 ファイル 143・E2E 4 ファイル 30、合わせて 1,273）とテストのない確認ケースの数に直し、要約の文の「起こりうること」に、結果から戻って答え直せないことを足す。`--write-test-note` で作り直しても差が出ない。
+- テストのファイル（`appFlow.browser.test.tsx`）とアプリのコードは変えない。見つけた 2 件の不具合は別の issue で扱う。
+- プロダクトのリポジトリでコマンドを流せない場合は、流せなかったコマンドを対応結果に書き、未完了と報告する。
+
 ## 4. 作業内容
 
 | No  | 作業                                       | 担当 | 状態 | メモ                                                                                                                                                                     |
