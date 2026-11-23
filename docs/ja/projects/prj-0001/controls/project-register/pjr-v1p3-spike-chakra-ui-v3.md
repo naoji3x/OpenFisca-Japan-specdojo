@@ -31,6 +31,8 @@ spike/frontend-upgrade-all で Chakra UI 3 に上げ、テストが通るかと�
 
 - 2026-11-23 の naoji の判断（案 A）：PR の merge を待たずに、使い捨ての spike/frontend-upgrade-all で依存の更新を最後まで通し、行けるかを早めに確かめる。PR の単位のブランチは、spike の結果を見てから作る。担当は DEV、期限は 2026-11-30
 
+- 2 回目の実行（2026-11-23、specdojo-orchestrator）：`spike/frontend-upgrade-all` は、1 回目の Chakra UI 3 への置き換え（`9b9f738`）と依存（`@chakra-ui/react` 3.38.0）を含む。2 回目はスマホ幅だけを直す。落ちているのは、`test:ui` の `uiCompatibility.browser.test.tsx` の「UI at 390 CSS pixels」の 1 件（中身の幅が 520.5px で、390px の幅からはみ出す）と、E2E の `mobile-chromium` の 3 件（「次へ」のボタンの上に別の `div` が重なってクリックを受け取り、時間切れになる）である。原因（幅の固定、`Container`・`Stack`・`Flex` の既定の違い、選択や入力の部品の幅、`Dialog` や `Portal` の重なりなど）を `dashboard/node_modules` の `@chakra-ui/react` v3 の型定義とレシピを読んで探し、直す。npm や vitest を流せなくても止まらず、原因の見立て・直したファイル・自信のないところを「5. 対応結果」の「2 回目」の節に書いて完了にする（1 回目の記録は消さない）。直せなければ、見立てを書いて完了にしてよい。
+
 ## 3. 完了条件
 
 - 前提は S2。`@chakra-ui/react` を 3 に上げ、使わなくなる依存（`framer-motion` など）があれば外す。部品の書き方の変わるところを、動きを保つ形で直す。
