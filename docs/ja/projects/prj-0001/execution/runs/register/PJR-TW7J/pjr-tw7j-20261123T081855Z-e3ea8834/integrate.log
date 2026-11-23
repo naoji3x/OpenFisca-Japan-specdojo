@@ -1,0 +1,36 @@
+=== 2026-11-23T08:38:34.398Z git commit task changes ===
+exit: 1
+--- stdout ---
+
+--- stderr ---
+[38;2;56;56;56m╭─────────────────────────────────────────╮[m
+[38;2;56;56;56m│[m 🥊 lefthook  v2.2.2   hook:  [1mpre-commit[m [38;2;56;56;56m│[m
+[38;2;56;56;56m╰─────────────────────────────────────────╯[m
+┃  markdownlint ❯ 
+docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md:70 error MD058/blanks-around-tables Tables should be surrounded by blank lines [Context: "| 未分類のテスト                   | ..."]
+
+exit status 1
+┃  prettier ❯ 
+docs/ja/projects/prj-0001/controls/project-register/pjr-tw7j-frontend-question-state-test-dedup.md 103ms (unchanged)
+docs/ja/projects/prj-0001/execution/runs/register/PJR-TW7J/pjr-tw7j-20261123T081855Z-e3ea8834/result.md 31ms (unchanged)
+
+┃  register-build ❯ 
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-index.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-status.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-derived-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-dependent-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/project-register/generated/pjr-epic-items.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/generated/pm-risk-register.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/generated/pm-issue-log.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/generated/pm-change-request-log.md
+Generated: /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-TW7J/project/docs/ja/projects/prj-0001/controls/generated/pm-decision-log.md
+
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 4.54 seconds)
+✔️ prettier (0.32 seconds)
+✔️ register-build (3.42 seconds)
+🥊 markdownlint (0.79 seconds)
+
+
