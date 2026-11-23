@@ -15,6 +15,7 @@ specdojo:
   due_on: "2026-11-30"
   derived_from:
     - PJR-4K59
+  commit_type: fix
 ---
 
 # PJR-R2PW テストのレポートの遷移の数に、状態の機械の道すじのテストの分が入らない

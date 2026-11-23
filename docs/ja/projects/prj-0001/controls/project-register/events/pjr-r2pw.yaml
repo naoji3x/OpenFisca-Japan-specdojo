@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-4K59"]'
+- v: 1
+  id: reg_9efc0abc1d8f4b6a8892c01643bd2f12
+  ts: "2026-11-23T06:59:45Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 上流の commit の type を、テストのレポートの道具の直しとして決める
+  changes:
+    - field: commit_type
+      from: "-"
+      to: fix
+  previous_event_id: reg_414ac02e82484b3aa96fbf5948a887ee
