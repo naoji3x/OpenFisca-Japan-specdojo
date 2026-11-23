@@ -86,3 +86,16 @@
       from: "checkpoint failed: Worktree preparation failed: specdojo build exited with 1 in /workspaces/openfisca-japan-workspace/OpenFisca-Japan-specdojo-worktrees/prj-0001-PJR-93NG/project. Generated docs are g…"
       to: "-"
   previous_event_id: reg_326dae528f5b4708bfcdc3d49fde5b67
+- v: 1
+  id: reg_942ed36d6162486a8537a45564f6c040
+  ts: "2026-11-23T01:44:25Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_89eccc5077154ec782fec32565b20b9e

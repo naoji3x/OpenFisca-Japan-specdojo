@@ -43,3 +43,19 @@ specdojo:
 ## 4. 進め方
 
 executor の evidence に基づき、アプリ内で `frontendHouseholdAtom` が書き込まれる箇所とそのタイミングを調べた。その結果、一覧が古くなる経路はないと判断し、`applicable.tsx` は変更しなかった。テストは、`it.fails` を残さず、実際の順序を検証する通常のテストに置き換えた。個票の更新は runner 管理の変更であり、`changed_files` には含めていない。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-93NG` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                           | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | ------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-93NG` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-applicable-refresh` | merged | not applicable | `99d7ee26c367283c9e578f8b814c676d3c1f73a2` | 2026-11-23T01:44:25.448Z |
+
+<!-- markdownlint-enable MD013 -->
