@@ -229,7 +229,7 @@ push の前に、exec のやり直しで同じになっていた commit のタ�
 
 上流の CI は、`tools/` の pytest を流さない。CI に足すか、`jsonschema` を足して形の検査を置き換えるか（区切り 6.6）、`redhat.vscode-yaml` を devcontainer の拡張に足すかは、区切り 6 の PR のレビューで相談する。
 
-上流の CI（PR #514、2026-11-23、最初の push の `62df2ad`）: build と見た目の比較（`visual` の job）は通った。バックエンドのテストは、`make check-style` の flake8 が、テストのレポートの道具の 4 件（FS003・E127・E231・C416）で止まった。区切り 5 までは Python を変えていなかったため、確かめの一覧に `make check-style` がなかった。naoji の判断で specdojo-orchestrator が直し（`3caf23f`、`style:`。動きは変えない）、「どの区切りでも行うこと」の 3 に足した。直したあとの CI の結果は、naoji の push のあとに書く。
+上流の CI（PR #514、2026-11-23、最初の push の `62df2ad`）: build と見た目の比較（`visual` の job）は通った。バックエンドのテストは、`make check-style` の flake8 が、テストのレポートの道具の 4 件（FS003・E127・E231・C416）で止まった。区切り 5 までは Python を変えていなかったため、確かめの一覧に `make check-style` がなかった。naoji の判断で specdojo-orchestrator が直し（`3caf23f`、`style:`。動きは変えない）、「どの区切りでも行うこと」の 3 に足した。直したあとの CI（`3caf23f`、2026-11-23）では、build（1 分 1 秒）・バックエンドのテスト（`make check-style`・`make test`・`make check-docs`、19 秒）・フロントエンドのテスト（3 分 15 秒）・見た目の比較（`visual` の job、2 分 44 秒）がすべて通った。PR の本文の確かめの一覧にも、3 つの make を足した。
 
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
