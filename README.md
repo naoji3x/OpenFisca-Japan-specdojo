@@ -89,7 +89,7 @@ openfisca-japan-workspace/
 
 区切り 5 は、#512 の merge の前の準備として、区切り 4 の先端（`9b26fb6`）を merge した（`1975f54`、2026-11-21、naoji の判断）。PJR-HHGF の直しも merge した（`bfd0aa4`）。#512 の merge のあと、`develop` を merge し直して（`55dae4f`）確かめた。PR は #513（2026-11-21 に提出・merge）。レビューで、網羅率の説明を `docs/dev_note.md` に移した（PJR-YWDR、`1736140`）。区切り 2.5 の 6 件の網羅率は、このブランチで測ってそれぞれの個票に書いた。
 
-区切り 6 は、#513 の merge のあと `develop` を merge し（`5adae63`）、区切り 2.5 のテストの分類（PJR-BPCC、`bcd50c0`）、テストで何を保証しているかのまとめ（PJR-DX50）、テストの一覧の CSV（PJR-SSBD、`04880fe`）、レポートのサマリー化と詳細の CSV（PJR-12HT、`7fc870b`）、定義の YAML のスキーマ（PJR-SYK3、`996db4a`）、テストの文書の改名と全体の入口（PJR-7WPD、`13f419f`）、テストを足すときに定義で直すことの手順（PJR-ZBG0、`62df2ad`）を積んだ（2026-11-22、naoji の判断で範囲を広げた）。runner が commit のタイトルに付けた `\_` は、push の前に naoji が直した。
+区切り 6 は、#513 の merge のあと `develop` を merge し（`5adae63`）、区切り 2.5 のテストの分類（PJR-BPCC、`bcd50c0`）、テストで何を保証しているかのまとめ（PJR-DX50）、テストの一覧の CSV（PJR-SSBD、`04880fe`）、レポートのサマリー化と詳細の CSV（PJR-12HT、`7fc870b`）、定義の YAML のスキーマ（PJR-SYK3、`996db4a`）、テストの文書の改名と全体の入口（PJR-7WPD、`13f419f`）、テストを足すときに定義で直すことの手順（PJR-ZBG0、`62df2ad`）を積んだ（2026-11-22、naoji の判断で範囲を広げた）。runner が commit のタイトルに付けた `\_` は、push の前に naoji が直した。PR は #514（2026-11-23 に提出）。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 
