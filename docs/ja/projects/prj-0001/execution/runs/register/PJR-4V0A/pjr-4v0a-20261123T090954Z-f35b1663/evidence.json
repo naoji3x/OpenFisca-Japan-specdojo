@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4V0A",
+  "run_id": "pjr-4v0a-20261123T090954Z-f35b1663",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-23T09:18:44.628Z",
+    "completed_at": "2026-11-23T09:23:28.183Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-4v0a.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/.storybook/preview.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/visual/docker.sh",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/eslint.config.mjs",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package-lock.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/package.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/calculate/calculate.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/errors/FormResponseError.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/question.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionFrame.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/result.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/resultShare.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/sharePresets.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/top/topPage.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/hooks/calculate.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/index.css",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/resultDetailsTestUtils.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionDefinition.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/testSetup.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/.storybook/preview.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/visual/docker.sh",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/eslint.config.mjs",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/testSetup.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 24,
+    "summary": ".../controls/project-register/events/pjr-4v0a.yaml |  22 +++-\n .../pjr-4v0a-spike-remaining-deps.md               | 113 ++++++++++++++++-----\n .../pjr-4v0a-20261123T090954Z-f35b1663/plan.md     |   6 ++\n 3 files changed, 110 insertions(+), 31 deletions(-)\n[openfisca-japan]\ndashboard/.storybook/preview.ts                    |     6 +-\n dashboard/e2e/visual/docker.sh                     |     6 +-\n dashboard/eslint.config.mjs                        |    13 +-\n dashboard/package-lock.json                        | 14569 ++++---------------\n dashboard/package.json                             |    20 +-\n dashboard/src/App.browser.test.tsx                 |    26 +-\n .../src/components/calculate/calculate.test.tsx    |     2 +-\n .../src/components/errors/FormResponseError.tsx    |     4 +-\n .../components/questions/question.browser.test.tsx |     4 +-\n .../questions/template/questionFrame.tsx           |     8 +-\n dashboard/src/components/result/result.tsx         |    16 +-\n .../components/result/resultShare.browser.test.tsx |    54 +-\n dashboard/src/components/result/shareLink.test.ts  |     2 +-\n dashboard/src/components/result/shareLink.ts       |     2 +-\n dashboard/src/components/result/sharePresets.ts    |    15 +-\n dashboard/src/components/top/topPage.tsx           |     4 +-\n dashboard/src/hooks/calculate.ts                   |     4 +-\n dashboard/src/index.css                            |    10 +-\n dashboard/src/mocks/resultDetailsTestUtils.tsx     |     4 +-\n dashboard/src/state.ts                             |     9 +-\n dashboard/src/state/questionDefinition.ts          |    29 +-\n dashboard/src/testSetup.ts                         |     2 +-\n 22 files changed, 3183 insertions(+), 11626 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "passed",
+      "summary": "Ticket uses Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json in the project repo has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "package.json has no such script and the executor changed no yaml file"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "Not applicable",
+      "reason": "Only a register ticket changed in the project repo; no catalog deliverable"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan:dashboard run lint",
+      "status": "requires_human",
+      "summary": "The executor sandbox blocks npm and node in openfisca-japan; the orchestrator runs lint and the other dashboard checks (build, test, test:ui, pretty:check, build-storybook, test:e2e)"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report (openfisca-japan root)",
+      "status": "requires_human",
+      "summary": "The executor sandbox blocks node and make in openfisca-japan; the orchestrator runs it"
+    },
+    {
+      "source": "executor",
+      "command": "bash e2e/visual/docker.sh compare (openfisca-japan:dashboard)",
+      "status": "requires_human",
+      "summary": "Needs Docker on the host; the orchestrator runs it"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4v0a-spike-remaining-deps.md",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/testSetup.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/testSetup.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/.storybook/preview.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/.storybook/preview.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/shareLink.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/src/components/result/shareLink.test.ts",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/src/components/result/shareLink.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/eslint.config.mjs",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/eslint.config.mjs",
+      "reason": ""
+    },
+    {
+      "target": "openfisca-japan:dashboard/e2e/visual/docker.sh",
+      "status": "changed",
+      "path": "openfisca-japan:dashboard/e2e/visual/docker.sh",
+      "reason": ""
+    }
+  ],
+  "final_message": "Fixed the errors the orchestrator found after the dependency upgrade in openfisca-japan dashboard: msw 3 option rename (testSetup.ts and .storybook/preview.ts), pako 3 import (shareLink.ts and shareLink.test.ts), eslint.config.mjs switched to @eslint-react/eslint-plugin recommended-typescript, and Playwright pins in e2e/visual/docker.sh set to 1.65.1. Ticket section 5 now records the version list, the TypeScript 7 result (reverted to 6.0.3), changed files, open questions, the CI proposal, the PR split and upstream questions; all work rows are done. The sandbox could not run npm, node or git in openfisca-japan, so product checks are left for the orchestrator.",
+  "completion_status": "complete",
+  "handoff": [
+    "Product checks have not run after these fixes. The executor sandbox does not allow npm, node or git in openfisca-japan. In `dashboard`, run `npm ci`, `npm run build`, `npm run test`, `npm run test:ui`, `npm run lint`, `npm run pretty:check`, `npm run build-storybook` and `npm run test:e2e`. At the repo root, run `make test-report` and `bash e2e/visual/docker.sh compare`. Add the results to section 5 of the ticket.",
+    "`npm run lint`: the new `@eslint-react` findings (count and type) are unknown. PJR-6KV3's try found `rules-of-hooks` 2 errors (plus `exhaustive-deps` 25, `set-state-in-effect` 22, `no-array-index-key` 17, 3 others). Fix the 2 errors once lint shows where they are; warnings are not fixed in the spike. Record the counts in the ticket.",
+    "Protected configuration proposal (not edited): in `.github/workflows/test_frontend.yml`, change line 46 `image: mcr.microsoft.com/playwright:v1.64.1-noble` to `v1.65.1-noble` and the version check `'1.64.1'` on line 59 to `'1.65.1'`, to match `dashboard/e2e/visual/docker.sh`. Without it, the CI version check fails.",
+    "_ASSUMPTION_: `.storybook/preview.ts` treats `frame.data` (typed `unknown`) as `{ request: Request }` and ignores non-HTTP frames. Confirm with Storybook tests that an unhandled `/calculate` still errors and other assets do not warn. Prettier 3.10 may format the edited product files (`preview.ts`, `eslint.config.mjs`) differently; if `pretty:check` fails, run `npm run pretty`.",
+    "`dashboard/e2e/visual/snapshots/source.json` stays at 1.64.1 (baseline capture environment). If `compare` shows differences caused by Playwright 1.65.1, decide whether to recapture with `bash e2e/visual/docker.sh capture`.",
+    "The previous versions of `@testing-library/jest-dom` and pako are not recorded (the executor could not read the old lock file with git). Fill them in from the `dashboard/package-lock.json` diff if needed.",
+    "TypeScript 7: reverted to 6.0.3 because TypeScript 7.0.2 has no JS API (`lib/typescript.js`), which breaks typescript-eslint (peer `typescript <6.1.0`) and `tools/test_report/source_index.mjs`. Recommendation: stay on 6 until typescript-eslint and the TypeScript JS API support 7, rather than keeping a `typescript6` alias. Upstream decision needed."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/executor.log",
+      "bytes": 8638,
+      "truncated": false
+    }
+  ]
+}

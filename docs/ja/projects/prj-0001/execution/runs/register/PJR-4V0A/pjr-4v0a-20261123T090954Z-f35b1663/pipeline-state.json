@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4V0A",
+  "run_id": "pjr-4v0a-20261123T090954Z-f35b1663",
+  "updated_at": "2026-11-23T09:23:42.434Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:18:44.628Z",
+      "completed_at": "2026-11-23T09:23:28.596Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:23:28.601Z",
+      "completed_at": "2026-11-23T09:23:42.133Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/result.md"
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-23T09:23:42.434Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "spike/frontend-upgrade-all"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-23T09:18:44.555Z",
+      "notes": [
+        "オーケストレーターが openfisca-japan の worktree（spike/frontend-upgrade-all の 10c0427 から）の dashboard で依存を上げた（package.json と package-lock.json は更新済み。再び編集しない）。(A) TypeScript 7.0.2 を試した結果：tsc・build・npm run test（1,100 件）・build-storybook は通ったが、TypeScript 7 のパッケージには JavaScript の API（lib/typescript.js）がなく tsc の起動だけを持つため、npm run lint（typescript-eslint 8.73.0 は peer が typescript <6.1.0）と make test-report（tools/test_report/source_index.mjs）が読み込みで止まった。そのため TypeScript は 6.0.3 に戻した。これを 5. 対応結果に記録すること。(B) 上げた版：npm update でマイナー（vite 8.3.8・vitest 5.1.1・storybook 10.6.8・@playwright/test と playwright 1.65.1・typescript-eslint 8.73.0・xstate 5.33.4 など）、メジャーは eslint 10.15.0・@eslint/js 10.0.1・@eslint-react/eslint-plugin 5.30.6（eslint-plugin-react は外した）・@testing-library/jest-dom 8.0.0・@types/node 26.6.6・jsdom 31.0.1・msw 3.0.7・pako 3.0.3・prettier 3.10.1。Playwright のブラウザーは入れた。prettier 3.10 で 14 ファイルの書き方が変わったので npm run pretty で整形した（pretty:check は通る）。(C) 直すこと（誤りの全文は openfisca-japan の tmp/spike-s4-tsc.log・tmp/spike-s4-lint.log・tmp/spike-s4-test.log）：(1) src/testSetup.ts(5,33) msw 3 で server.listen の onUnhandledRequest の指定の型が通らない。node_modules/msw の型定義を読んで合わせる。(2) src/components/result/shareLink.ts で pako 3 の読み込みが変わり deflate が undefined になり、shareLink.test.ts の 11 件が落ちる。node_modules/pako の package.json の exports と型を読み、named import などに直す。(3) eslint.config.mjs が eslint-plugin-react を読んで止まる。@eslint-react/eslint-plugin の flat config（node_modules の README と型）に置き換え、今の規則の意図（react-in-jsx-scope を切るなど）を保つ。新しく出る lint の指摘は、数と種類を書き、通すのに要るものだけを直す（規則を切るなら理由を書く）。(4) dashboard/e2e/visual/docker.sh の Playwright のイメージ（mcr.microsoft.com/playwright:v1.64.1-noble）と版の確かめ（1.64.1）を 1.65.1 にそろえる。CI の workflow にも同じ版の固定があれば、保護された設定なので書き換えず、案を handoff に書く。検査はオーケストレーターが流すので、流せなくても止まらず、直したファイル・自信のないところを 5. 対応結果に書いて完了にすること。*・_ を含む語はコードの書式にすること。"
+      ]
+    }
+  ]
+}
