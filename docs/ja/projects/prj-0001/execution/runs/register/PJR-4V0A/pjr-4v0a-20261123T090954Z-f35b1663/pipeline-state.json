@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-4V0A",
   "run_id": "pjr-4v0a-20261123T090954Z-f35b1663",
-  "updated_at": "2026-11-23T09:23:42.434Z",
+  "updated_at": "2026-11-23T09:23:56.321Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,12 +21,24 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4V0A/pjr-4v0a-20261123T090954Z-f35b1663/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-23T09:23:42.434Z",
-      "completed_at": null,
-      "artifact_ref": null
+      "completed_at": "2026-11-23T09:23:56.321Z",
+      "artifact_ref": null,
+      "repos": {
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "122158ce4290f6b7b068632dccc7ea6d5fc89308",
+          "merged_at": "2026-11-23T09:23:53.692Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-23T09:23:53.695Z"
+        }
+      }
     }
   },
   "artifacts": {

@@ -68,3 +68,19 @@ specdojo:
 ## 4. 進め方
 
 オーケストレーターが dashboard の依存を上げた後に出た誤りを、executor が (1) msw 3 の型、(2) pako 3 の読み込み、(3) ESLint の flat config、(4) Playwright の版の固定の順に直した。直した内容と TypeScript 7 の結果は個票の 5. 対応結果に記録した。保護された CI の設定は編集せず、案を `handoff` に書いた。検査は sandbox の制約で流せず、オーケストレーターに任せた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-4V0A` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch           | exec branch                    | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ---------------------------- | ------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-4V0A` | `openfisca-japan` | `spike/frontend-upgrade-all` | `feature/spike-remaining-deps` | merged | not applicable | `122158ce4290f6b7b068632dccc7ea6d5fc89308` | 2026-11-23T09:23:56.320Z |
+
+<!-- markdownlint-enable MD013 -->
