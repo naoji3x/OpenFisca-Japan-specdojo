@@ -37,3 +37,19 @@ specdojo:
 ## 4. 進め方
 
 executor の証拠にある変更（`README.md`）と検証結果だけを根拠に整理した。runner 管理の変更は、個票と PJR-1EB8 の更新として handoff に記した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-C259` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                 | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | ------------------------------------------- | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-C259` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/frontend-pr-checkpoint-6-5-record` | unchanged | not applicable | not applicable (no changes) | 2026-11-29T12:28:46.779Z |
+
+<!-- markdownlint-enable MD013 -->
