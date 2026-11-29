@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BHT7",
+  "run_id": "pjr-bht7-20261129T110453Z-6cb359f0",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T11:06:00.103Z",
+    "completed_at": "2026-11-29T11:10:55.934Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-bht7.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplates.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/template/questionTemplates.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../pjr-bht7-frontend-test-skill-trial.md          | 58 +++++++++++++++++++---\n .../pipeline-state.json                            | 10 ++--\n 2 files changed, 55 insertions(+), 13 deletions(-)\n[openfisca-japan]\n.../questions/template/questionTemplates.test.tsx  | 35 ++++++++++++++++++++++\n dashboard/src/state/questionState.test.ts          | 16 ++++++++++\n 2 files changed, 51 insertions(+)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check dashboard/src/components/questions/template/questionTemplates.test.tsx dashboard/src/state/questionState.test.ts",
+      "status": "passed",
+      "summary": "Ran from the project repository's prettier against the product files; both match Prettier style"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md",
+      "status": "passed",
+      "summary": "Formatted the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md",
+      "status": "passed",
+      "summary": "No warnings"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan/dashboard run test:unit",
+      "status": "requires_human",
+      "summary": "Sandbox blocked npm in the product repository. specdojo-orchestrator to run `npm run test` / `npm run test:ui` after integration"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix openfisca-japan/dashboard run lint",
+      "status": "requires_human",
+      "summary": "Sandbox blocked npm in the product repository. specdojo-orchestrator to run `npm run lint` / `npm run pretty:check` after integration"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "Sandbox blocked commands in the product repository. specdojo-orchestrator to run it after integration and check 0 unclassified and both cases 「テストあり」"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not present",
+      "reason": "The project repository's package.json has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "No catalog_path",
+      "reason": ".specdojo/specdojo.config.json does not set catalog_path"
+    }
+  ],
+  "final_message": "Following the frontend-test skill, added tests for the two cases on try/frontend-test-skill: 2 jsdom tests tagged input:invalid for the age input in questionTemplates.test.tsx, and 1 next-question test in questionState.test.ts with the full 住宅被害の状況 question name. Wrote the skill evaluation, what was taken from other sources, and the proposed skill edits into the ticket. The sandbox blocked npm and make in the product repository, so none of the new tests have run; dashboard tests, lint and make test-report are left for specdojo-orchestrator after integration.",
+  "completion_status": "complete",
+  "handoff": [
+    "Not yet confirmed (work rows 3 and 4): on try/frontend-test-skill after integration, run `npm run test`, `npm run test:ui`, `npm run lint`, `npm run pretty:check` in dashboard, then `make test-report` at the repository root. Check there are 0 unclassified tests and that `template:ageQuestionTemplate` × `input:invalid` and `question:住宅被害の状況（当てはまるもののうち最も上のものを選んでください）` × `transition:forward` show 「テストあり」 in cases.csv. Write the results into the ticket's 対応結果, then discard the branch. The executor sandbox blocked npm and make in the product repository.",
+    "Changed product files: openfisca-japan:dashboard/src/components/questions/template/questionTemplates.test.tsx (added 2 tests tagged input:invalid), openfisca-japan:dashboard/src/state/questionState.test.ts (added the next-question test for 中規模半壊). No change to app code, viewpoints.yaml, testReportTags.ts or skill files.",
+    "_ASSUMPTION_: `input:invalid` has no definition in the skill or README (only the description of the `input` viewpoint), and no test used it before. It was read as 'entering non-digit characters (letters, symbols, minus sign, units)'. Confirm with the user and adjust the tags if that reading is wrong.",
+    "Proposed skill edit 1 (protected file, apply only with user approval): in .agents/skills/frontend-test/SKILL.md, under the table in section 3, replace 「状態の機械のテストの質問名と E2E の project の端末は、`bindings` に書かなくても結びます。」 with: 「`src/state/questionState.test.ts` のテストは、名前を `\": \"` で区切った 2 番目の部分が質問名の全文と一致するときだけ、`bindings` に書かなくても `question:<質問名>` に結びます。省略するとエラーにならず「テストなし」に出ます。E2E の project の端末も、書かなくても結びます。」",
+    "Proposed skill edit 2: after step 1 of section 2, add 「条件の意味は `viewpoints.yaml` の観点の `description` にしかありません。迷ったら、既にその条件のタグを持つテストにそろえ、ないときは利用者に確かめます。」 Separately decide whether to add per-condition descriptions to viewpoints.yaml (this needs a schema change).",
+    "Proposed skill edit 3: in step 2 of section 2, add 「既にあるファイルでも、`bindings` が `name` の正規表現で対象を絞っているとき（`questionTemplates.test.tsx` の「年齢」「金額」など）は、テスト名にその語を入れます。」",
+    "Proposed skill edit 4: in step 1 of section 5, add 「状態の機械のテスト（`traceTestFiles` のファイル）を変えたときは、ファイルを絞らず `npm run test:unit` をすべて流してから `make test-report` を流します。絞ると `transitions.csv` が「判定不能」になります。」",
+    "Open choice: the existing test 'あなた(災害モード): 住宅被害の状況: 次の質問が「住宅再建方法」' is not linked to the question because its name uses the shortened question name. Renaming it to the full name, instead of adding a new test, is an option to decide when this is carried to feature/frontend-flow-tests."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BHT7/pjr-bht7-20261129T110453Z-6cb359f0/executor.log",
+      "bytes": 8814,
+      "truncated": false
+    }
+  ]
+}

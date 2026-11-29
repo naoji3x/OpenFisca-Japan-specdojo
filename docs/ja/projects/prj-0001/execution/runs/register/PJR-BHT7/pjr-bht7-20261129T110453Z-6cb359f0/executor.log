@@ -1,0 +1,39 @@
+I added the tests for both cases on `try/frontend-test-skill` and wrote the skill evaluation into the ticket. The sandbox blocked npm and make in the product repository, so none of the new tests have actually run. Whether they pass, and whether `cases.csv` shows both cases as "テストあり", is still to be confirmed after integration.
+
+**What I added**
+- **Age input invalid values** (`dashboard/src/components/questions/template/questionTemplates.test.tsx`): two jsdom tests tagged `input:invalid`. One checks that only digits are kept (`1a2`→12, `-5`→5, `３歳`→3). The other checks that `abc` stays unanswered.
+- **Housing damage question moving forward** (`dashboard/src/state/questionState.test.ts`): one test that chooses 中規模半壊 and checks the next question is 住宅再建方法. It needs no tag because the existing `classification_rules` match `次の質問が`.
+- I did not change the app code, `viewpoints.yaml`, `testReportTags.ts` or the skill files.
+
+**Why the housing case showed "no test"**
+- A test for this question already existed. Its name uses the shortened question name, so the report never linked it to the question.
+- `report.py` (`bindings_for`) only links a test when the second `": "`-separated part of its name is the full question name.
+- The skill says only that question names link without being listed in `bindings`. It never says the full name is required.
+
+**Skill evaluation**
+
+| Section | Verdict | Gap |
+| --- | --- | --- |
+| 1. Choosing the test type | Enough | — |
+| 2. Tags | Partly | It doesn't say what `input:invalid` covers. It doesn't say the test name needs the word 年齢 when a binding matches by name. |
+| 3. `viewpoints.yaml` keys | Partly | It doesn't say question names must be written in full. |
+| 5. What to run afterwards | Enough, with a caveat | It doesn't say that after changing a state-machine test you must run all unit tests, or `transitions.csv` shows "判定不能" (undetermined). |
+
+**Assumption to check**
+`input:invalid` isn't defined anywhere except the general description of the `input` viewpoint, and no test used it before. I read it as "entering non-digit characters (letters, symbols, minus sign, units)". If you meant something else, the test tags need changing.
+
+**Fixes to propose**
+The four proposed edits are in the ticket, each with its location in the skill and the text to add. They are protected files, so I didn't apply them; they need your approval. In short:
+1. State that question names in test names must be written in full.
+2. Point to where a condition's meaning lives.
+3. Mention that the test name needs the matching word when a binding matches by name.
+4. Say to run all unit tests after changing a state-machine test.
+
+**Checks**
+- Prettier on the two test files passed. I ran it from the project repository, not with `npm run pretty:check` in `dashboard`.
+- Prettier and markdownlint on the ticket passed.
+- Not run: `npm run test`, `npm run test:ui`, `npm run lint`, `npm run pretty:check` in `dashboard`, and `make test-report`. Rows 3 and 4 of the work table stay `open` for the orchestrator to run these and then discard the branch.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Following the frontend-test skill, added tests for the two cases on try/frontend-test-skill: 2 jsdom tests tagged input:invalid for the age input in questionTemplates.test.tsx, and 1 next-question test in questionState.test.ts with the full 住宅被害の状況 question name. Wrote the skill evaluation, what was taken from other sources, and the proposed skill edits into the ticket. The sandbox blocked npm and make in the product repository, so none of the new tests have run; dashboard tests, lint and make test-report are left for specdojo-orchestrator after integration.","handoff":["Not yet confirmed (work rows 3 and 4): on try/frontend-test-skill after integration, run `npm run test`, `npm run test:ui`, `npm run lint`, `npm run pretty:check` in dashboard, then `make test-report` at the repository root. Check there are 0 unclassified tests and that `template:ageQuestionTemplate` × `input:invalid` and `question:住宅被害の状況（当てはまるもののうち最も上のものを選んでください）` × `transition:forward` show 「テストあり」 in cases.csv. Write the results into the ticket's 対応結果, then discard the branch. The executor sandbox blocked npm and make in the product repository.","Changed product files: openfisca-japan:dashboard/src/components/questions/template/questionTemplates.test.tsx (added 2 tests tagged input:invalid), openfisca-japan:dashboard/src/state/questionState.test.ts (added the next-question test for 中規模半壊). No change to app code, viewpoints.yaml, testReportTags.ts or skill files.","_ASSUMPTION_: `input:invalid` has no definition in the skill or README (only the description of the `input` viewpoint), and no test used it before. It was read as 'entering non-digit characters (letters, symbols, minus sign, units)'. Confirm with the user and adjust the tags if that reading is wrong.","Proposed skill edit 1 (protected file, apply only with user approval): in .agents/skills/frontend-test/SKILL.md, under the table in section 3, replace 「状態の機械のテストの質問名と E2E の project の端末は、`bindings` に書かなくても結びます。」 with: 「`src/state/questionState.test.ts` のテストは、名前を `\": \"` で区切った 2 番目の部分が質問名の全文と一致するときだけ、`bindings` に書かなくても `question:<質問名>` に結びます。省略するとエラーにならず「テストなし」に出ます。E2E の project の端末も、書かなくても結びます。」","Proposed skill edit 2: after step 1 of section 2, add 「条件の意味は `viewpoints.yaml` の観点の `description` にしかありません。迷ったら、既にその条件のタグを持つテストにそろえ、ないときは利用者に確かめます。」 Separately decide whether to add per-condition descriptions to viewpoints.yaml (this needs a schema change).","Proposed skill edit 3: in step 2 of section 2, add 「既にあるファイルでも、`bindings` が `name` の正規表現で対象を絞っているとき（`questionTemplates.test.tsx` の「年齢」「金額」など）は、テスト名にその語を入れます。」","Proposed skill edit 4: in step 1 of section 5, add 「状態の機械のテスト（`traceTestFiles` のファイル）を変えたときは、ファイルを絞らず `npm run test:unit` をすべて流してから `make test-report` を流します。絞ると `transitions.csv` が「判定不能」になります。」","Open choice: the existing test 'あなた(災害モード): 住宅被害の状況: 次の質問が「住宅再建方法」' is not linked to the question because its name uses the shortened question name. Renaming it to the full name, instead of adding a new test, is an option to decide when this is carried to feature/frontend-flow-tests."],"validations":[{"command":"npx prettier --check dashboard/src/components/questions/template/questionTemplates.test.tsx dashboard/src/state/questionState.test.ts","status":"passed","summary":"Ran from the project repository's prettier against the product files; both match Prettier style"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md","status":"passed","summary":"Formatted the ticket"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-bht7-frontend-test-skill-trial.md","status":"passed","summary":"No warnings"},{"command":"npm --prefix openfisca-japan/dashboard run test:unit","status":"requires_human","summary":"Sandbox blocked npm in the product repository. specdojo-orchestrator to run `npm run test` / `npm run test:ui` after integration"},{"command":"npm --prefix openfisca-japan/dashboard run lint","status":"requires_human","summary":"Sandbox blocked npm in the product repository. specdojo-orchestrator to run `npm run lint` / `npm run pretty:check` after integration"},{"command":"make test-report","status":"requires_human","summary":"Sandbox blocked commands in the product repository. specdojo-orchestrator to run it after integration and check 0 unclassified and both cases 「テストあり」"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"Script not present","reason":"The project repository's package.json has no validate:history-links script"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"No catalog_path","reason":".specdojo/specdojo.config.json does not set catalog_path"}]}
+</specdojo_executor_evidence>
