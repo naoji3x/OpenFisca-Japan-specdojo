@@ -61,7 +61,7 @@ PJR-TW7J で消した 313 件の 1 件ずつに、それが見つけるはずの
 | 1   | 消したテストを戻し、1 件ずつの壊し方と流すスクリプトを作る | opus-executor         | done | スクリプトは executor が作り、戻したテストのファイルと壊し方の一覧は orchestrator が `prepare.mjs` で作った |
 | 2   | 統合のあとにスクリプトを流す                               | specdojo-orchestrator | done | orchestrator が 2026-11-29 に `prepare.mjs`・`run.mjs` を流した（1,398 件すべて `applied=true`）            |
 | 3   | 結果を分析して対応結果に書く                               | opus-executor         | done | 5 節に書いた                                                                                                |
-| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 利用者が結果を見たあと                                                                                      |
+| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 区切り 6.5 の PR が merge されるまで残す（naoji の判断）。捨てるのは merge のあと                           |
 
 ## 5. 対応結果
 
