@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a110ba526cd24acc9f138ef0a6c0eccf
+  ts: "2026-11-29T09:42:27Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者の依頼で起票し、オーケストレーターが設定する
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の記帳を sync の専用ブランチへ載せる
+    - field: description
+      from: ""
+      to: 0.10.0 の sync を有効にし、登録簿の記帳を project/prj-0001/sync/register へ、schedule の実行イベントを project/prj-0001/sync/exec-events へ載せ、develop へは branch-merge で一方向に取り込む
+    - field: input
+      from: ""
+      to: '["利用者が、オーケストレーターを実装者に指定した（2026-11-29）。","設定は `projects.prj-0001.sync` に `enabled: true` と `remote: origin` を書き、ブランチ名は既定（`project/prj-0001/sync/register`・`project/prj-0001/sync/exec-events`）を使う。","設定は `feature/prj-0001/register-sync` で書き、develop へ手元で merge する。","専用ブランチの作成（`register branch-push`）と、設定を含む develop の push は、push を伴うため利用者が行うか、0.10.0 の指示で再起動したオーケストレーターが行う。","直接の変更を止める hook（`register branch-guard`・`register branch-check`）は配布の雛形にないため、この項目では作らない。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: specdojo-orchestrator
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: commit_type
+      from: ""
+      to: chore
+    - field: commit_scope
+      from: ""
+      to: specdojo
