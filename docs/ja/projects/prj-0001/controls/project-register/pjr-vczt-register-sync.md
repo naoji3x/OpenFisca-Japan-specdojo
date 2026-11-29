@@ -38,12 +38,12 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                      | 担当                  | 状態 | メモ                           |
-| --- | --------------------------------------------------------- | --------------------- | ---- | ------------------------------ |
-| 1   | feature ブランチで `sync` を設定し、develop へ merge する | specdojo-orchestrator | open | -                              |
-| 2   | 設定を含む develop を push する                           | naoji                 | open | -                              |
-| 3   | `register branch-push` で専用ブランチを作る               | naoji                 | open | `--dry-run` で確かめてから流す |
-| 4   | 記帳 1 件と `register branch-merge` で動きを確かめる      | specdojo-orchestrator | open | -                              |
+| No  | 作業                                                      | 担当                  | 状態     | メモ                                                                |
+| --- | --------------------------------------------------------- | --------------------- | -------- | ------------------------------------------------------------------- |
+| 1   | feature ブランチで `sync` を設定し、develop へ merge する | specdojo-orchestrator | done     | `946a772`、merge は `126bcf3`                                       |
+| 2   | 設定を含む develop を push する                           | naoji                 | done     | origin の develop が `126bcf3`                                      |
+| 3   | `register branch-push` で専用ブランチを作る               | naoji                 | done     | 2 本とも `126bcf3` から作成。専用 worktree 2 つで `npm ci` を流した |
+| 4   | 記帳 1 件と `register branch-merge` で動きを確かめる      | specdojo-orchestrator | deferred | 1 件めの記帳が repos の相対パスの検査で止まった。sync を止めて待つ  |
 
 ## 5. 対応結果
 

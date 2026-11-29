@@ -41,3 +41,16 @@
     - field: commit_scope
       from: ""
       to: specdojo
+- v: 1
+  id: reg_c0fe3c441e04445a85e0b1c8a7cac542
+  ts: "2026-11-29T10:29:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync で止まったことと、止めて戻したことを記録する
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_a110ba526cd24acc9f138ef0a6c0eccf
