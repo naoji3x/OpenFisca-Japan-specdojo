@@ -84,6 +84,8 @@ questionState.test.ts の 546 件のうち、道すじのテスト（questionSta
 - skill：PJR-A06W はまだ open で、フロントエンドのテストを作る skill はない。質問を足す skill（`openfisca-japan:.agents/skills/add-question/SKILL.md`）のテストの手順も古いままだが、保護された場所で書き換えられないため、直す案を handoff に書いた。
 - 検査：`dashboard` で `npm run test`（787 件）・`npm run lint`・`npm run pretty:check`・`npm run build` が通った。`python -m pytest tools/test_report tools/make_docs` は 70 件が通った。アプリのコードは変えていない。上流のファイルに登録簿の ID やリンクは書いていない。
 
+- テストごとの確かめ（[[prj-0001:pjr-486z-question-state-dedup-mutation-check|PJR-486Z]]、2026-11-29）：消した 313 件の 1 件ずつに、それが見つけるはずの壊し方を作り、使い捨てのブランチ `try/question-state-dedup-check` で 1,398 件を当てて流した。311 件は本物の壊し方を作れ、その 624 行すべてを道すじのテスト（`questionState.model.test.ts`）が見つけた。保証の空きは 0 件。消したテストが名前より広く確かめていた点（next->back のテストが戻ったあとの答えも比べていた 156 件と、世帯員も比べていた 1 件）も、道すじのテストが見つけた。本物にできなかった 2 件（あなたの「業務によって病気やけがをしましたか？」「病気やけがによって連続3日以上休業していますか？」の「値が設定されている」）は、初めの値と同じ値を送って比べていたため、消したテストがもともと保存を確かめられていなかった。同じ壊し方は道すじのテストが見つける。結果の CSV とスクリプトは `openfisca-japan:tmp/dedup-check/`（git の管理外）にも写した。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-4k59-frontend-question-machine-model-tests|PJR-4K59]]（道すじのテストと、今の 546 件との遷移の比較）
