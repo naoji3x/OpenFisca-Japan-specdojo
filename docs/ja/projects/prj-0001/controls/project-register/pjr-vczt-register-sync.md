@@ -47,7 +47,14 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+作業 1〜3 は終わり、4 で止まったため defer にした。
+
+- 設定: `946a772`（merge `126bcf3`）で `sync.enabled: true` にした。origin の develop も `126bcf3`。
+- 専用ブランチ: `register branch-push` で `project/prj-0001/sync/register` と `project/prj-0001/sync/exec-events` を `126bcf3` から作り、専用 worktree 2 つで `npm ci` を流した。
+- 止まったこと: 最初の記帳（この個票の `register update --section 作業内容 --commit`）が、専用 worktree で読む設定の検査で止まった。`repos[0].path` の `../OpenFisca-Japan` が、専用 worktree（`.git/specdojo/sync/register/58dcb83dc5fcd08e/worktree`）から見て `.git/specdojo/sync/register/58dcb83dc5fcd08e/OpenFisca-Japan` を指し、存在しないため。記帳・commit・push は何も起きていない。
+- 戻したこと: 利用者の判断で `sync.enabled` を `false` にした（`11e3e5c`、merge `75b0d59`）。記帳は develop への直接の commit に戻った。キーは残しているため、直ったら `true` に戻すだけで再開できる。
+- 残したもの: origin の専用ブランチ 2 本と、専用 worktree 2 つ。
+- 再開の条件: specdojo で、専用 worktree から repos の相対パスを解決できるように直ること（利用者が specdojo 側へ起票）。
 
 ## 6. 関連ドキュメント
 

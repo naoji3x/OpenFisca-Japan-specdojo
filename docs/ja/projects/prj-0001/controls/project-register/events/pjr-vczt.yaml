@@ -54,3 +54,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_a110ba526cd24acc9f138ef0a6c0eccf
+- v: 1
+  id: reg_05959227e6284018b9488d47348b4cb6
+  ts: "2026-11-29T10:30:00Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync で止まったことと、止めて戻したことを記録する
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_c0fe3c441e04445a85e0b1c8a7cac542
