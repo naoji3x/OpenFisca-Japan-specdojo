@@ -92,3 +92,16 @@
       from: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
       to: "-"
   previous_event_id: reg_5a21411f139940449037d2a2205c7c77
+- v: 1
+  id: reg_66955d0e8dc04a2082675c0163d760fa
+  ts: "2026-11-29T11:51:48Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_297a01e7a64b44259ebf1f561b795dec

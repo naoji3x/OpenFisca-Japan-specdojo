@@ -54,3 +54,19 @@ specdojo:
 ## 4. 進め方
 
 1 段目で作った壊し方とスクリプトを orchestrator が流した結果（results.csv と summary.json）を読んだ。本物にならなかった 4 行は、コードと CSV を読んで原因を判断した。壊し方の問題ではなく、消したテストが初期値と同じ値を送って `toEqual` で比べていることが原因だった。その結果を、件数・空き 0 件・本物にならなかった理由・broad の内訳・CSV の場所として個票の対応結果に記録した。アプリのコードは変えていない。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-486Z` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch               | exec branch                                   | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | -------------------------------- | --------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-486Z` | `openfisca-japan` | `try/question-state-dedup-check` | `feature/question-state-dedup-mutation-check` | merged | not applicable | `ab8af0af4cf0a17fe6d23c90fe936fbc8907c491` | 2026-11-29T11:51:48.907Z |
+
+<!-- markdownlint-enable MD013 -->
