@@ -2,31 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-486Z",
   "run_id": "pjr-486z-20261129T111512Z-4966cf76",
-  "updated_at": "2026-11-29T11:27:47.624Z",
+  "updated_at": "2026-11-29T11:51:48.908Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-11-29T11:16:25.237Z",
-      "completed_at": "2026-11-29T11:27:47.624Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-486Z/pjr-486z-20261129T111512Z-4966cf76/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-11-29T11:15:15.194Z",
-      "completed_at": "2026-11-29T11:16:25.229Z",
-      "artifact_ref": null
+      "started_at": "2026-11-29T11:48:37.743Z",
+      "completed_at": "2026-11-29T11:51:25.340Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-486Z/pjr-486z-20261129T111512Z-4966cf76/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-29T11:51:25.344Z",
+      "completed_at": "2026-11-29T11:51:40.051Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-486Z/pjr-486z-20261129T111512Z-4966cf76/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T11:51:40.259Z",
+      "completed_at": "2026-11-29T11:51:48.908Z",
+      "artifact_ref": null,
+      "repos": {
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "ab8af0af4cf0a17fe6d23c90fe936fbc8907c491",
+          "merged_at": "2026-11-29T11:51:47.319Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-29T11:51:47.321Z"
+        }
+      }
     }
   },
   "artifacts": {
@@ -35,5 +47,13 @@
   },
   "integration_branches": {
     "openfisca-japan": "try/question-state-dedup-check"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T11:48:37.725Z",
+      "notes": [
+        "1 段目の続き（specdojo-orchestrator が 2026-11-29 に流した結果）。(1) 最初の試しで壊し方が 1 つも当たらなかった。原因は vitest 5 の fsModuleCache（既定で有効、node_modules/.vitest-cache）が、基準で変換した questionState.ts を使い回したこと。orchestrator が scripts/dedup-check/vitest.config.mts の test に fsModuleCache: false と理由のコメントを足した。この変更は残し、README の流し方にも理由を書く。(2) そのあと README の手順どおり prepare.mjs → prettier → run.mjs を流し、1,398 件すべてが applied=true で終わった。git diff --exit-code -- src は流す前も後も空。結果は scripts/dedup-check/results/（results.csv・summary.json・results.jsonl・baseline.json）にあり、summary は core:caught 624、core:not-genuine 4、broad:caught 157、broad:not-genuine 623、gap 0。基準は 3.9 秒、313 件すべて通った。(3) core:not-genuine の 4 行は「あなた: 業務によって病気やけがをしましたか？: 値が設定されている」と「あなた: 病気やけがによって連続3日以上休業していますか？: 値が設定されている」に対する save-drop と save-wrong-member（くわしく見積もり）。消したテストを読んで、なぜ答えを保存しない壊し方で失敗しないのか（テストがその値を確かめていないのか、壊し方の条件が当たっていないのか）を調べ、壊し方が悪ければ直す案を、テストが弱ければそのことを書く。npm・node は流せないので、コードと結果の CSV を読んで判断する。(4) 2 段目として、完了条件のとおり個票の対応結果に件数・空きの一覧（0 件）・本物にならなかった 4 行の理由・消したテストが名前より広く確かめていた点（broad:caught 157 の内訳）と結果の CSV の場所を書き、作業内容の 1 と 3 を done、2 を done（orchestrator が流した）にする。results/ も commit に含める。アプリのコード（dashboard/src）は変えない。"
+      ]
+    }
+  ]
 }

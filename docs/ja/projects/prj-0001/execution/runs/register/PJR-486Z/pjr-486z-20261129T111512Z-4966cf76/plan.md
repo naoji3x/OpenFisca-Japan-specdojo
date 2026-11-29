@@ -73,4 +73,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-29T11:48:37.725Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 1 段目の続き（specdojo-orchestrator が 2026-11-29 に流した結果）。(1) 最初の試しで壊し方が 1 つも当たらなかった。原因は vitest 5 の fsModuleCache（既定で有効、node_modules/.vitest-cache）が、基準で変換した questionState.ts を使い回したこと。orchestrator が scripts/dedup-check/vitest.config.mts の test に fsModuleCache: false と理由のコメントを足した。この変更は残し、README の流し方にも理由を書く。(2) そのあと README の手順どおり prepare.mjs → prettier → run.mjs を流し、1,398 件すべてが applied=true で終わった。git diff --exit-code -- src は流す前も後も空。結果は scripts/dedup-check/results/（results.csv・summary.json・results.jsonl・baseline.json）にあり、summary は core:caught 624、core:not-genuine 4、broad:caught 157、broad:not-genuine 623、gap 0。基準は 3.9 秒、313 件すべて通った。(3) core:not-genuine の 4 行は「あなた: 業務によって病気やけがをしましたか？: 値が設定されている」と「あなた: 病気やけがによって連続3日以上休業していますか？: 値が設定されている」に対する save-drop と save-wrong-member（くわしく見積もり）。消したテストを読んで、なぜ答えを保存しない壊し方で失敗しないのか（テストがその値を確かめていないのか、壊し方の条件が当たっていないのか）を調べ、壊し方が悪ければ直す案を、テストが弱ければそのことを書く。npm・node は流せないので、コードと結果の CSV を読んで判断する。(4) 2 段目として、完了条件のとおり個票の対応結果に件数・空きの一覧（0 件）・本物にならなかった 4 行の理由・消したテストが名前より広く確かめていた点（broad:caught 157 の内訳）と結果の CSV の場所を書き、作業内容の 1 と 3 を done、2 を done（orchestrator が流した）にする。results/ も commit に含める。アプリのコード（dashboard/src）は変えない。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
