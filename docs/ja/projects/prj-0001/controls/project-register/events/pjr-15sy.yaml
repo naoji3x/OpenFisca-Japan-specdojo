@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5fcfe78285cd40d1b3f5174f106dd2a9
+  ts: "2026-11-29T09:09:29Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者の依頼で起票し、オーケストレーターが実装する
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: specdojo を 0.10.0 に上げ、配られた設定ファイルを新しい版にそろえる
+    - field: description
+      from: ""
+      to: specdojo を 0.9.2 から 0.10.0 に上げ、agy の member など移行の注意に従って設定を直し、specdojo update で示された配布ファイルを、手で足した許可を残して新しい版にそろえる
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: specdojo-orchestrator
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: commit_type
+      from: ""
+      to: chore
+    - field: commit_scope
+      from: ""
+      to: specdojo
