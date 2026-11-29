@@ -107,6 +107,13 @@ specdojo:
 - `dashboard` の `npm run test`（792 件）・`npm run test:ui`（141 件が通り、`it.fails` 2 件が期待どおりに失敗）・`npm run lint`・`npm run pretty:check` が通った。
 - `python tools/test_report/report.py`（`make test-report` と同じ）で、テスト 965 件、未分類 0 件。`template:ageQuestionTemplate` × `input:invalid` は「テストあり」（4 件）、`question:住宅被害の状況（当てはまるもののうち最も上のものを選んでください）` × `transition:forward` は「テストあり」（1 件）になった。
 
+### 反映（2026-11-29、naoji の判断）
+
+- 直す案のうち 1〜3 と、4 を `tools/test_report/README.md` の手順（`trace.config.mjs` で unit を絞らずに流す）に合わせて直したものを、`feature/frontend-flow-tests` の `.agents/skills/frontend-test/SKILL.md` に反映した（`b86bf42`）。
+- 既にある行き先のテスト `あなた(災害モード): 住宅被害の状況: 次の質問が「住宅再建方法」` の名前を、質問名の全文にした（`2a4b105`）。この確認ケースは、このブランチで足したテストがなくても「テストあり」になる。
+- 反映のあとの `feature/frontend-flow-tests` で、`npm run test`（787 件）・`lint`・`pretty:check`、`trace.config.mjs` での unit と `make test-report`（未分類 0 件、遷移 273 / 330、判定不能 0、住宅被害の状況の `transition:forward` はテストあり）、`--write-test-note`（差なし）、`python -m pytest tools/test_report tools/make_docs`（70 件）が通った。
+- 使い捨てのブランチ `try/frontend-test-skill` は、naoji の判断で区切り 6.5 の PR が merge されるまで残す。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-a06w-frontend-test-skill|PJR-A06W フロントエンドのテストを作る skill を足し、テストの文書からリンクする]]（確かめた skill を作った項目）
