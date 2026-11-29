@@ -38,3 +38,16 @@
     - field: commit_scope
       from: ""
       to: specdojo
+- v: 1
+  id: reg_22911f3e18e147cc81907b049209e261
+  ts: "2026-11-29T09:16:47Z"
+  action: review
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: review
+  reason: 上げる作業と静的な確認を終えた。0.10.0 での exec run --register の確認が残るため review にする
+  changes:
+    - field: status
+      from: open
+      to: review
+  previous_event_id: reg_5fcfe78285cd40d1b3f5174f106dd2a9
