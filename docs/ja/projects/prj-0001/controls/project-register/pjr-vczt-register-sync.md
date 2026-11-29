@@ -7,10 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-11-29T09:42:25Z"
+  conclusion: specdojo 0.10.0 では sync の専用 worktree から repos の相対パスを解決できず記帳が止まるため、sync を止めて待つ。specdojo で直ったら enabled を true に戻して再開する
   commit_type: chore
   commit_scope: specdojo
 ---

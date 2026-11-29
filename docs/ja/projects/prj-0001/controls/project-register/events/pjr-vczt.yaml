@@ -67,3 +67,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_c0fe3c441e04445a85e0b1c8a7cac542
+- v: 1
+  id: reg_6bafa7f3d56e4048add3a04a2724b9d0
+  ts: "2026-11-29T10:30:11Z"
+  action: defer
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: deferred
+  reason: 利用者の判断で sync を止めた
+  changes:
+    - field: status
+      from: open
+      to: deferred
+    - field: conclusion
+      from: "-"
+      to: specdojo 0.10.0 では sync の専用 worktree から repos の相対パスを解決できず記帳が止まるため、sync を止めて待つ。specdojo で直ったら enabled を true に戻して再開する
+  previous_event_id: reg_05959227e6284018b9488d47348b4cb6
