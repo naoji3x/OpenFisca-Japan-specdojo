@@ -8,7 +8,7 @@
       "members_path": "030-project-management/pm-members.yaml",
       "project_register_path": "controls/project-register",
       "sync": {
-        "enabled": true,
+        "enabled": false,
         "remote": "origin"
       },
       "project_context": ["prj-overview"],
