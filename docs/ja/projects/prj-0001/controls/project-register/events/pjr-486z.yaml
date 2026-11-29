@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c63b1365c347406381e2917153934218
+  ts: "2026-11-29T11:14:57Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者の依頼で、削除の保証をテストごとに確かめるため起票する
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 消した XState のテストの保証が、残したテストで保たれているかを、テストごとに壊して確かめる
+    - field: description
+      from: ""
+      to: PJR-TW7J で消した 313 件の 1 件ずつに、それが見つけるはずの壊し方を作り、消したテストが失敗し、道すじのテストか残したテストも失敗するかを使い捨てのブランチで確かめ、保証の空きを一覧にする
+    - field: input
+      from: ""
+      to: "[\"[[prj-0001:pjr-tw7j-frontend-question-state-test-dedup|PJR-TW7J]] で、`dashboard/src/state/questionState.test.ts` から 313 件（「値が設定されている」157 件、「next->backで元の質問に戻る」154 件、「next->backで元の世帯員に戻る」2 件）を消した（`5e1f6a2`。消す前の内容は親の `33c827e` にある）。消してよい根拠は、テストのレポートの数（`viewpoints.yaml` の `bindings` で自分たちが結び付けたもの）と、状態の機械をわざと 2 か所壊したときに道すじのテスト（`questionState.model.test.ts`）が失敗したことだけで、消したテスト 1 件ずつの保証は確かめていない。\",\"利用者の判断（2026-11-29）: 変異テストの道具（Stryker）で機械的に壊す案ではなく、消したテスト 1 件ずつに、それが見つけるはずの壊し方を作って確かめる案で行う。\",\"1 件ずつの判定は次の 2 つの組で行う:\\n1. 壊し方が本物であること: その壊し方を当てると、対応する消したテスト（`33c827e` から戻したもの）が失敗する。失敗しない壊し方は、その消したテストの保証を表していないので作り直す。\\n2. 残したテストが見つけること: 同じ壊し方で、`questionState.model.test.ts` か、残した `questionState.test.ts` の 233 件のどれかが失敗する。\\n1 が失敗し 2 が失敗しない壊し方が、保証の空きである。\",\"消したテストが名前の性質より広く確かめていないか（たとえば `toEqual` で context の全体を比べていないか）も読み、広い分は壊し方を足して試す。\",\"場所は、プロダクトのリポジトリの使い捨てのブランチ `try/question-state-dedup-check`（`feature/frontend-flow-tests` の `8571dd2` から作った）。上流へも `feature/frontend-flow-tests` へも入れず、確かめたあとに捨てる。アプリのコード（`questionState.ts` など）は、壊し方を当てて流すたびに必ず元に戻し、壊した内容を commit しない。\",\"executor の sandbox は、プロダクトのリポジトリで npm・node・git を流せないことが多い。そのため、作業を 2 段に分ける。1 段目で executor が壊し方とそれを流すスクリプトを作り、specdojo-orchestrator が統合のあとにスクリプトを流す。2 段目は、orchestrator がその結果を `--resume --resume-from executor --resume-note` で渡し、executor が分析して書く。\",\"空きが見つかっても、この項目ではテストを戻したり足したりしない。どうするかは結果を見て利用者が決める。\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-TW7J"]'
+    - field: commit_type
+      from: ""
+      to: test
+    - field: commit_scope
+      from: ""
+      to: dashboard
