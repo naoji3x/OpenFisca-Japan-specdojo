@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e35016f6c63542e4bd534559400f793b
+  ts: "2026-11-29T11:04:27Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者の依頼で、skill の動きを PR の前に確かめるため起票する
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: フロントエンドのテストを作る skill を使って、テストを 2 件足せるかを確かめる
+    - field: description
+      from: ""
+      to: 区切り 6.5 の PR の前に、frontend-test の skill を読んだ agent が、テストのない確認ケース 2 つ（年齢の入力欄の正しくない値・住宅被害の状況の質問から次へ進む）を埋めるテストを足せるかを使い捨てのブランチで確かめ、skill の足りない点を記録する
+    - field: input
+      from: ""
+      to: "[\"区切り 6.5 の PR に入る skill（`.agents/skills/frontend-test/SKILL.md`。`.claude/commands/frontend-test.md` は symlink）は、書いてあるパス・script・make の target があること、symlink、markdownlint・prettier だけを確かめていて、skill を使ってテストを書けるかを確かめていない。利用者の判断で、PR の前に一度だけ確かめる（2026-11-29）。\",\"確かめるのは、プロダクトのリポジトリの使い捨てのブランチ `try/frontend-test-skill`（`feature/frontend-flow-tests` の `8571dd2` から作った）の上である。このブランチは上流へも `feature/frontend-flow-tests` へも入れず、確かめたあとに捨てる。\",\"試す作業は、`make test-report` の `cases.csv` で「テストなし（不足の候補）」になっている確認ケースから 2 つ選んだ（`8571dd2` の時点）:\\n1. `template:ageQuestionTemplate` × `input:invalid`（年齢の入力欄に正しくない値を入れたとき）\\n2. `question:住宅被害の状況（当てはまるもののうち最も上のものを選んでください）` × `transition:forward`（地震被災者支援のモードの「住宅被害の状況」の質問で、答えたあと次へ進むこと）\",\"skill の「質問を足すときのテスト」（`reachable`・`bindings`）の節は、新しい質問がないため、この項目では確かめない。\",\"skill のファイル（`.agents/skills/`・`.claude/`）は保護された設定である。直す点が見つかっても executor は直さず、案を個票の対応結果に書き、報告の `handoff` にも書く。反映は利用者の承認のもとで、別に行う。\",\"executor の sandbox では、プロダクトのリポジトリで npm・node・make を流せないことがある。流せなかった検査は、流せなかったと書く。統合のあとに specdojo-orchestrator が流して確かめる。\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-A06W"]'
+    - field: commit_type
+      from: ""
+      to: test
+    - field: commit_scope
+      from: ""
+      to: skills
