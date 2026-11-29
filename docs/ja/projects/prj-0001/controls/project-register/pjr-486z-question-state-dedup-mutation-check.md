@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T11:14:56Z"
   due_on: "2026-12-10"
-  block_reason: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
   derived_from:
     - PJR-TW7J
   commit_type: test
@@ -57,16 +56,45 @@ PJR-TW7J で消した 313 件の 1 件ずつに、それが見つけるはずの
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                                                                                               |
-| --- | ---------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 消したテストを戻し、1 件ずつの壊し方と流すスクリプトを作る | opus-executor         | open | スクリプトは作った。戻したテストのファイルと壊し方の一覧は、sandbox で git を流せず `33c827e` を読めないため、orchestrator が `prepare.mjs` で作る |
-| 2   | 統合のあとにスクリプトを流す                               | specdojo-orchestrator | open | `prepare.mjs` と `run.mjs` を流す（手順は README）。executor は npm・node・git を流せない                                                          |
-| 3   | 結果を分析して対応結果に書く                               | opus-executor         | open | 2 の結果が要る。`--resume --resume-from executor --resume-note` で結果を渡す                                                                       |
-| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 利用者が結果を見たあと                                                                                                                             |
+| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                                                        |
+| --- | ---------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| 1   | 消したテストを戻し、1 件ずつの壊し方と流すスクリプトを作る | opus-executor         | done | スクリプトは executor が作り、戻したテストのファイルと壊し方の一覧は orchestrator が `prepare.mjs` で作った |
+| 2   | 統合のあとにスクリプトを流す                               | specdojo-orchestrator | done | orchestrator が 2026-11-29 に `prepare.mjs`・`run.mjs` を流した（1,398 件すべて `applied=true`）            |
+| 3   | 結果を分析して対応結果に書く                               | opus-executor         | done | 5 節に書いた                                                                                                |
+| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 利用者が結果を見たあと                                                                                      |
 
 ## 5. 対応結果
 
-1 段目（executor、2026-11-29）。2 段目の分析は、スクリプトの結果を受けてから書く。
+### 5.1 結果（2 段目、2026-11-29）
+
+orchestrator が README の手順（`prepare.mjs` → prettier → `run.mjs`）で流した。壊し方 1,398 件（消したテストとの組で 1,408 行）すべてが `applied=true`。`git diff --exit-code -- src` は流す前も後も空。基準（壊さないとき）は 3.9 秒で、消したテスト 313 件・道すじのテスト・残したテストがすべて通った。
+
+- 結果の CSV: `openfisca-japan:dashboard/scripts/dedup-check/results/results.csv`（集計は同じ場所の `summary.json`、基準は `baseline.json`、1 件ずつの生の結果は `results.jsonl`）
+- 集計（`scope:verdict` ごとの行の数）: `core:caught` 624、`core:not-genuine` 4、`broad:caught` 157、`broad:not-genuine` 623、`gap` 0。
+
+**本物かどうか（313 件）**: 311 件は、core の壊し方がすべて本物だった（「値が設定されている」155 件、「元の質問に戻る」154 件、「元の世帯員に戻る」2 件）。本物にできなかったのは次の 2 件（4 行）。
+
+| 消したテスト                                                                | 壊し方                                           | 理由                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| あなた: 業務によって病気やけがをしましたか？: 値が設定されている            | `save-drop`・`save-wrong-member`（m0179・m0180） | テストが弱い。`questionState.ts` の初めの context で、この質問の あなた[0] は既に `{ type: 'MultipleSelection', selection: [] }` で、テストは同じ値を送って `toEqual` で比べる。保存しなくても値が変わらないため、どの「保存しない」壊し方でも失敗しない。壊し方の条件は当たっている（`applied=true`、同じ壊し方で道すじのテストは失敗した）ので、壊し方は直さない |
+| あなた: 病気やけがによって連続3日以上休業していますか？: 値が設定されている | `save-drop`・`save-wrong-member`（m0188・m0189） | 同上（初めの値も送る値も `selection: []`）                                                                                                                                                                                                                                                                                                                         |
+
+同じ質問でも 配偶者・子ども・親 は初めの配列が空のため、保存しないと `undefined` になって失敗し、本物だった。2 件は、消したテスト自体が名前の性質（値が保存される）を確かめられていなかったことになる。
+
+**残したテストが見つけたか**: 本物の core 624 行すべてを、道すじのテスト（`questionState.model.test.ts`）が見つけた（`model_failed=true`）。そのうち「値が設定されている」の 37 件 × 2 種類（74 行）は、残した `questionState.test.ts` も失敗した。ほかの 550 行は道すじのテストだけが見つけた。本物でなかった 4 行も、道すじのテストは失敗した。
+
+**保証の空き**: 0 件（`verdict` が `gap` の行はない）。
+
+**消したテストが名前より広く確かめていた点**（`broad:caught` 157 行）:
+
+- `back-clear-answer` 156 行（「元の質問に戻る」154 件・「元の世帯員に戻る」2 件のすべて）: 消した next->back のテストは、戻った質問の名前だけでなく、戻ったあとの答えも `toEqual` で比べていた。
+- `back-wrong-member` 1 行（m0775、配偶者: 以下のいずれかに当てはまりますか？: next->backで元の質問に戻る）: このテストだけが `currentMember` も比べていた。ほかの「元の質問に戻る」153 件は世帯員を比べず、見つけなかった。
+- 見つけなかった broad（`broad:not-genuine` 623 行）: `save-also-next-slot`・`save-touch-histories` 各 157 行、`back-keep-history` 156 行、`back-wrong-member` 153 行。消したテストは context の全体や履歴を比べておらず、名前より広い保証はこの 2 点（答え・1 件の世帯員）だけだった。
+- broad の 780 行すべてで、道すじのテストが失敗した。消したテストが広く確かめていた分も、確かめていなかった分も、道すじのテストが見つけている。
+
+この項目ではテストを戻したり足したりしていない。初めの値と同じ値を送る 2 件のような弱いテストを残したテストの側で直すかは、利用者が決める。
+
+### 5.2 1 段目（executor、2026-11-29）
 
 - 作ったもの（`openfisca-japan:dashboard/scripts/dedup-check/`）:
   - `mutations.mjs`: 壊し方 9 種類（下の表）、当てる場所、テストの性質ごとの割り当て、壊し方を当てる Vite のプラグイン。
@@ -91,8 +119,7 @@ PJR-TW7J で消した 313 件の 1 件ずつに、それが見つけるはずの
 
   core は名前の性質を壊すもので、消したテストが失敗しなければ本物でない。broad は、消したテストが名前より広く（context の全体・履歴・世帯員まで）確かめているかを見るもので、消したテストが失敗した分が広く確かめていた分になる。
 
-- 確かめていないこと: sandbox で node・npm・git・prettier を流せず、スクリプトは一度も流していない。`33c827e` の中身も読めていないため、消したテストの名前の形（`<続柄>(<モード>): <質問>: <性質>`）は残したテストの名前から推した。`prepare.mjs` が名前を読めないテストは、壊し方を割り当てずに一覧の最後に出す。
-- _TODO_: 2 段目で、本物だった件数・本物にできなかった件数（理由つき）、残したテストが見つけた件数・見つけなかった件数、見つけなかったものの一覧、消したテストが名前より広く確かめていた点、結果の CSV の場所を書く。次のアクションは、orchestrator が README の手順でスクリプトを流し、結果を `--resume-note` で渡すこと。
+- 流したときの直し: 最初の試しでは壊し方が 1 つも当たらなかった。vitest 5 の `fsModuleCache`（既定で有効）が、基準で変換した `questionState.ts` を使い回したためで、orchestrator が `vitest.config.mts` に `fsModuleCache: false` を足した。README の流し方にも理由を書いた。
 
 ## 6. 関連ドキュメント
 
