@@ -235,52 +235,6 @@ members:
     priority: 3
     persona: execution-reporter
     scheduler_strategy: fifo
-  - nickname: flash-executor
-    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
-    display_name: Antigravity Flash Executor
-    email: null
-    roles: []
-    type: agent
-    provider: antigravity
-    model: gemini-3.8-flash-high
-    mode: edit
-    stage_role: executor
-    capabilities:
-      - web_search
-    proficiency: normal
-    priority: 4
-    persona: task-executor
-    scheduler_strategy: critical-first
-  - nickname: flash-review-executor
-    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
-    display_name: Antigravity Flash Review Executor
-    email: null
-    roles: []
-    type: agent
-    provider: antigravity
-    model: gemini-3.8-flash-high
-    mode: review
-    stage_role: executor
-    capabilities:
-      - web_search
-    proficiency: normal
-    priority: 4
-    persona: multi-viewpoint-reviewer
-    scheduler_strategy: fifo
-  - nickname: flash-reporter
-    disabled: true # 0.9.2 から specdojo が agy（antigravity）を起動しないため。
-    display_name: Antigravity Flash Reporter
-    email: null
-    roles: []
-    type: agent
-    provider: antigravity
-    model: gemini-3.8-flash-high
-    stage_role: reporter
-    capabilities: []
-    proficiency: normal
-    priority: 4
-    persona: execution-reporter
-    scheduler_strategy: fifo
   - nickname: copilot-executor
     display_name: Copilot Executor
     email: null
