@@ -2,15 +2,15 @@
   "schema_version": 1,
   "task_id": "PJR-486Z",
   "run_id": "pjr-486z-20261129T111512Z-4966cf76",
-  "updated_at": "2026-11-29T11:15:15.194Z",
+  "updated_at": "2026-11-29T11:27:47.624Z",
   "stages": {
     "executor": {
-      "status": "pending",
+      "status": "blocked",
       "actor": "opus-executor",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-11-29T11:16:25.237Z",
+      "completed_at": "2026-11-29T11:27:47.624Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-486Z/pjr-486z-20261129T111512Z-4966cf76/evidence.json"
     },
     "reporter": {
       "status": "pending",
@@ -21,11 +21,11 @@
       "artifact_ref": null
     },
     "prepare": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T11:15:15.194Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T11:16:25.229Z",
       "artifact_ref": null
     }
   },

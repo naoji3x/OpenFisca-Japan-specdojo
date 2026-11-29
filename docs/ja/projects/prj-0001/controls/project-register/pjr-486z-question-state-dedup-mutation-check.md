@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T11:14:56Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
   derived_from:
     - PJR-TW7J
   commit_type: test
@@ -56,17 +57,44 @@ PJR-TW7J で消した 313 件の 1 件ずつに、それが見つけるはずの
 
 ## 4. 作業内容
 
-| No  | 作業                                                       | 担当                  | 状態 | メモ                                                         |
-| --- | ---------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------ |
-| 1   | 消したテストを戻し、1 件ずつの壊し方と流すスクリプトを作る | opus-executor         | open | -                                                            |
-| 2   | 統合のあとにスクリプトを流す                               | specdojo-orchestrator | open | -                                                            |
-| 3   | 結果を分析して対応結果に書く                               | opus-executor         | open | `--resume --resume-from executor --resume-note` で結果を渡す |
-| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 利用者が結果を見たあと                                       |
+| No  | 作業                                                       | 担当                  | 状態 | メモ                                                                                                                                               |
+| --- | ---------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 消したテストを戻し、1 件ずつの壊し方と流すスクリプトを作る | opus-executor         | open | スクリプトは作った。戻したテストのファイルと壊し方の一覧は、sandbox で git を流せず `33c827e` を読めないため、orchestrator が `prepare.mjs` で作る |
+| 2   | 統合のあとにスクリプトを流す                               | specdojo-orchestrator | open | `prepare.mjs` と `run.mjs` を流す（手順は README）。executor は npm・node・git を流せない                                                          |
+| 3   | 結果を分析して対応結果に書く                               | opus-executor         | open | 2 の結果が要る。`--resume --resume-from executor --resume-note` で結果を渡す                                                                       |
+| 4   | 使い捨てのブランチを捨てる                                 | specdojo-orchestrator | open | 利用者が結果を見たあと                                                                                                                             |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+1 段目（executor、2026-11-29）。2 段目の分析は、スクリプトの結果を受けてから書く。
+
+- 作ったもの（`openfisca-japan:dashboard/scripts/dedup-check/`）:
+  - `mutations.mjs`: 壊し方 9 種類（下の表）、当てる場所、テストの性質ごとの割り当て、壊し方を当てる Vite のプラグイン。
+  - `vitest.config.mts`: 消したテスト・`questionState.model.test.ts`・残した `questionState.test.ts` の 3 つだけを流す設定。
+  - `prepare.mjs`: `git show 33c827e:…/questionState.test.ts` と今のファイルを TypeScript の構文木で読み、名前の差で消したテストを決める。件数が 157・154・2 と合わなければ止まる。消したテストを `questionState.deleted.test.ts` に戻し（補助の関数は `33c827e` のまま、相対の import は付け替える）、名前から質問・続柄・モードを読む。壊し方の一覧を `mutations.csv`・`mutations.json`（消したテストと壊し方の組ごとに 1 行）に、`expect` の文と広さの手がかりを `deleted-tests.json` に書く。
+  - `run.mjs`: 壊さずに 1 回流し（基準）、壊し方を 1 つずつ当てて 3 つのファイルを流す。結果は `results/results.csv`（壊し方と消したテストの組ごとに 1 行。`verdict` は `caught`・`gap`・`not-genuine` など）と `summary.json` に書く。並べて流せ、止まっても続きから流せる。流す前・後・止まったときに `git diff --exit-code -- src` を流す。
+  - `README.md`: 流し方と、かかる時間の見込み（壊し方は約 1,400 件。1 回 10〜30 秒なら 4 並びで 1〜3 時間）。
+- 壊し方の当て方: 個票の想定ではファイルを書き換えて戻すが、vitest が `questionState.ts` を読み込むときにプラグインで当てる形にした。ファイルは書き換えないため、止まっても元に戻す手順が要らず、並べて流せる。当てる場所の文字列が決まった数だけ見つからないときは当てずに止め、当たったかは 1 回ごとに印のファイルで確かめる（当たらなければ `not-applied`）。当てる場所 8 か所の数は `grep -cF` で今のコードと合うことを確かめた。
+- 壊し方（どれも、消したテストの質問・続柄・モードがそろったときだけ働く）:
+
+  | 種類                   | 中身                                            | 値が設定されている | 元の質問に戻る | 元の世帯員に戻る |
+  | ---------------------- | ----------------------------------------------- | ------------------ | -------------- | ---------------- |
+  | `save-drop`            | 答えた値を保存しない                            | core               | -              | -                |
+  | `save-wrong-member`    | 同じ続柄の次の番号の世帯員の欄に保存する        | core               | -              | -                |
+  | `save-also-next-slot`  | 今の世帯員に保存し、次の番号の欄にも書く        | broad              | -              | -                |
+  | `save-touch-histories` | 答えたときに履歴にこの質問を余分に足す          | broad              | -              | -                |
+  | `back-disabled`        | 戻り先がこの質問のとき back を受け付けない      | -                  | core           | core             |
+  | `back-skip-history`    | next でこの質問を履歴に積まない                 | -                  | core           | core             |
+  | `back-wrong-member`    | next で履歴に積む世帯員を取り違える             | -                  | broad          | core             |
+  | `back-keep-history`    | back で戻るとき履歴からこの質問を消さない       | -                  | broad          | broad            |
+  | `back-clear-answer`    | back で戻るとき今の世帯員のこの質問の答えを消す | -                  | broad          | broad            |
+
+  core は名前の性質を壊すもので、消したテストが失敗しなければ本物でない。broad は、消したテストが名前より広く（context の全体・履歴・世帯員まで）確かめているかを見るもので、消したテストが失敗した分が広く確かめていた分になる。
+
+- 確かめていないこと: sandbox で node・npm・git・prettier を流せず、スクリプトは一度も流していない。`33c827e` の中身も読めていないため、消したテストの名前の形（`<続柄>(<モード>): <質問>: <性質>`）は残したテストの名前から推した。`prepare.mjs` が名前を読めないテストは、壊し方を割り当てずに一覧の最後に出す。
+- _TODO_: 2 段目で、本物だった件数・本物にできなかった件数（理由つき）、残したテストが見つけた件数・見つけなかった件数、見つけなかったものの一覧、消したテストが名前より広く確かめていた点、結果の CSV の場所を書く。次のアクションは、orchestrator が README の手順でスクリプトを流し、結果を `--resume-note` で渡すこと。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 由来: [[prj-0001:pjr-tw7j-frontend-question-state-test-dedup|PJR-TW7J]]（313 件を消した）
+- 関連: [[prj-0001:pjr-4k59-frontend-question-machine-model-tests|PJR-4K59]]（道すじのテスト）

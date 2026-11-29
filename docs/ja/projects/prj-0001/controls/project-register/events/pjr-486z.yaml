@@ -60,3 +60,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_c63b1365c347406381e2917153934218
+- v: 1
+  id: reg_5a21411f139940449037d2a2205c7c77
+  ts: "2026-11-29T11:27:48Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
+  previous_event_id: reg_a01d4fdb134d4520b5df9c9287df8433
