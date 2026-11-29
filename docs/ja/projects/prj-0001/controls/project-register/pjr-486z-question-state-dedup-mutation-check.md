@@ -121,6 +121,12 @@ orchestrator が README の手順（`prepare.mjs` → prettier → `run.mjs`）�
 
 - 流したときの直し: 最初の試しでは壊し方が 1 つも当たらなかった。vitest 5 の `fsModuleCache`（既定で有効）が、基準で変換した `questionState.ts` を使い回したためで、orchestrator が `vitest.config.mts` に `fsModuleCache: false` を足した。README の流し方にも理由を書いた。
 
+### 結果の扱い（2026-11-29、naoji の判断）
+
+- 結果を [[prj-0001:pjr-tw7j-frontend-question-state-test-dedup|PJR-TW7J]] の対応結果に足し、区切り 6.5 の PR の本文にも書く。スクリプトと結果はこのブランチにだけ置き、PR には入れない。
+- 結果の CSV とスクリプトを `openfisca-japan:tmp/dedup-check/`（git の管理外）に写した。
+- 使い捨てのブランチ `try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残す。
+
 ## 6. 関連ドキュメント
 
 - 由来: [[prj-0001:pjr-tw7j-frontend-question-state-test-dedup|PJR-TW7J]]（313 件を消した）
