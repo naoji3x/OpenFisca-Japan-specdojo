@@ -46,3 +46,19 @@ specdojo:
 ## 4. 進め方
 
 skill の手順に従い、`cases.csv` で「テストなし」だった 2 ケースに対応するテストを、既存のテストファイルへ足しました。検査は、実行できた prettier と markdownlint だけを通しました。npm と make が必要な検査は、sandbox の制約で `requires_human` のまま残しています。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-BHT7` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch        | exec branch                         | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------- | ----------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-BHT7` | `openfisca-japan` | `try/frontend-test-skill` | `feature/frontend-test-skill-trial` | merged | not applicable | `d7c0aa28aa9901103f361adb59b5413fdbdfa416` | 2026-11-29T11:11:13.367Z |
+
+<!-- markdownlint-enable MD013 -->
