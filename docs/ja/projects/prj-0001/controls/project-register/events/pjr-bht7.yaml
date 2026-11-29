@@ -125,3 +125,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_f03f8a5421834344a49a6a4586ac5d3f
+- v: 1
+  id: reg_f04971745a6544f5aa3dbe099b60f76f
+  ts: "2026-11-29T12:01:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分・個票・検査の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: skill を読んだ agent が 2 つの確認ケースを埋めるテストを足せ、検査も通った。迷った 4 点を skill に書き足し（b86bf42）、省略した名前のテストを質問名の全文に直した（2a4b105）
+  previous_event_id: reg_6ca274a7c60c416faf5759f41db132a7

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bht7-frontend-test-skill-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T11:04:26Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T12:01:40Z"
+  conclusion: skill を読んだ agent が 2 つの確認ケースを埋めるテストを足せ、検査も通った。迷った 4 点を skill に書き足し（b86bf42）、省略した名前のテストを質問名の全文に直した（2a4b105）
   derived_from:
     - PJR-A06W
   commit_type: test
