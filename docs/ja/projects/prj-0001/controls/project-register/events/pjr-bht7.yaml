@@ -112,3 +112,16 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_eed8639da6ce40e19eb6a03d688f20fc
+- v: 1
+  id: reg_6ca274a7c60c416faf5759f41db132a7
+  ts: "2026-11-29T12:00:50Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 使い捨てのブランチを PR の merge まで残すことを記録する
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_f03f8a5421834344a49a6a4586ac5d3f

@@ -55,7 +55,7 @@ specdojo:
 | 1   | skill を読み、2 つの確認ケースのテストを足す | opus-executor         | done | 年齢の jsdom のテスト 2 件、状態の機械の行き先のテスト 1 件を足した                                       |
 | 2   | skill の評価と直す案を対応結果に書く         | opus-executor         | done | 対応結果の「skill の評価」「直す案」                                                                      |
 | 3   | 統合のあとに検査を流し、結果を書く           | specdojo-orchestrator | done | 統合のあとに orchestrator が流し、すべて通った（対応結果の「検査（specdojo-orchestrator、統合のあと）」） |
-| 4   | 使い捨てのブランチを捨てる                   | specdojo-orchestrator | open | 3 の結果を書いたあとに orchestrator が行う                                                                |
+| 4   | 使い捨てのブランチを捨てる                   | specdojo-orchestrator | open | 区切り 6.5 の PR が merge されるまで残す（naoji の判断）。捨てるのは merge のあと                         |
 
 ## 5. 対応結果
 
