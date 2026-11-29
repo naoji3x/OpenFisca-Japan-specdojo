@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3d33d9edba6b43b4958d3e5637378f4c
+  ts: "2026-11-29T09:03:25Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: skill の検査を後回しにし、忘れないように起票する（利用者の判断）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: skill の形と参照を確かめる検査を足す
+    - field: description
+      from: ""
+      to: 7 つの skill について、frontmatter と、本文が指すパス・npm script・文書の見出しがあるかを確かめる pytest を足す。動きの評価をどうするかは上流に相談する。4-14 の更新の前に入れる
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-A06W"]'
+    - field: commit_type
+      from: ""
+      to: test
+    - field: commit_scope
+      from: ""
+      to: skills
