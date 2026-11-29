@@ -64,3 +64,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_22911f3e18e147cc81907b049209e261
+- v: 1
+  id: reg_1e7d5805f61244029da7537a4e135582
+  ts: "2026-11-29T12:01:50Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分・個票・検査の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: specdojo を 0.10.0 に上げ、配布ファイルを新しい版にそろえ、0.10.0 の exec run が 3 回とも期待どおりに動くことを確かめた
+  previous_event_id: reg_47b55c13674d4cc5834fab503c079651

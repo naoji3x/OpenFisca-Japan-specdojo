@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-15sy-specdojo-0-10-0-update
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-11-29T09:09:27Z"
+  completed_at: "2026-11-29T12:01:50Z"
+  conclusion: specdojo を 0.10.0 に上げ、配布ファイルを新しい版にそろえ、0.10.0 の exec run が 3 回とも期待どおりに動くことを確かめた
   commit_type: chore
   commit_scope: specdojo
 ---
