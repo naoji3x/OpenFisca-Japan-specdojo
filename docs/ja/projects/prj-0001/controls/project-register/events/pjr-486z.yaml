@@ -131,3 +131,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_4f9b111a491c4711a88831c899435a7a
+- v: 1
+  id: reg_ba3cdacdcb53466487bd807bfeb83a9b
+  ts: "2026-11-29T12:01:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分・個票・検査の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 消した 313 件に壊し方 1,398 件を当て、本物の 624 行すべてを道すじのテストが見つけた（空き 0 件）。2 件は消したテストがもともと保存を確かめられていなかった
+  previous_event_id: reg_137094996fda4fa4ae38238d7c56579a

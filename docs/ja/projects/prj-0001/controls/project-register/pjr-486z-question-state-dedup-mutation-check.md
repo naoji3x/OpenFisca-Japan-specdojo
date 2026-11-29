@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-486z-question-state-dedup-mutation-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T11:14:56Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T12:01:45Z"
+  conclusion: 消した 313 件に壊し方 1,398 件を当て、本物の 624 行すべてを道すじのテストが見つけた（空き 0 件）。2 件は消したテストがもともと保存を確かめられていなかった
   derived_from:
     - PJR-TW7J
   commit_type: test
