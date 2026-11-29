@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T11:14:56Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: Stage 1 scripts written but never run: mutations.mjs (9 mutation kinds, applied at load time by a Vite plugin), vitest.config.mts, prepare.mjs, run.mjs and README.md in o…"
   derived_from:
     - PJR-TW7J
   commit_type: test
