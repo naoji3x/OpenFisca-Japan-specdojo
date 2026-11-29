@@ -100,6 +100,13 @@ specdojo:
 - 流せた: 変えた 2 つのファイルに `npx prettier --check`（プロジェクトのリポジトリの prettier）。通った。
 - 流せなかった: `dashboard` の `npm run test`・`npm run test:ui`・`npm run lint`・`npm run pretty:check`、`make test-report`。executor の sandbox がプロダクトのリポジトリでの npm・make を止めた。作業内容の 3 で、統合のあとに specdojo-orchestrator が流して、ここに結果を書く。見込み: `cases.csv` で 2 つの確認ケースが「テストあり」、未分類 0 件。
 
+### 検査（specdojo-orchestrator、統合のあと）
+
+`try/frontend-test-skill` の `d7c0aa2` を使い捨ての worktree に出して流した（2026-11-29）。
+
+- `dashboard` の `npm run test`（792 件）・`npm run test:ui`（141 件が通り、`it.fails` 2 件が期待どおりに失敗）・`npm run lint`・`npm run pretty:check` が通った。
+- `python tools/test_report/report.py`（`make test-report` と同じ）で、テスト 965 件、未分類 0 件。`template:ageQuestionTemplate` × `input:invalid` は「テストあり」（4 件）、`question:住宅被害の状況（当てはまるもののうち最も上のものを選んでください）` × `transition:forward` は「テストあり」（1 件）になった。
+
 ## 6. 関連ドキュメント
 
 - 根拠: [[prj-0001:pjr-a06w-frontend-test-skill|PJR-A06W フロントエンドのテストを作る skill を足し、テストの文書からリンクする]]（確かめた skill を作った項目）

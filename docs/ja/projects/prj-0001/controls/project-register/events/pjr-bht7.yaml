@@ -86,3 +86,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_2a49f283f38d474687cd785fde5f1903
+- v: 1
+  id: reg_eed8639da6ce40e19eb6a03d688f20fc
+  ts: "2026-11-29T11:14:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 統合のあとの検査の結果を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_52fc261edf994f32a53c8c0f0b22515d
