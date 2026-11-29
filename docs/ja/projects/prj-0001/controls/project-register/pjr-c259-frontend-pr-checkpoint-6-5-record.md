@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c259-frontend-pr-checkpoint-6-5-record
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: PO
   registered_at: "2026-11-29T12:24:54Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T12:30:06Z"
+  conclusion: PJR-1EB8 に区切り 6.5 の節（9 項目・確かめの表・ハッシュの対応・PR は未提出）を足し、README の区切りの表と段落に 6.5（最後の commit 2a4b105、feature/frontend-flow-tests）を足した
   derived_from:
     - PJR-1EB8
   commit_type: docs

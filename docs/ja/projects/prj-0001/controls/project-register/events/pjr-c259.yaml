@@ -73,3 +73,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_f2e3e31e6d0d43be9d1c29d46e4d8b90
+- v: 1
+  id: reg_a5742f92d0dc41cd8371c6aaaa3bfcc0
+  ts: "2026-11-29T12:30:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分を入力の事実と照らし、追加だけでほかの節を変えていないことと markdownlint を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: PJR-1EB8 に区切り 6.5 の節（9 項目・確かめの表・ハッシュの対応・PR は未提出）を足し、README の区切りの表と段落に 6.5（最後の commit 2a4b105、feature/frontend-flow-tests）を足した
+  previous_event_id: reg_628f7f1f22944ef2a191158980725b0c
