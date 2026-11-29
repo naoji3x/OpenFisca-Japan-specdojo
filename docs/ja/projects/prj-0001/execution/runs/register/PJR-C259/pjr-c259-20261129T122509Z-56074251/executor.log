@@ -1,0 +1,18 @@
+PJR-1EB8 に区切り 6.5 の節を足し、README の区切りの表と段落に 6.5 を足しました。変えた Markdown 3 つは prettier と markdownlint を通りました。プロダクトのリポジトリは変えていません。
+
+- **PJR-1EB8 の個票**: 区切り 6 の節の後、「区切り 3 以降の計画」の前に `### 区切り 6.5: 質問の流れと通しを固める（PR は未提出、`feature/frontend-flow-tests` の `2a4b105`）` を足しました。中身は次のとおりで、区切り 6 の節と同じ書き方にし、入力にある事実だけを使っています。
+  - 「変わること」: 9 項目へのリンクと commit。PJR-486Z は、commit が使い捨てのブランチ `try/question-state-dedup-check` の `ab8af0a` にあり、このブランチには入らないことも書きました。
+  - 区切り 6 と同じ列（変わりうること・確かめ方・結果）の確かめの表。
+  - `e3ea901` のタイトルの書き直しと、ハッシュの前と後の対応表（8 行）。
+  - PR がまだ出ていないこと、本文の下書きの場所、使い捨てのブランチ 2 本を PR の merge まで残すこと（naoji の判断）。
+- **アプリのコード**: 節には「アプリのコードは変えない」と書きました。各項目の個票の結論が根拠です。PJR-93NG は直さないと判断し、C80M・XE4E・4K59・R2PW・TW7J の個票にはアプリのコードを変えない・変えていないとあります。A06W・BHT7 で変えたのは skill・文書・テストの名前です。プロダクトのリポジトリで差分を見て確かめることはしていません（コマンドの許可が下りなかったため）。
+- **`README.md`**: 表の区切り 6 の行の後に 6.5 の行を足しました（PR に入る項目 `PJR-93NG・C80M・XE4E・4K59・R2PW・TW7J・A06W・BHT7`、最後の commit `2a4b105`、ブランチ `feature/frontend-flow-tests`）。1 列目は区切り 2.5 の行に合わせて「8 件の close の後」としました。区切り 6 の段落の後には、取り込んだ merge、積んだ項目と commit、タイトルの書き直し、PR が未提出であることを書いた段落を足しました。
+- **PJR-C259 の個票**: 作業内容の 2 行を `done` にし、対応結果と関連ドキュメントを書きました。
+
+`git diff` には `events/pjr-c259.yaml` と `pipeline-state.json` の変更も出ていますが、これは runner が書いたもので、私は触っていません。
+
+残っている作業は、区切り 6.5 の PR を出したあとに、表と節へ PR の番号と提出日を足すことです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-1EB8 に区切り 6.5 の節（変わること・確かめの表・ハッシュの対応・未提出・使い捨てのブランチを残すこと）を足し、README の区切りの表と段落に 6.5 を足した。PJR-C259 の個票の作業内容と対応結果を更新した。プロダクトのリポジトリは変えていない。","handoff":["「アプリのコードは変えない」は各項目の個票の結論から書いた（PJR-93NG は直さないと判断、C80M・XE4E・4K59・R2PW・TW7J の個票は変えない・変えていないと書いている、A06W・BHT7 は skill・文書・テストの名前の変更）。プロダクトのリポジトリの `git diff` での確かめは、コマンドの許可が出ず行っていない。","README の表の 1 列目は、区切り 2.5 の行の書き方に合わせて「6.5. 質問の流れと通しを固めたとき（8 件の close の後）」とした。","残課題: 区切り 6.5 の PR を出したら、README の表と PJR-1EB8 の節の見出しに PR の番号と提出日を足す。"],"validations":[{"command":"npx prettier --check README.md docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md","status":"passed","summary":"--write で整形したあと、3 ファイルとも Prettier の書式に合っていた"},{"command":"npx markdownlint README.md docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md","status":"passed","summary":"指摘なし"},{"command":"npm test","status":"not_applicable","summary":"npm init が書いたままのプレースホルダーの test スクリプト","reason":"package.json の test は npm init が書くプレースホルダー（echo \"Error: no test specified\" && exit 1）で、スクリプトがないのと同じに扱う"}]}
+</specdojo_executor_evidence>

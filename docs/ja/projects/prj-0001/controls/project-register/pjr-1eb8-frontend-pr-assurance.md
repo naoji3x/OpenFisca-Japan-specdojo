@@ -235,6 +235,48 @@ push の前に、exec のやり直しで同じになっていた commit のタ�
 
 merge（PR #514、2026-11-23）: 上流の `develop` に、merge の commit `4b790d1` で入った（squash ではない）。上流の `develop` の中身は `f504d17` と同じである。
 
+### 区切り 6.5: 質問の流れと通しを固める（PR は未提出、`feature/frontend-flow-tests` の `2a4b105`）
+
+変わること:
+
+- 制度の一覧が更新されないことがあるかを調べ、直さないと判断した（[[prj-0001:pjr-93ng-frontend-applicable-refresh\|PJR-93NG]]、`99d7ee2`）。
+- 地震被災者支援のモードを、同意から結果まで E2E で通す（[[prj-0001:pjr-c80m-frontend-e2e-disaster-mode\|PJR-C80M]]、`061dcc7`）。
+- 画面の操作だけで流れを確かめるテストを足し、テストのレポートの道具が `it.fails` と変数を含む名前のテストのタグを読むように直した（[[prj-0001:pjr-xe4e-frontend-state-flow-blackbox-tests\|PJR-XE4E]]、`9cee1fe`・`6570bf3`）。
+- 状態の機械を、定義から作った道すじで検証する（[[prj-0001:pjr-4k59-frontend-question-machine-model-tests\|PJR-4K59]]、`e68b27a`）。テストのレポートの遷移の数に、道すじのテストの分を入れた（[[prj-0001:pjr-r2pw-frontend-test-report-model-transitions\|PJR-R2PW]]、`b49b17a`）。
+- 状態の機械のテストで、道すじのテストと重なる 313 件を消した（[[prj-0001:pjr-tw7j-frontend-question-state-test-dedup\|PJR-TW7J]]、`5e1f6a2`。Slack で上流の了解を得た）。消した 313 件に壊し方 1,398 件を当て、本物の 624 行すべてを道すじのテストが見つけた（空き 0 件）。2 件は、消したテストがもともと保存を確かめられていなかった（[[prj-0001:pjr-486z-question-state-dedup-mutation-check\|PJR-486Z]]。commit はこのブランチに入らず、使い捨てのブランチ `try/question-state-dedup-check` の `ab8af0a` にある。結果は PR の本文に書く）。
+- テストを作る skill を足し、質問を足す skill の手順と `docs/add_frontend_question.md` を直した（[[prj-0001:pjr-a06w-frontend-test-skill\|PJR-A06W]]、`d4f9cf2`・`d571452`・`8571dd2`）。skill を読んだ agent に使い捨てのブランチでテストを足させて確かめ、迷った 4 点を skill に書き足した。省略した名前の行き先のテストを、質問名の全文にした（[[prj-0001:pjr-bht7-frontend-test-skill-trial\|PJR-BHT7]]、`b86bf42`・`2a4b105`）。
+- アプリのコードは変えない（PJR-93NG は直さないと判断し、ほかの項目はテスト・テストのレポートの道具・skill・文書を変えた）。
+
+区切り 6 のブランチを取り込み（`6951875`、`f504d17` を merge）、上流の `develop`（#514 の merge `4b790d1`）を取り込んだ（`33c827e`）。次を確かめた（2026-11-29、specdojo-orchestrator、`2a4b105`。`8571dd2` でも同じ結果だった）。
+
+| 変わりうること                | 確かめ方                                                                      | 結果                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 型・lint・build               | `tsc --noEmit`・`lint`・`pretty:check`・`build`・`build-storybook`            | 通った                                                                                                                                                                                                                                                                                                                                       |
+| 画面の動き                    | unit と `test:ui`（3 回）                                                     | unit 787 件が通った。`test:ui` は 3 回とも 141 件が通り、`it.fails` 2 件（[[prj-0001:pjr-j6w1-frontend-back-from-result\|PJR-J6W1]]・[[prj-0001:pjr-w014-frontend-restart-after-result\|PJR-W014]] の既知の不具合）が期待どおりに失敗した                                                                                                    |
+| 本物のブラウザーでの通し      | E2E を 2 回（6 件 × 5 つの project）                                          | 2 回とも 30 件が通った                                                                                                                                                                                                                                                                                                                       |
+| 対応するブラウザーの範囲      | 出力の JS を ES2019 として解析                                                | 読めた                                                                                                                                                                                                                                                                                                                                       |
+| 見た目                        | `docker.sh compare`                                                           | 一致した                                                                                                                                                                                                                                                                                                                                     |
+| 本番の build の環境           | Docker の Node.js 26（26.13.1）で `npm ci` と build                           | 通った                                                                                                                                                                                                                                                                                                                                       |
+| レポートの道具                | README の手順（unit は trace の設定）で結果と網羅率を取り、`make test-report` | 960 件（単体 787・コンポーネント 143・E2E 30）がすべて通り、未分類 0 件。テストのない確認ケースは 115 か所（`8571dd2` では 116。住宅被害の状況の行き先のテストの名前を直して 1 つ埋まった）、遷移 273 / 330 を通過（判定不能 0）。網羅率は単体 文 62.59%・分岐 63.57%・関数 47.33%・行 62.44%、コンポーネント 74.33%・59.53%・85.99%・73.96% |
+| 道具のテスト                  | `python -m pytest tools/test_report tools/make_docs`                          | 70 件が通った                                                                                                                                                                                                                                                                                                                                |
+| 保証のまとめ                  | `python tools/test_report/report.py --write-test-note` で作り直す             | `docs/` に差が出なかった                                                                                                                                                                                                                                                                                                                     |
+| Python の書き方とバックエンド | `make check-style`・`make test`・`make check-docs`                            | 通った（バックエンドのテスト 1,829 件）                                                                                                                                                                                                                                                                                                      |
+
+push の前に、exec のやり直しで 1 つ前の commit と同じタイトルになっていた `e3ea901` のタイトルを、中身に合わせて naoji が `git filter-branch --msg-filter` で直した（2026-11-29。ファイルの中身と merge の形は変わらない）。このため、それより後の commit のハッシュが変わった。`99d7ee2`・`061dcc7`・`9cee1fe`・`e68b27a` は変わらない。この節と README は新しいハッシュで書く。個票・イベント・実行の記録には、当時のハッシュが残る。対応は次のとおり。
+
+| 当時のハッシュ | 今のハッシュ |
+| -------------- | ------------ |
+| `e3ea901`      | `6570bf3`    |
+| `7f21aa4`      | `6951875`    |
+| `c4d516a`      | `b49b17a`    |
+| `4b66ef9`      | `33c827e`    |
+| `3574dcf`      | `5e1f6a2`    |
+| `798994c`      | `d4f9cf2`    |
+| `9db7207`      | `d571452`    |
+| `c4e660c`      | `8571dd2`    |
+
+PR はまだ提出していない（2026-11-29）。本文の下書きは、プロダクトのリポジトリの `tmp/pr-feature-frontend-flow-tests.md`（git の管理外）にある。使い捨てのブランチ `try/frontend-test-skill`・`try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残す（naoji の判断）。
+
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
 #### どの区切りでも行うこと

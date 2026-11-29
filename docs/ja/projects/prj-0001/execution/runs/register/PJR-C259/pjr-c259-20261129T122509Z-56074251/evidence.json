@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-C259",
+  "run_id": "pjr-c259-20261129T122509Z-56074251",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T12:26:00.846Z",
+    "completed_at": "2026-11-29T12:27:51.598Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "README.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-c259.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "README.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": "README.md                                          |  3 ++\n .../pjr-1eb8-frontend-pr-assurance.md              | 42 ++++++++++++++++++++++\n .../pjr-c259-frontend-pr-checkpoint-6-5-record.md  | 16 +++++----\n .../pipeline-state.json                            | 10 +++---\n 4 files changed, 60 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check README.md docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md",
+      "status": "passed",
+      "summary": "--write で整形したあと、3 ファイルとも Prettier の書式に合っていた"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint README.md docs/ja/projects/prj-0001/controls/project-register/pjr-1eb8-frontend-pr-assurance.md docs/ja/projects/prj-0001/controls/project-register/pjr-c259-frontend-pr-checkpoint-6-5-record.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "npm init が書いたままのプレースホルダーの test スクリプト",
+      "reason": "package.json の test は npm init が書くプレースホルダー（echo \"Error: no test specified\" && exit 1）で、スクリプトがないのと同じに扱う"
+    }
+  ],
+  "final_message": "PJR-1EB8 に区切り 6.5 の節（変わること・確かめの表・ハッシュの対応・未提出・使い捨てのブランチを残すこと）を足し、README の区切りの表と段落に 6.5 を足した。PJR-C259 の個票の作業内容と対応結果を更新した。プロダクトのリポジトリは変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "「アプリのコードは変えない」は各項目の個票の結論から書いた（PJR-93NG は直さないと判断、C80M・XE4E・4K59・R2PW・TW7J の個票は変えない・変えていないと書いている、A06W・BHT7 は skill・文書・テストの名前の変更）。プロダクトのリポジトリの `git diff` での確かめは、コマンドの許可が出ず行っていない。",
+    "README の表の 1 列目は、区切り 2.5 の行の書き方に合わせて「6.5. 質問の流れと通しを固めたとき（8 件の close の後）」とした。",
+    "残課題: 区切り 6.5 の PR を出したら、README の表と PJR-1EB8 の節の見出しに PR の番号と提出日を足す。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C259/pjr-c259-20261129T122509Z-56074251/executor.log",
+      "bytes": 4849,
+      "truncated": false
+    }
+  ]
+}
