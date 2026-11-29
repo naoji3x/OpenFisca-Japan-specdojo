@@ -43,15 +43,34 @@ specdojo を 0.9.2 から 0.10.0 に上げ、agy の member など移行の注�
 
 | No  | 作業                                                                | 担当                  | 状態 | メモ |
 | --- | ------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | feature ブランチで package を 0.10.0 に上げる                       | specdojo-orchestrator | open | -    |
-| 2   | agy の member・provider・ファイルを消し、Copilot の起動の設定を直す | specdojo-orchestrator | open | -    |
-| 3   | 配布ファイルを新しい版にそろえ、手で足した許可を戻す                | specdojo-orchestrator | open | -    |
-| 4   | 検証のコマンドを流し、develop へ merge する                         | specdojo-orchestrator | open | -    |
+| 1   | feature ブランチで package を 0.10.0 に上げる                       | specdojo-orchestrator | done | -    |
+| 2   | agy の member・provider・ファイルを消し、Copilot の起動の設定を直す | specdojo-orchestrator | done | -    |
+| 3   | 配布ファイルを新しい版にそろえ、手で足した許可を戻す                | specdojo-orchestrator | done | -    |
+| 4   | 検証のコマンドを流し、develop へ merge する                         | specdojo-orchestrator | done | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+オーケストレーターが `feature/prj-0001/specdojo-0-10-0` で行い、`6d07ff2` として commit し、develop へ merge した（`ca939c4`）。push はしていない。
+
+実施内容:
+
+- agy の member 3 件（`flash-executor`・`flash-review-executor`・`flash-reporter`）・`providers.antigravity`・`.specdojo/antigravity/` を消した。ほかの設定から agy の member への参照はなかった。
+- `providers.copilot.command_template` を、0.10.0 の配布の雛形と同じ形にした（`--no-remote`・`--no-remote-export` を外し、`--sync-session=off` と guarded-push の禁止を足した）。
+- `specdojo update --to 0.10.0 --no-interactive` で package を上げた。specdojo は `^0.10.0`、`@specdojo/docs-lint` は `^0.5.1`、`@specdojo/docs-site` は `^0.7.1` になった。
+- 配布ファイルは、TTY がないと `update` が書き換えないため、`update` が示す `config scaffold --provider <claude|codex|copilot|opencode> --force` で新しい版にそろえた。「手で編集した」と示されたオーケストレーターの指示は、比べると 0.9.1 の雛形のままで、失った手の変更はない。新しい skill `specdojo-exec-in-session` が `.claude/skills/` と `.agents/skills/` に入った。
+- 手で足した許可を戻した。`settings.edit.json` には `npx playwright test`・`make test-report`・`python -m pytest`・`python tools/test_report/report.py` の許可と `curl`・`wget` の禁止を残した。opencode の executor 2 つには、プロダクトの worktree の許可を残した。
+
+確かめたこと:
+
+- `npx specdojo --version` は 0.10.0。
+- `npx specdojo update --to 0.10.0 --dry-run` が示す違いは、手で許可を足した 3 ファイル（`settings.edit.json`・`opencode-executor.md`・`opencode-review-executor.md`）だけ。
+- `exec validate` は通った（警告は schedule と exec のイベントがないことだけで、上げる前と同じ）。`register build` と `config show` は通った。
+- 完了条件の `npm run lint:md` は、このリポジトリに script がないため流せなかった。代わりに、変えた Markdown 8 ファイルに `npx markdownlint-cli2` を流して違反 0 を確かめ、commit の hook（markdownlint・prettier・register-build）も通った。
+
+残課題:
+
+- 0.10.0 で `exec run --register` を流して、動きをまだ確かめていない。次に流す項目で確かめてから close する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- specdojo 0.10.0 の CHANGELOG の「移行の注意」（`node_modules/specdojo/CHANGELOG.md`）
