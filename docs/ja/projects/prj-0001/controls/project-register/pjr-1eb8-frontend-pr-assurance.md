@@ -235,7 +235,7 @@ push の前に、exec のやり直しで同じになっていた commit のタ�
 
 merge（PR #514、2026-11-23）: 上流の `develop` に、merge の commit `4b790d1` で入った（squash ではない）。上流の `develop` の中身は `f504d17` と同じである。
 
-### 区切り 6.5: 質問の流れと通しを固める（PR は未提出、`feature/frontend-flow-tests` の `2a4b105`）
+### 区切り 6.5: 質問の流れと通しを固める（#517、2026-11-29 に提出、`feature/frontend-flow-tests` の `2a4b105`）
 
 変わること:
 
@@ -275,7 +275,7 @@ push の前に、exec のやり直しで 1 つ前の commit と同じタイト�
 | `9db7207`      | `d571452`    |
 | `c4e660c`      | `8571dd2`    |
 
-PR はまだ提出していない（2026-11-29）。本文の下書きは、プロダクトのリポジトリの `tmp/pr-feature-frontend-flow-tests.md`（git の管理外）にある。使い捨てのブランチ `try/frontend-test-skill`・`try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残す（naoji の判断）。
+PR は #517（2026-11-29 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-flow-tests.md`（git の管理外）の下書きを使った。使い捨てのブランチ `try/frontend-test-skill`・`try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残す（naoji の判断）。
 
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
