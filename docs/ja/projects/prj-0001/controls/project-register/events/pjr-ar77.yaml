@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_bd47c915bcd444d39dd8573b8b333999
+  ts: "2026-11-29T09:57:49Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者が、0.10.0 の指示で始める新しいセッションで試すため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: sync の最初の記帳が止まった状態を新しいセッションへ引き継ぐ
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: type
+      from: ""
+      to: handoff
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: specdojo-orchestrator
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+- v: 1
+  id: reg_5de436757c104b4da221c3e1634fbb03
+  ts: "2026-11-29T09:57:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの章を書く
+  changes:
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_bd47c915bcd444d39dd8573b8b333999
+- v: 1
+  id: reg_a060c278abd8417ba14a1e4dae665c70
+  ts: "2026-11-29T09:58:15Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの章「引き継ぎ元と先」を書く
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: description
+      from: _TODO_
+      to: "- 引き継ぎ元: Claude Code の対話のオーケストレーター（Opus 5.5）。セッション `session_01AZvaG782jDBZ8urJAVcbhV` を `/resume` で続けたが、始めたときの specdojo 0.9.2 の指示のまま動いていた。 - 引き継ぎ先: `npm run orch:opus` で新しく始めるオーケストレーター。0.10.0 の指示（`.claude/agents/specdojo-orchestrator.md`）と `settings.orchestrator.json` の権限で動く。"
+  previous_event_id: reg_5de436757c104b4da221c3e1634fbb03
+- v: 1
+  id: reg_04166032d99f496a98381de24a132b57
+  ts: "2026-11-29T09:58:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの章「有効な承認の範囲」を書く
+  changes:
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+  previous_event_id: reg_a060c278abd8417ba14a1e4dae665c70
+- v: 1
+  id: reg_4965e41de0784209b503c3f19d80c180
+  ts: "2026-11-29T09:58:18Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの章「進行中」を書く
+  changes:
+    - field: section
+      from: ""
+      to: 進行中
+  previous_event_id: reg_04166032d99f496a98381de24a132b57
+- v: 1
+  id: reg_1521dc4f778d46ea9a01a2bfb5907c5e
+  ts: "2026-11-29T09:58:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの章「注意点」を書く
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_4965e41de0784209b503c3f19d80c180
+- v: 1
+  id: reg_c9d1dc8dad8742bab98103031eecd355
+  ts: "2026-11-29T09:58:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 注意点に気づいたことを足す
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_1521dc4f778d46ea9a01a2bfb5907c5e
+- v: 1
+  id: reg_ab1476a9a14444989b0c1e2be6b7026d
+  ts: "2026-11-29T10:29:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync を止めたことに合わせて「有効な承認の範囲」を直す
+  changes:
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+  previous_event_id: reg_c9d1dc8dad8742bab98103031eecd355
+- v: 1
+  id: reg_59f18eedf55049c6ba6fc5d913a2591c
+  ts: "2026-11-29T10:29:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync を止めたことに合わせて「注意点」を直す
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_ab1476a9a14444989b0c1e2be6b7026d
+- v: 1
+  id: reg_b5434931ad304153a6756e284d5be4d8
+  ts: "2026-11-29T10:29:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync を止めたことに合わせて「進行中」を直す
+  changes:
+    - field: section
+      from: ""
+      to: 進行中
+  previous_event_id: reg_59f18eedf55049c6ba6fc5d913a2591c
+- v: 1
+  id: reg_42708bedcf624027bbe3e632e26e32c2
+  ts: "2026-11-29T10:29:38Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sync を止めたことに合わせて「注意点」を直す
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_b5434931ad304153a6756e284d5be4d8
