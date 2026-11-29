@@ -47,3 +47,16 @@
     - field: commit_scope
       from: ""
       to: dashboard
+- v: 1
+  id: reg_a01d4fdb134d4520b5df9c9287df8433
+  ts: "2026-11-29T11:15:14Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_c63b1365c347406381e2917153934218
