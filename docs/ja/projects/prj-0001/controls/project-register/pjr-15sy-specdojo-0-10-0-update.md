@@ -69,7 +69,13 @@ specdojo を 0.9.2 から 0.10.0 に上げ、agy の member など移行の注�
 
 残課題:
 
-- 0.10.0 で `exec run --register` を流して、動きをまだ確かめていない。次に流す項目で確かめてから close する。
+- なし（0.10.0 での `exec run --register` の確かめは、下に書いた）。
+
+0.10.0 での `exec run --register --worktree` の確かめ（2026-11-29）:
+
+- [[prj-0001:pjr-bht7-frontend-test-skill-trial|PJR-BHT7]]: start から review まで止まらずに流れ、プロダクトのリポジトリの統合先（`--integration-branch openfisca-japan=try/frontend-test-skill`）へ `d7c0aa2` が統合され、記帳は `b7ce3eb` で develop に入った。
+- [[prj-0001:pjr-486z-question-state-dedup-mutation-check|PJR-486Z]]: executor が未完了と報告した 1 回目は、commit も統合もせずに waiting で止まった。2 回目は `--resume --resume-from executor --resume-note` で続きを渡し、review まで流れて `ab8af0a` が統合された。
+- 3 回とも、Claude の executor と reporter の起動、プロダクトの worktree の準備と後片付けに問題はなかった。
 
 ## 6. 関連ドキュメント
 
