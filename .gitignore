@@ -9,3 +9,4 @@ docs/**/execution/exec/.locks/
 /.vitepress/mermaid/
 /.vitepress/kata-staging/
 /local/
+/tmp/
