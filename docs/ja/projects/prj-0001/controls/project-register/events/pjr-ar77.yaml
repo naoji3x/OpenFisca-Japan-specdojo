@@ -162,3 +162,22 @@
       from: ""
       to: 注意点
   previous_event_id: reg_b5434931ad304153a6756e284d5be4d8
+- v: 1
+  id: reg_9aadbf555bf543c4ad4ac90ff7cb4a23
+  ts: "2026-11-29T10:32:52Z"
+  action: close
+  actor: naoji
+  from_status: open
+  to_status: done
+  reason: 利用者がこのセッションで進めると判断した
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 新しいセッションへは引き継がず、このセッションで続ける（利用者の判断）。handoff は reject できないため close で終える
+  previous_event_id: reg_42708bedcf624027bbe3e632e26e32c2

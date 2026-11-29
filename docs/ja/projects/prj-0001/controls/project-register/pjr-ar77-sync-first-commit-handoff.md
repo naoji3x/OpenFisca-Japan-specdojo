@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ar77-sync-first-commit-handoff
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: high
   owner: specdojo-orchestrator
   registered_at: "2026-11-29T09:57:48Z"
   due_on: null
+  completed_at: "2026-11-29T10:32:52Z"
+  conclusion: 新しいセッションへは引き継がず、このセッションで続ける（利用者の判断）。handoff は reject できないため close で終える
 ---
 
 # PJR-AR77 sync の最初の記帳が止まった状態を新しいセッションへ引き継ぐ
