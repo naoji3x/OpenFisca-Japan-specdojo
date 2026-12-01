@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: easy
   owner: DEV
@@ -42,16 +42,23 @@ tools/test_report/README.md で、遷移の記録の対象の正本を trace_fil
 
 ## 4. 作業内容
 
-| No  | 作業                                      | 担当                  | 状態 | メモ |
-| --- | ----------------------------------------- | --------------------- | ---- | ---- |
-| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | open | -    |
-| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | open | -    |
-| 3   | push と PR への返信                       | naoji                 | open | -    |
+| No  | 作業                                      | 担当                  | 状態 | メモ                                                                   |
+| --- | ----------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------- |
+| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | done | `openfisca-japan:tools/test_report/README.md` の 389 行目だけを直した  |
+| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | open | 統合のあとに specdojo-orchestrator が流すため、executor は流していない |
+| 3   | push と PR への返信                       | naoji                 | open | 人が push し、PR に返信するため、executor は行わない                   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `openfisca-japan:tools/test_report/README.md` の「記録の対象は、…」の文で、括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧で、README には一覧を書き写さない。」とした。文のほかの内容（`createActor(questionStateMachine` で状態機械に event を送る unit のテストのファイルであること、ほかのファイルの記録は書き出さないこと、対象を足したら `traceTestFiles` に書くこと、pytest が食い違いを確かめること）は残した。README のほかの行とほかのファイルは変えていない。
+- 検査: executor は `python -m pytest tools/test_report tools/make_docs` と `make test-report` を流していない（統合のあとに specdojo-orchestrator が流し、結果をここに書く）。
+- PR への返信の案（389 行目のコメントへの quote reply）:
+
+  > 括弧の中の一覧があると正本がどちらか読み違えやすく、ファイルを足したときに README と実装がずれる
+
+  ご指摘ありがとうございます。括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧で、README には一覧を書き写さない」と書き直しました。（commit: 統合のあとに naoji が commit の SHA を足す）
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: PR #517 のレビュー（<https://github.com/project-inclusive/OpenFisca-Japan/pull/517>）
+- 派生元: PJR-1EB8
