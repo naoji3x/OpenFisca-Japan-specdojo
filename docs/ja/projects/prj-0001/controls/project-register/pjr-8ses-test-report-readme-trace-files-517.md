@@ -42,11 +42,11 @@ tools/test_report/README.md で、遷移の記録の対象の正本を trace_fil
 
 ## 4. 作業内容
 
-| No  | 作業                                      | 担当                  | 状態 | メモ                                                                   |
-| --- | ----------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------- |
-| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | done | `openfisca-japan:tools/test_report/README.md` の 389 行目だけを直した  |
-| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | open | 統合のあとに specdojo-orchestrator が流すため、executor は流していない |
-| 3   | push と PR への返信                       | naoji                 | open | 人が push し、PR に返信するため、executor は行わない                   |
+| No  | 作業                                      | 担当                  | 状態 | メモ                                                                  |
+| --- | ----------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------- |
+| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | done | `openfisca-japan:tools/test_report/README.md` の 389 行目だけを直した |
+| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | done | pytest 70 件、`make test-report` 未分類 0 件                          |
+| 3   | push と PR への返信                       | naoji                 | open | -                                                                     |
 
 ## 5. 対応結果
 
