@@ -47,3 +47,16 @@
     - field: commit_scope
       from: ""
       to: test-report
+- v: 1
+  id: reg_7f86901d62e145fa910bcfca3b4ae9a5
+  ts: "2026-12-01T14:45:05Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_56ad0c6d243f4b7aac5d4b17c8181b8c
