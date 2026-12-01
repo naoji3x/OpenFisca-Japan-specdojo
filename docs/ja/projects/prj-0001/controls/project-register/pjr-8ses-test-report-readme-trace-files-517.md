@@ -50,11 +50,11 @@ tools/test_report/README.md で、遷移の記録の対象の正本を trace_fil
 
 ## 5. 対応結果
 
-- `openfisca-japan:tools/test_report/README.md` の「記録の対象は、…」の文で、括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧で、README には一覧を書き写さない。」とした（`feature/frontend-flow-tests` の `cf25db5`）。文のほかの内容（`createActor(questionStateMachine` で状態機械に event を送る unit のテストのファイルであること、ほかのファイルの記録は書き出さないこと、対象を足したら `traceTestFiles` に書くこと、pytest が食い違いを確かめること）は残した。README のほかの行とほかのファイルは変えていない。
-- 検査（specdojo-orchestrator、統合のあとの `cf25db5`、2026-12-01）: `python -m pytest tools/test_report tools/make_docs` は 70 件が通った。`make test-report` は 960 件で未分類 0 件。
+- `openfisca-japan:tools/test_report/README.md` の「記録の対象は、…」の文で、括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧である。」とした（`feature/frontend-flow-tests` の `99b889b`）。exec の commit `cf25db5` では「…ファイル一覧で、README には一覧を書き写さない。」としていたが、naoji の判断（2026-12-01）で、README が自分について断る後半は不要として消した。push の前だったため、specdojo-orchestrator が README を直し、naoji が `git commit --amend` で `cf25db5` に入れた（`99b889b`）。文のほかの内容（`createActor(questionStateMachine` で状態機械に event を送る unit のテストのファイルであること、ほかのファイルの記録は書き出さないこと、対象を足したら `traceTestFiles` に書くこと、pytest が食い違いを確かめること）は残した。README のほかの行とほかのファイルは変えていない。
+- 検査（specdojo-orchestrator、2026-12-01）: `cf25db5` と、amend のあとの `99b889b` の両方で、`python -m pytest tools/test_report tools/make_docs` は 70 件が通り、`make test-report` は未分類 0 件だった。
 - PR への返信の案（389 行目のコメントに GitHub の quote reply で返す。引用はレビュアーの原文が自動で入る）:
 
-  ご指摘ありがとうございます。括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧で、README には一覧を書き写さない」と書き直しました。cf25db5
+  ご指摘ありがとうございます。括弧の中のファイルの一覧を消し、「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧である」と書き直しました。99b889b
 
 ## 6. 関連ドキュメント
 

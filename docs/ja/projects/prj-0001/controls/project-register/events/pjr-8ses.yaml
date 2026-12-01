@@ -99,3 +99,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_3101d3d351f44301aca5f8d6b74da36c
+- v: 1
+  id: reg_1836950d3f5b4f198fc2e4573b54d199
+  ts: "2026-12-01T14:58:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 後半を消して amend したことと、新しいハッシュを記録する
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_357af95c52f24f4fa7f7715013769d10
