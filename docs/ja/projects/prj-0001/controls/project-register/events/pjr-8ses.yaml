@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_56ad0c6d243f4b7aac5d4b17c8181b8c
+  ts: "2026-12-01T14:44:54Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 利用者の依頼で、#517 のレビューへの対応を起票する
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: "PR #517 のレビューを受けて、テストのレポートの README の遷移の記録の対象の書き方を直す"
+    - field: description
+      from: ""
+      to: tools/test\_report/README.md で、遷移の記録の対象の正本を trace\_files.mjs の traceTestFiles と言い切り、README に書き写した今のファイルの一覧を消す
+    - field: input
+      from: ""
+      to: '["区切り 6.5 の PR #517 に、Syuparn さんからコメント 11 件をいただいた（2026-11-30、どれも COMMENTED）。10 件はコードの読み解きのメモで、直す依頼ではない。","直す依頼は 1 件: `openfisca-japan:tools/test_report/README.md` の 389 行目の「正本は `trace_files.mjs` の `traceTestFiles`（今は `src/state/progress.test.ts`・`src/state/questionState.model.test.ts`・`src/state/questionState.test.ts`）」について、括弧の中の一覧があると正本がどちらか読み違えやすく、ファイルを足したときに README と実装がずれる。「正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧」と書くとよい、という提案（<https://github.com/project-inclusive/OpenFisca-Japan/pull/517>）。","naoji の判断（2026-12-01）: 指摘のとおり直す。","同じように一覧を書き写している文書は、ほかにない（`.agents/skills/frontend-test/SKILL.md` の 2 か所は `traceTestFiles` を指すだけ。2026-12-01 に specdojo-orchestrator が `grep` で確かめた）。","executor の sandbox では、プロダクトのリポジトリで python・npm を流せないことがある。流せなかった検査は流せなかったと書く。統合のあとに specdojo-orchestrator が流す。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-1EB8"]'
+    - field: commit_type
+      from: ""
+      to: docs
+    - field: commit_scope
+      from: ""
+      to: test-report
