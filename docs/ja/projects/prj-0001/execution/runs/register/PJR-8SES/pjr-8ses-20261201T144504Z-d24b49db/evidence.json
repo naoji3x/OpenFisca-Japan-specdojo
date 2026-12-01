@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-8SES",
+  "run_id": "pjr-8ses-20261201T144504Z-d24b49db",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T14:45:50.727Z",
+    "completed_at": "2026-12-01T14:46:36.313Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-8ses.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-8ses-test-report-readme-trace-files-517.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-8ses-test-report-readme-trace-files-517.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-8ses-test-report-readme-trace-files-517.md  | 21 ++++++++++++++-------\n .../pipeline-state.json                             | 10 +++++-----\n 2 files changed, 19 insertions(+), 12 deletions(-)\n[openfisca-japan]\ntools/test_report/README.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-8ses-test-report-readme-trace-files-517.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-8ses-test-report-readme-trace-files-517.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "スクリプトがない",
+      "reason": "プロジェクトのリポジトリの package.json に `validate:history-links` スクリプトがない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "catalog の設定がない",
+      "reason": "package.json にスクリプトがなく、`.specdojo/specdojo.config.json` に `catalog_path` が設定されていない"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "requires_human",
+      "summary": "統合のあとに specdojo-orchestrator が `openfisca-japan` で流す（個票の指示）"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "統合のあとに specdojo-orchestrator が `openfisca-japan` で流し、未分類 0 件を確かめる（個票の指示）"
+    }
+  ],
+  "final_message": "`openfisca-japan:tools/test_report/README.md` の記録の対象の文から括弧の中のファイルの一覧を消し、正本は `trace_files.mjs` の `traceTestFiles` で指定されているファイル一覧であることと README には書き写さないことを書いた。個票の作業内容と対応結果（PR への返信の案を含む）も更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "統合のあとの `feature/frontend-flow-tests` で `python -m pytest tools/test_report tools/make_docs` と `make test-report`（未分類 0 件）を specdojo-orchestrator が流し、結果を個票の対応結果に書く（個票の作業内容 No.2 は `open`）。",
+    "push と PR #517 への返信は naoji が行う（個票の作業内容 No.3 は `open`）。返信の案は個票の対応結果にあり、commit の SHA は統合のあとに足す。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8SES/pjr-8ses-20261201T144504Z-d24b49db/executor.log",
+      "bytes": 3540,
+      "truncated": false
+    }
+  ]
+}
