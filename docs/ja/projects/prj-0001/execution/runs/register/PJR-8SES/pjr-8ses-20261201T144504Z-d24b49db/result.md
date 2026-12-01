@@ -38,3 +38,19 @@ specdojo:
 ## 4. 進め方
 
 個票の入力にある naoji の判断（指摘のとおり直す）に従い、README の該当箇所を、一覧を持たず正本を指す書き方に変えた。executor は個票に対して prettier と markdownlint を流し、どちらも通った。`validate:history-links` と `validate:catalog` は適用条件を満たさないため `not_applicable` とした。pytest と `make test-report` は `requires_human` である。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-8SES` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch            | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-8SES` | `openfisca-japan` | `feature/frontend-flow-tests` | `feature/test-report-readme-trace-files-517` | merged | not applicable | `cf25db594088645547b18f2524702ea34ffcf9d8` | 2026-12-01T14:46:52.334Z |
+
+<!-- markdownlint-enable MD013 -->
