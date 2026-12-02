@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xbtj-frontend-backend-contract-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-03T03:24:39Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T13:12:17Z"
+  conclusion: 条件の表（32 行）・世帯の JSON・契約テスト（make test-contract）・変数の名前の照合・レポートの契約の段階を作った（feature/frontend-backend-contract の a2308ee）。住宅入居費の食い違いを 1 件見つけた
   depends_on:
     - PJR-67TM
   commit_type: test

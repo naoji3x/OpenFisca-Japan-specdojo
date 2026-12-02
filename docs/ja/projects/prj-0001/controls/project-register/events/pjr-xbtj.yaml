@@ -135,3 +135,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_707ad8d8ea614d12bd1c509120a5db50
+- v: 1
+  id: reg_ac0775f31c4f4fa5b2cf9e9e959d8491
+  ts: "2026-12-02T13:12:17Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合のあとに orchestrator が make・dashboard・レポートの検査を流し、すべて通ったことを確かめた（naoji の承認、2026-12-02）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 条件の表（32 行）・世帯の JSON・契約テスト（make test-contract）・変数の名前の照合・レポートの契約の段階を作った（feature/frontend-backend-contract の a2308ee）。住宅入居費の食い違いを 1 件見つけた
+  previous_event_id: reg_56401263d1aa4e7aa0be28f07a4bbda4
