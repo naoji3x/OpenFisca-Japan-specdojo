@@ -83,3 +83,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_ce10c7661a0041a6b22eb2d3f5956274
+- v: 1
+  id: reg_654926b3809242ef8203439704aa85bd
+  ts: "2026-12-02T11:37:40Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: naoji の判断（2026-12-02）で 2 件に分け、今のブランチと件数に合わせたため
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_35c048bf14f1408ea0a3c6e04c40bef5
