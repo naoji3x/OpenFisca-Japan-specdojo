@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_6e1336854c4b4c32b9fe3435813e18e2
+  ts: "2026-12-02T13:12:46Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: PJR-XBTJ で見つけたため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 貸付の住宅入居費に、家を借りたいかの答えが金額として送られる
+    - field: description
+      from: ""
+      to: フロントエンドが「家を借りたいですか？」の答え（true・false）を住宅入居費の値として送るため、OpenFisca の式で計算されず、結果の画面がその値を金額として読む
+    - field: input
+      from: ""
+      to: '["契約テストの変数の名前の照合で見つかった。convert.ts は「家を借りたいですか？」の選択をそのまま世帯の 住宅入居費 に入れ、結果の画面の貸付制度がこの値を金額として読む。契約テストは既知の食い違いとして xfail（strict）で記録しており、直ると失敗して知らせる。","naoji の判断（2026-12-02）: issue として起票する。直し方と時期は、原因を確かめてから決める。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XBTJ"]'
