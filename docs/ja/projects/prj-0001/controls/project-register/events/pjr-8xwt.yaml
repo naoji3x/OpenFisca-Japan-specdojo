@@ -115,3 +115,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_0956151cf26848c69a038407c3d56bfd
+- v: 1
+  id: reg_bea2dbb41f244b088904daedf680e77e
+  ts: "2026-12-02T22:05:48Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合のあとに orchestrator が make・dashboard の検査・見た目の比較・レポートを流し、すべて通りモックと本物の差が 0 であることを確かめた（naoji の承認、2026-12-02）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 計算の API のモック 3 組を本物のバックエンドから作り直し、story・Browser Mode・E2E の金額の期待値を合わせ、既知の差（KNOWN）を空にした（feature/frontend-backend-contract の 2fc6f31）。見た目の期待値は 2fc6f31 から撮り直した（b6c8d00）
+  previous_event_id: reg_93241eb82ac042e38a552dac3366dc09

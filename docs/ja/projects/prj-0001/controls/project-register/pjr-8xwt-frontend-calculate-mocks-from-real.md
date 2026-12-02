@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8xwt-frontend-calculate-mocks-from-real
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T14:33:55Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T22:05:48Z"
+  conclusion: 計算の API のモック 3 組を本物のバックエンドから作り直し、story・Browser Mode・E2E の金額の期待値を合わせ、既知の差（KNOWN）を空にした（feature/frontend-backend-contract の 2fc6f31）。見た目の期待値は 2fc6f31 から撮り直した（b6c8d00）
   derived_from:
     - PJR-GJS0
   commit_type: test
