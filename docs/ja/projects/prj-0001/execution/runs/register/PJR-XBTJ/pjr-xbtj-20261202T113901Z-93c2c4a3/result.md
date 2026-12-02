@@ -96,3 +96,19 @@ specdojo:
 ## 4. 進め方
 
 個票の入力に沿って、ブラウザーを使わない契約テストの層を `openfisca-japan` に作った。世帯 JSON はフロントエンドの状態機械と `convert.ts` から生成して差分を検査する。バックエンドは `create_app` で `/calculate` を呼んで確かめる。バックエンドのコード（`openfisca_japan/`）は変えていない。モックの再生成や OpenAPI 検査、本物のバックエンドで流す smoke の切り替えは PJR-GJS0 に分けられている。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-XBTJ` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                               | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | ----------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-XBTJ` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/frontend-backend-contract-tests` | merged | not applicable | `a2308eeefe9da96c56b1ed1d023ecba1a1e2da7c` | 2026-12-02T12:06:05.280Z |
+
+<!-- markdownlint-enable MD013 -->
