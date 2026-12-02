@@ -2,29 +2,29 @@
   "schema_version": 1,
   "task_id": "PJR-8XWT",
   "run_id": "pjr-8xwt-20261202T143404Z-228208ac",
-  "updated_at": "2026-12-02T14:34:06.482Z",
+  "updated_at": "2026-12-02T15:01:50.331Z",
   "stages": {
     "executor": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "opus-executor",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-12-02T14:53:55.939Z",
+      "completed_at": "2026-12-02T15:01:36.821Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/evidence.json"
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-12-02T15:01:36.828Z",
+      "completed_at": "2026-12-02T15:01:49.995Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "running",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T14:34:06.482Z",
+      "started_at": "2026-12-02T15:01:50.331Z",
       "completed_at": null,
       "artifact_ref": null
     }
@@ -35,5 +35,13 @@
   },
   "integration_branches": {
     "openfisca-japan": "feature/frontend-backend-contract"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T14:53:55.914Z",
+      "notes": [
+        "前の実行は opus-executor が利用の上限に達し、途中から gemma-executor に切り替わった。作業ツリーにある変更は、どの agent が書いたか分からないため、すべて読み直して完了条件に照らして確かめ、誤りは直すこと。モックの *.response.json は道具（make calculate-mocks か、同じ pytest に --update-calculate-mocks）で作り直し、手で値を書かないこと。道具を流せない場合は、モックを c08192c の元の値に戻したうえで requires_human とし、作り直しを orchestrator に任せること。入力に書いた 7 つの値と比べて、モックの値が合っているかを対応結果に書くこと。"
+      ]
+    }
+  ]
 }

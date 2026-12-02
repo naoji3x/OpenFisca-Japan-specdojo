@@ -68,4 +68,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-02T14:53:55.914Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前の実行は opus-executor が利用の上限に達し、途中から gemma-executor に切り替わった。作業ツリーにある変更は、どの agent が書いたか分からないため、すべて読み直して完了条件に照らして確かめ、誤りは直すこと。モックの *.response.json は道具（make calculate-mocks か、同じ pytest に --update-calculate-mocks）で作り直し、手で値を書かないこと。道具を流せない場合は、モックを c08192c の元の値に戻したうえで requires_human とし、作り直しを orchestrator に任せること。入力に書いた 7 つの値と比べて、モックの値が合っているかを対応結果に書くこと。
+
 `共通規約 sha256:7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede` `docs/ja/projects/prj-0001/execution/conventions/7df19548152f67a1d702788c5ecb9f16962afb81e96be39b8c7eca27055e1ede.txt`
