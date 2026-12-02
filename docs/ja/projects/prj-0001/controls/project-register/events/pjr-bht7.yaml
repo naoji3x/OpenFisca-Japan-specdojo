@@ -144,3 +144,16 @@
       from: "-"
       to: skill を読んだ agent が 2 つの確認ケースを埋めるテストを足せ、検査も通った。迷った 4 点を skill に書き足し（b86bf42）、省略した名前のテストを質問名の全文に直した（2a4b105）
   previous_event_id: reg_6ca274a7c60c416faf5759f41db132a7
+- v: 1
+  id: reg_a3de63e5ee2c4dc4a3f82deb8e3c5014
+  ts: "2026-12-02T11:14:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: "#517 の merge のあとに使い捨てのブランチを消したため"
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_f04971745a6544f5aa3dbe099b60f76f
