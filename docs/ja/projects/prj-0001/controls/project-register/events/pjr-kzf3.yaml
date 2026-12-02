@@ -73,3 +73,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_6c311e2030a940948fa9d999503aaf23
+- v: 1
+  id: reg_7ecd07d221d04f2b85c4d733198257ba
+  ts: "2026-12-02T12:16:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 統合のあとに検査を流して確かめたため
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_da148de53f594d1887196f10b9f4285c
