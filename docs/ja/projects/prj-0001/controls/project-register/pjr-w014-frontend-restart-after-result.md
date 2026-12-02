@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-w014-frontend-restart-after-result
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T03:15:14Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T13:12:31Z"
+  conclusion: 原因は、結果の状態が reset を捨て、開き直した質問の画面がすぐ結果へ移すこと。PJR-KZF3 で直した
   derived_from:
     - PJR-XE4E
 ---
