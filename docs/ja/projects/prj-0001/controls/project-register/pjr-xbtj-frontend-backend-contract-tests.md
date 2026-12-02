@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -51,16 +51,69 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                       | 担当 | 状態 | メモ |
-| --- | ------------------------------------------ | ---- | ---- | ---- |
-| 1   | 条件の表と、世帯の JSON を作る仕組みを作る | DEV  | open | -    |
-| 2   | 契約テストと変数の名前の照合を作る         | DEV  | open | -    |
-| 3   | レポートに契約の段階を足す                 | DEV  | open | -    |
-| 4   | テストの全体の文書を直す                   | DEV  | open | -    |
+| No  | 作業                                       | 担当 | 状態 | メモ                                                                             |
+| --- | ------------------------------------------ | ---- | ---- | -------------------------------------------------------------------------------- |
+| 1   | 条件の表と、世帯の JSON を作る仕組みを作る | DEV  | done | `dashboard/contract/`（Vitest のファイルスナップショット）。32 の組み合わせ      |
+| 2   | 契約テストと変数の名前の照合を作る         | DEV  | done | `tests/contract/`。204 件が通り、既知の食い違い 1 件を `xfail` で記録            |
+| 3   | レポートに契約の段階を足す                 | DEV  | done | 「契約」の節と `contract.csv`・`variable_names.csv`                              |
+| 4   | テストの全体の文書を直す                   | DEV  | done | `docs/test_note.md`・`docs/frontend_test_note.md`・`tools/test_report/README.md` |
 
 ## 5. 対応結果
 
--
+プロダクトリポジトリ（`openfisca-japan`）に次を足した。上流の文書・コード・コメントに登録簿の ID は書いていない。バックエンドのコード（`openfisca_japan/`）と保護された設定（`.github/workflows/**`）は変えていない。
+
+### 作ったもの
+
+| 完了条件           | 置き場所                                                                                                                            | 内容                                                                                                                                                                                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 契約の入力         | `dashboard/contract/conditions.ts`・`dashboard/contract/cases.json`                                                                 | 8 つの条件（モード・世帯の型・人数・年齢・収入の帯・居住地・災害の状況・病気・障害）の水準と、起こりえない組み合わせの理由を定義し、ペアワイズで選んだ 32 行の表を JSON に書く                                                                                                            |
+| 世帯の JSON を作る | `dashboard/contract/households/c01.json`〜`c32.json`・`dashboard/vitest.contract.config.mts`・`dashboard/contract/contract.test.ts` | 表の各行の回答を質問の状態機械に送り、結果の状態で `toOpenFiscaHousehold` を通して作る。Vitest の `toMatchFileSnapshot` で書き、`make contract-households`（`--update`）で作り直し、`make check-contract-households`（`CI=true`）で差を確かめる。表にない行のファイルの残りも失敗にする   |
+| 契約テスト         | `tests/contract/test_calculate.py`・`tests/contract/conftest.py`・`make test-contract`                                              | `create_app` の `/calculate` に各世帯の JSON を送り、200 が返ること、同じ世帯員が返ること、値を null にして計算を頼んだ変数（結果の画面はこの中から読む）がすべて値つきで返ることを確かめる。金額は確かめない                                                                             |
+| 変数の名前の照合   | `tests/contract/test_variable_names.py`・`dashboard/contract/variable_names.json`                                                   | `convert.ts` が書く名前（回答の代表をひとつずつ変えた変換から集める）と、結果の画面が `app_config.json` で読む名前の 171 件を、制度の定義の有無・entity・計算を頼んでいるか（該当制度はフロントエンドで計算する制度でもよい）で照合し、食い違えば失敗にする                               |
+| レポート           | `tools/test_report/report.py`・`tools/test_report/test_report.py`・`tools/test_report/README.md`                                    | 集計の段階の表と項目の表に契約の行、「契約」の節（通した組み合わせの数と、食い違った名前の一覧）、注記 11、`contract.csv`（組み合わせ 1 つを 1 行）と `variable_names.csv`（名前 1 つを 1 行）を足した。結果は `make test-contract` が書く `tmp/test-report/contract.results.json` を読む |
+| テストの全体の文書 | `docs/test_note.md`・`docs/frontend_test_note.md`                                                                                   | 契約テストの節を、何があるか・数（2026-12-02 の時点と数え方）・流し方と CI・残っていることに書き直し、「保証していないこと」の 2 と「API の形」の根拠を合わせた                                                                                                                           |
+
+### 絞り方と件数の理由
+
+- 水準の全組み合わせ（19,440）のうち、質問の流れで起こりうるものだけを候補にした。除いた組み合わせは 5 つの理由で `cases.json` の `起こりえない組み合わせ` に書いた（かんたん見積もりは年齢と親の人数を聞かない、災害の状況は地震被災者支援だけで聞く、病気・障害はくわしく見積もりだけで聞く、単身と夫婦は人数が「なし」）。
+- 候補に一度でも出る 2 つの条件の水準の組は 305 ある。まだ出ていない組をもっとも多く含む候補を定義の順で先のものから選ぶことを、すべての組が出るまで繰り返した（同じ定義からはいつも同じ表になる）。
+- 行の数は 32 である。2 つの条件の組で水準の組がもっとも多い世帯の型 × 災害の状況（20）より少なくはできない。貪欲法のため 20 には届かず、後ろの行（`c23`〜`c32`）は残った 1〜2 組を拾うために足した。全組み合わせより 3 桁少なく、契約テストは 5 秒ほどで流れる。
+
+### 見つかった食い違い
+
+- 貸付制度の `住宅入居費`: `convert.ts` は「家を借りたいですか？」の答え（true・false）をこの名前の値として送るため、OpenFisca の式で計算されず、送った値がそのまま返る。結果の画面（`loan.tsx`）はこの値を金額として読む。`test_variable_names.py` の `KNOWN` に理由つきで `xfail`（strict）として記録した。直ると失敗して知らせる。
+
+### 検査
+
+- 流した: `python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json`（204 件が通り、1 件が `xfail`）、`python -m pytest tools/make_docs tools/test_report`（72 件が通る）、契約の Vitest の作成と比較（37 件。値を書き換えると失敗し、`--update` で戻ることも確かめた）、`npx tsc -p contract/tsconfig.json`、dashboard の `npm run test`・`npm run test:ui`・`npm run build`・`npm run lint`・`npm run pretty:check`・`npm run test:e2e`（モックの 30 件）。
+- サンドボックスで流せなかった（`make`・`flake8`・`ruff`・`openfisca`・Python のスクリプトの直接の実行は承認が要る）: `make test`・`make check-syntax-errors`・`make check-style`・`make test-report`・`make test-contract`・`make check-contract-households`。`make test-contract`・`make check-contract-households` は、同じコマンドを直接流して通った。
+
+### 申し送り
+
+- CI で流す案（保護された設定のため反映していない。naoji の承認のもとで反映する）:
+
+```diff
+--- a/.github/workflows/test_backend.yml
++++ b/.github/workflows/test_backend.yml
+@@ jobs: test: steps:
+       - name: Run backend tests
+         run: make test
++      # フロントエンドが作った世帯の JSON を /calculate に送り、変数の名前を制度の定義と照合する
++      - name: Run contract tests
++        run: make test-contract
+--- a/.github/workflows/test_frontend.yml
++++ b/.github/workflows/test_frontend.yml
+@@ jobs: test: steps:
+       - name: Unittest
+         run: npm run test
+         working-directory: ./dashboard
++      # 契約テストの入力（条件の表・世帯の JSON・変数の名前の一覧）がコードと同じかを確かめる
++      - name: Check contract inputs are up to date
++        run: make check-contract-households
+```
+
+- 文書の「CI で流れない」は、上の案を反映したら直す。
+- モックを本物から作り直す道具・OpenAPI の仕様での検査・smoke を本物のバックエンドで流す切り替えは、PJR-GJS0 で扱う。
 
 ## 6. 関連ドキュメント
 

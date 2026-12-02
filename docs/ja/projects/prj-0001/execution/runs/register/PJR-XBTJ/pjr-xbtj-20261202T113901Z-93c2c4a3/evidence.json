@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XBTJ",
+  "run_id": "pjr-xbtj-20261202T113901Z-93c2c4a3",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T11:40:24.464Z",
+    "completed_at": "2026-12-02T12:05:26.652Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-xbtj.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xbtj-frontend-backend-contract-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:Makefile",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/cases.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c01.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c02.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c03.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c04.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c05.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c06.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c07.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c08.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c09.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c10.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c11.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c12.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c13.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c14.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c15.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c16.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c17.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c18.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c19.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c20.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c21.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c22.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c23.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c24.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c25.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c26.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c27.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c28.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c29.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c30.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c31.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c32.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/tsconfig.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/variable_names.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/vitest.contract.config.mts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/conftest.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/contract_files.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_variable_names.py",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xbtj-frontend-backend-contract-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:Makefile",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/cases.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c01.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c02.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c03.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c04.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c05.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c06.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c07.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c08.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c09.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c10.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c11.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c12.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c13.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c14.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c15.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c16.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c17.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c18.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c19.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c20.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c21.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c22.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c23.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c24.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c25.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c26.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c27.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c28.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c29.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c30.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c31.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/households/c32.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/tsconfig.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/variable_names.json",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/vitest.contract.config.mts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/conftest.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/contract_files.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_variable_names.py",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 50,
+    "summary": ".../pjr-xbtj-frontend-backend-contract-tests.md    | 67 +++++++++++++++++++---\n .../pipeline-state.json                            | 10 ++--\n 2 files changed, 65 insertions(+), 12 deletions(-)\n[openfisca-japan]\nMakefile                         |  15 +++++\n docs/frontend_test_note.md       |   4 +-\n docs/test_note.md                |  39 +++++++----\n tools/test_report/README.md      |  33 ++++++++--\n tools/test_report/report.py      | 135 ++++++++++++++++++++++++++++++++++++---\n tools/test_report/test_report.py |  88 ++++++++++++++++++++++++-\n 6 files changed, 285 insertions(+), 29 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract --maxfail=0 --no-showlocals -q -p no:cacheprovider --contract-results tmp/test-report/contract.results.json",
+      "status": "passed",
+      "summary": "204 passed, 1 xfailed (known mismatch 住宅入居費); run in openfisca-japan"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/make_docs tools/test_report -q -p no:cacheprovider --no-showlocals",
+      "status": "passed",
+      "summary": "72 passed (test_report.py 66, including the new contract tests)"
+    },
+    {
+      "source": "executor",
+      "command": "CI=true npx vitest run --config vitest.contract.config.mts",
+      "status": "passed",
+      "summary": "37 passed in openfisca-japan:dashboard; a changed value fails and --update restores it"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -p contract/tsconfig.json",
+      "status": "passed",
+      "summary": "Type check of dashboard/contract is clean"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, 9 files and 787 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, 141 passed and 2 expected fail"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, tsc and vite build succeed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, eslint src clean"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, all files including dashboard/contract are formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "summary": "openfisca-japan:dashboard, 30 mock smoke tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "make test",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make and openfisca. Backend code (openfisca_japan/) was not changed; run openfisca test after integration."
+    },
+    {
+      "source": "executor",
+      "command": "make check-syntax-errors",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make and python -m compileall. pytest imported every new and changed Python module without error."
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make, flake8 and ruff, and the target runs git config --local. The new Python was only hand-checked against setup.cfg and ruff.toml; run after integration."
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make and direct python scripts. The main() path with the contract data is covered by pytest in tools/test_report."
+    },
+    {
+      "source": "executor",
+      "command": "make test-contract",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make. The same pytest command was run directly and passed."
+    },
+    {
+      "source": "executor",
+      "command": "make check-contract-households",
+      "status": "requires_human",
+      "summary": "The sandbox needs approval for make. The same CI=true vitest command was run directly in dashboard and passed."
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-xbtj-frontend-backend-contract-tests.md",
+      "status": "passed",
+      "summary": "Project-repo ticket is formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xbtj-frontend-backend-contract-tests.md",
+      "status": "passed",
+      "summary": "Project-repo ticket has no markdownlint errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "The project repository's package.json has no validate:history-links script."
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "Project prj-0001 does not set catalog_path in .specdojo/specdojo.config.json."
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "The project repository's test script is the npm init placeholder (echo Error: no test specified && exit 1)."
+    }
+  ],
+  "final_message": "Added the contract test layer in openfisca-japan: a pairwise condition table (32 combinations, all 305 possible pairs of two conditions, minimum 20), household JSON generated through the real state machine and convert.ts with a diff check, a pytest contract test calling create_app /calculate, a name check of 171 names against OpenFisca, a 契約 section and contract.csv / variable_names.csv in make test-report, and rewritten docs. The check found one real mismatch (住宅入居費 is sent as the boolean answer, so OpenFisca never computes it); it is recorded as a strict xfail. The ticket's 作業内容 and 対応結果 are updated. The direct runs pass (contract pytest 204 passed + 1 xfail, report pytest 72 passed, contract vitest 37 passed, dashboard test/test:ui/build/lint/pretty:check/test:e2e 30 passed). The make targets themselves, the backend YAML tests and flake8/ruff were not run because the sandbox needs approval for them.",
+  "completion_status": "complete",
+  "handoff": [
+    "CI proposal, not applied because the workflows are protected; needs naoji's approval: in .github/workflows/test_backend.yml (jobs.test.steps), add `- name: Run contract tests` / `run: make test-contract` after the `Run backend tests` (make test) step; in .github/workflows/test_frontend.yml (jobs.test.steps), add `- name: Check contract inputs are up to date` / `run: make check-contract-households` after the `Unittest` (npm run test) step. The full diff is in the ticket's 対応結果. Once applied, update the 「CI で流れない」 line in docs/test_note.md.",
+    "Mismatch found: convert.ts sends the boolean answer to 「家を借りたいですか？」 as the value of 世帯一覧.世帯1.住宅入居費, so OpenFisca's 住宅入居費 formula never runs and the loan screen (loan.tsx) reads the echoed value as an amount. It is recorded in `KNOWN` in tests/contract/test_variable_names.py as a strict xfail; after fixing it, remove the entry from `KNOWN`.",
+    "Not run here because the sandbox requires approval for make, flake8, ruff, openfisca and direct python/node scripts; please run after integration: make test, make check-syntax-errors, make check-style, make test-report. I ran the same commands as make test-contract and make check-contract-households directly and they passed. flake8/ruff were not executed; the new Python was only hand-checked against the repo's flake8 plugins and ruff COM/TID rules. Note: make check-style also runs `git config --local core.quotepath false`.",
+    "The pairwise table has 32 rows against a minimum of 20 (世帯の型 × 災害の状況). The greedy method does not reach the minimum; rows c23–c32 each cover the last 1–2 pairs. To shrink it, change the selection algorithm in dashboard/contract/conditions.ts, then run make contract-households and commit the regenerated files.",
+    "After changing convert.ts, the question state machine, questionDefinition.ts or the result config in app_config.json, regenerate with make contract-households and commit; make check-contract-households fails on any difference. Mock regeneration from the real backend, OpenAPI checks and running the smoke against the real backend stay with PJR-GJS0."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XBTJ/pjr-xbtj-20261202T113901Z-93c2c4a3/executor.log",
+      "bytes": 10598,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XBTJ",
+  "run_id": "pjr-xbtj-20261202T113901Z-93c2c4a3",
+  "updated_at": "2026-12-02T12:06:05.282Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T11:40:24.464Z",
+      "completed_at": "2026-12-02T12:05:27.915Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XBTJ/pjr-xbtj-20261202T113901Z-93c2c4a3/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-02T12:05:27.921Z",
+      "completed_at": "2026-12-02T12:05:53.009Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XBTJ/pjr-xbtj-20261202T113901Z-93c2c4a3/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T11:39:05.147Z",
+      "completed_at": "2026-12-02T11:40:24.459Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T12:05:53.128Z",
+      "completed_at": "2026-12-02T12:06:05.282Z",
+      "artifact_ref": null,
+      "repos": {
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "a2308eeefe9da96c56b1ed1d023ecba1a1e2da7c",
+          "merged_at": "2026-12-02T12:06:03.390Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-02T12:06:03.393Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XBTJ/pjr-xbtj-20261202T113901Z-93c2c4a3/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XBTJ/pjr-xbtj-20261202T113901Z-93c2c4a3/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-backend-contract"
+  }
+}
