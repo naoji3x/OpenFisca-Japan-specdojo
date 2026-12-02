@@ -235,7 +235,7 @@ push の前に、exec のやり直しで同じになっていた commit のタ�
 
 merge（PR #514、2026-11-23）: 上流の `develop` に、merge の commit `4b790d1` で入った（squash ではない）。上流の `develop` の中身は `f504d17` と同じである。
 
-### 区切り 6.5: 質問の流れと通しを固める（#517、2026-11-29 に提出、`feature/frontend-flow-tests` の `2a4b105`）
+### 区切り 6.5: 質問の流れと通しを固める（#517、2026-11-29 に提出、2026-12-02 に merge、`feature/frontend-flow-tests` の `99b889b`）
 
 変わること:
 
@@ -275,7 +275,11 @@ push の前に、exec のやり直しで 1 つ前の commit と同じタイト�
 | `9db7207`      | `d571452`    |
 | `c4e660c`      | `8571dd2`    |
 
-PR は #517（2026-11-29 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-flow-tests.md`（git の管理外）の下書きを使った。使い捨てのブランチ `try/frontend-test-skill`・`try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残す（naoji の判断）。
+PR は #517（2026-11-29 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-flow-tests.md`（git の管理外）の下書きを使った。使い捨てのブランチ `try/frontend-test-skill`・`try/question-state-dedup-check` は、区切り 6.5 の PR が merge されるまで残し（naoji の判断）、merge のあとに reword の前の控えのブランチ `backup/frontend-flow-tests-before-reword` と一緒に消した（2026-12-02、specdojo-orchestrator）。
+
+レビュー（PR #517、Syuparn）: テストのレポートの README の、遷移の記録の対象の文について指摘をもらい、括弧の中のファイルの一覧を消して正本を `trace_files.mjs` の `traceTestFiles` と言い切った（[[prj-0001:pjr-8ses-test-report-readme-trace-files-517\|PJR-8SES]]。exec の commit `cf25db5` を、push の前に naoji が amend して `99b889b`）。ほかのコメントは対応不要と naoji が判断した。push のあとの CI は、フロントエンドのテストの「Install Playwright browsers」が exit code 100 で落ちたが、メンテナーの re-run で build・テスト・見た目の比較がすべて通った。
+
+merge（PR #517、2026-12-02 日本時間、Syuparn）: 上流の `develop` に、merge の commit `c08192c` で入った。PR の先端は `99b889b` である。
 
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
