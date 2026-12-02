@@ -115,6 +115,24 @@ specdojo:
 - 文書の「CI で流れない」は、上の案を反映したら直す。
 - モックを本物から作り直す道具・OpenAPI の仕様での検査・smoke を本物のバックエンドで流す切り替えは、PJR-GJS0 で扱う。
 
+### 検査（specdojo-orchestrator、統合のあと、2026-12-02）
+
+プロダクトのリポジトリの `feature/frontend-backend-contract` の `a2308ee` で流した。
+
+| 検査                                                                                                                            | 結果                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-syntax-errors`・`make check-style`                                                                                  | 通った                                                                                                                                    |
+| `make test-contract`                                                                                                            | 204 件が通り、1 件が `xfail`（`住宅入居費` の既知の食い違い）                                                                             |
+| `make check-contract-households`                                                                                                | 差がなく通った                                                                                                                            |
+| `make test`・`make check-docs`                                                                                                  | 1,829 件が通った。文書の検査も通った                                                                                                      |
+| `python -m pytest tools/test_report tools/make_docs`                                                                            | 72 件が通った                                                                                                                             |
+| `dashboard` の `npx tsc --noEmit`・`npx tsc -p contract/tsconfig.json`・`npm run lint`・`npm run pretty:check`・`npm run build` | 通った                                                                                                                                    |
+| `dashboard` の `npm run test`・`npm run test:ui`・`npm run test:e2e`                                                            | 787 件、141 件と `it.fails` 2 件、30 件。どれも期待どおり                                                                                 |
+| README の手順で結果と網羅率を取り `make test-report`                                                                            | 960 件がすべて通り、未分類 0 件、遷移 273 / 330（判定不能 0）。契約は組み合わせ 32 / 32 が成功、変数の名前 171 のうち食い違い 1（既知 1） |
+| 上流に出す差分の登録簿の ID                                                                                                     | `c08192c` からの差分に含まれない                                                                                                          |
+
+`住宅入居費` の食い違いは、`convert.ts` が「家を借りたいですか？」の選択（true・false）をそのまま `住宅入居費` の値として送っていることを、コードで確かめた。
+
 ## 6. 関連ドキュメント
 
 - 関連: [[prj-0001:pjr-67tm-frontend-test-report|PJR-67TM]]（先に行う。レポートの道具を作る）
