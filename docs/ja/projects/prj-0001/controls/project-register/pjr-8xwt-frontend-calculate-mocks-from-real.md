@@ -1,0 +1,62 @@
+---
+specdojo:
+  id: prj-0001:pjr-8xwt-frontend-calculate-mocks-from-real
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-02T14:33:55Z"
+  due_on: "2026-12-10"
+  derived_from:
+    - PJR-GJS0
+  commit_type: test
+---
+
+# PJR-8XWT 計算の API のモックを本物のバックエンドから作り直し、テストの金額の期待値を合わせる
+
+## 1. 概要
+
+本物と金額が違うモック 3 組を契約テストの道具で本物から作り直し、story・Browser Mode・E2E の金額の期待値と文書を合わせる。見た目の比較のスナップショットは統合のあとに撮り直す
+
+## 2. 入力
+
+- naoji の判断（2026-12-02）: 計算の API のモックのうち本物と金額が違う 3 組（`benefit-only`・`both`・`loan-only`）を、区切り 6.6 の PR の中で本物から作り直す。モックと本物の比べは、バックエンドの CI の契約テストで続けて流す。
+- specdojo-orchestrator が 2026-12-02 に使い捨ての作業ツリー（`f6e616b`）で作り直して確かめた結果: 変わる値は 7 つ（`benefit-only` の児童扶養手当の最小 10000 → 11010・最大 45000 → 46680、`both` の児童扶養手当の最小 10000・最大 45000 → どちらも 46690、生活支援費 150000 → 200000、緊急小口資金 200000 → 100000、`loan-only` の緊急小口資金 200000 → 100000）。unit は 787 件とも通り、`test:ui` は 11 件（結果の story 3・画面の操作で流れを確かめるテスト 5・画面幅のテスト 3）、E2E は 15 件が落ちた。落ちたのは、どれも金額を含むボタンの名前の期待値である。
+- `both` の児童扶養手当は最小と最大が同じになるため、結果の story と E2E では幅のある金額（`1~4.5 万円/月` の形）の表示が出なくなる。幅のある表示は、結果の詳細の story が自前のデータで確かめ続ける。
+- 見た目の比較のスナップショット（結果の 3 画面、PC とスマートフォン）は Docker の中でしか撮り直せない。executor は撮り直さず、統合のあとに specdojo-orchestrator が撮り直し、差分を確かめて別の commit にする。
+- executor はサンドボックスで、プロダクトのリポジトリの npm・npx・make・ブラウザーを流せないことがある。流せない検査は `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。依存は足さない。
+
+## 3. 完了条件
+
+- **モックを作り直す**: 契約テストのモックを書き直す道具（`make calculate-mocks`、または同じ pytest に `--update-calculate-mocks` を付けたもの）で、`dashboard/src/mocks/calculate/` の `*.response.json` を本物から書き直す。手で値を書かない。`*.request.json` は変えない。
+- **既知の差を消す**: `tests/contract/test_calculate_mocks_real.py` の `KNOWN` から 3 組を消す。仕組みを残すか消すかは executor が決め、理由を対応結果に書く。作り直したあと、モックと本物の比べ（`make check-calculate-mocks`）が `xfail` なしで通る。
+- **期待値を直す**: 金額を含むボタンの名前の期待値を、作り直したモックの表示に合わせる。対象は、結果の story（`dashboard/src/components/result/result.stories.tsx`）、`dashboard/src/appFlow.browser.test.tsx`、`dashboard/src/components/layout/uiCompatibility.browser.test.tsx`、`dashboard/e2e/helpers.ts`、`dashboard/e2e/DetailedCalculation.spec.ts` と、ほかに同じ理由で落ちるものである。表示の金額は、結果の画面の丸め方（0.1 万円で切り捨て）から求め、求め方を対応結果に書く。テストとストーリーの名前・タグは変えない。期待値をゆるめて（正規表現で金額を省くなど）通すことはしない。
+- **文書**: 開発ドキュメント（dev_note）の「計算 API の固定データと再記録」、テストの全体の文書（test_note）の契約テストの節の「どこまでか」と残っていることの「モックの金額は本物と違う」、フロントエンドのテストの文書（frontend_test_note）の金額と判定の記載を、モックが本物から作った値であることに合わせて直す。数は時点つきで書く。生成の区間はテストのレポートの道具（`report.py --write-test-note`）で作り直す。予定や登録簿の ID は書かない。
+- **見た目の比較**: スナップショットは撮り直さない。撮り直しが要る画面を対応結果に書く。
+- **検査**: `make test-contract` と `make check-calculate-mocks` が `xfail` なしでモックの比べを通す（`住宅入居費` の既知の食い違いの `xfail` は残る）。`python -m pytest tools/test_report tools/make_docs` が通る。`dashboard` で `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`・`npm run test`・`npm run test:ui`・`npm run build` と、`npm run build` のあとの `npm run test:e2e`（30 件）が通る。`make test-report` で未分類 0 件、契約の「モックと本物の差」が 0 になる。サンドボックスで流せない検査は `requires_human` とし、統合のあとに orchestrator が流す。
+- 上流の文書・コード・コメント・テストの名前に、登録簿の ID やリンクを書かない。登録簿との対応は commit メッセージの `Refs:` 行だけで取る。
+- 保護された設定（CI の workflow・agent の skill・Claude Code の設定・npm のパッケージの定義など）は書き換えない。変える必要があれば、案を対応結果と報告の `handoff` に書く。
+- CHANGELOG はプロダクトのリポジトリにないため、書かない。
+
+## 4. 作業内容
+
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                  |
+| --- | ---------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------- |
+| 1   | モックを本物から作り直し、既知の差を消す                         | DEV  | open | -                                                     |
+| 2   | テストと story の金額の期待値を直す                              | DEV  | open | -                                                     |
+| 3   | 文書を直す                                                       | DEV  | open | -                                                     |
+| 4   | 統合のあとに検査を流し、見た目の比較のスナップショットを撮り直す | DEV  | open | orchestrator が Docker で撮り直し、別の commit にする |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。

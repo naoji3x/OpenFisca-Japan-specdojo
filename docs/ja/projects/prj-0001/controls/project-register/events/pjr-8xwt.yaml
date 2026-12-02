@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ecb614c8d2114b7995521446b7a686fb
+  ts: "2026-12-02T14:33:55Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: naoji の判断（2026-12-02）で、モックを区切り 6.6 の PR の中で本物から作り直すため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 計算の API のモックを本物のバックエンドから作り直し、テストの金額の期待値を合わせる
+    - field: description
+      from: ""
+      to: 本物と金額が違うモック 3 組を契約テストの道具で本物から作り直し、story・Browser Mode・E2E の金額の期待値と文書を合わせる。見た目の比較のスナップショットは統合のあとに撮り直す
+    - field: input
+      from: ""
+      to: '["naoji の判断（2026-12-02）: 計算の API のモックのうち本物と金額が違う 3 組（`benefit-only`・`both`・`loan-only`）を、区切り 6.6 の PR の中で本物から作り直す。モックと本物の比べは、バックエンドの CI の契約テストで続けて流す。","specdojo-orchestrator が 2026-12-02 に使い捨ての作業ツリー（`f6e616b`）で作り直して確かめた結果: 変わる値は 7 つ（`benefit-only` の児童扶養手当の最小 10000 → 11010・最大 45000 → 46680、`both` の児童扶養手当の最小 10000・最大 45000 → どちらも 46690、生活支援費 150000 → 200000、緊急小口資金 200000 → 100000、`loan-only` の緊急小口資金 200000 → 100000）。unit は 787 件とも通り、`test:ui` は 11 件（結果の story 3・画面の操作で流れを確かめるテスト 5・画面幅のテスト 3）、E2E は 15 件が落ちた。落ちたのは、どれも金額を含むボタンの名前の期待値である。","`both` の児童扶養手当は最小と最大が同じになるため、結果の story と E2E では幅のある金額（`1~4.5 万円/月` の形）の表示が出なくなる。幅のある表示は、結果の詳細の story が自前のデータで確かめ続ける。","見た目の比較のスナップショット（結果の 3 画面、PC とスマートフォン）は Docker の中でしか撮り直せない。executor は撮り直さず、統合のあとに specdojo-orchestrator が撮り直し、差分を確かめて別の commit にする。","executor はサンドボックスで、プロダクトのリポジトリの npm・npx・make・ブラウザーを流せないことがある。流せない検査は `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。依存は足さない。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-GJS0"]'
+    - field: commit_type
+      from: ""
+      to: test
