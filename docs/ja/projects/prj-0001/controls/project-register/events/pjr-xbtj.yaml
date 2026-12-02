@@ -154,3 +154,16 @@
       from: "-"
       to: 条件の表（32 行）・世帯の JSON・契約テスト（make test-contract）・変数の名前の照合・レポートの契約の段階を作った（feature/frontend-backend-contract の a2308ee）。住宅入居費の食い違いを 1 件見つけた
   previous_event_id: reg_56401263d1aa4e7aa0be28f07a4bbda4
+- v: 1
+  id: reg_4ea60b32915f4e33a89a53f4ce13483e
+  ts: "2026-12-02T13:14:59Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: 申し送りの CI の案を naoji の承認のもとで反映したため
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_ac0775f31c4f4fa5b2cf9e9e959d8491

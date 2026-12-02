@@ -115,6 +115,7 @@ specdojo:
 ```
 
 - 文書の「CI で流れない」は、上の案を反映したら直す。
+- naoji の承認（2026-12-02）のもとで、specdojo-orchestrator が上の案を反映し、テストの文書の CI の記載（「流し方と CI」と「CI で流れない」の項目）を直した（`feature/frontend-backend-contract` の `77bcb8e`）。workflow の YAML の読み込み、`python -m pytest tools/test_report tools/make_docs`（72 件）、`make check-docs`、`report.py --write-test-note` で生成の差がないことを確かめた。CI での実際の動きは、push のあとに確かめる。
 - モックを本物から作り直す道具・OpenAPI の仕様での検査・smoke を本物のバックエンドで流す切り替えは、PJR-GJS0 で扱う。
 
 ### 検査（specdojo-orchestrator、統合のあと、2026-12-02）
