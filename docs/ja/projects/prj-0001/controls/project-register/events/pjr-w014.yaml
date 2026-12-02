@@ -80,3 +80,19 @@
       from: ""
       to: 対応方針
   previous_event_id: reg_1627d768b003449f88d4c3bd9e67216f
+- v: 1
+  id: reg_9fd163d38f6d4d59982da7f3587dd75f
+  ts: "2026-12-02T11:41:19Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 入力のブランチ名とパスを runner が変更の範囲と読み、PJR-XBTJ と順番待ちになったため
+  changes:
+    - field: section
+      from: ""
+      to: 入力
+    - field: input
+      from: '["naoji の判断（2026-12-02）: この項目では原因を調べるところまでとし、プロダクトのコードは直さない。直す時期は、調べた結果をもとに naoji が決める。","統合先は `feature/frontend-backend-contract`（上流の `develop` の #517 の merge `c08192c` から 2026-12-02 に切った）。この不具合を残した `it.fails` は `dashboard/src/appFlow.browser.test.tsx` にある。","PJR-J6W1 も、結果の状態で状態の機械が戻るや reset を受け付けないことに見える不具合で、同じ時期に別の実行で調べる。原因が同じかどうかは、この項目でも確かめる。","executor はサンドボックスでブラウザーや開発サーバーを起動できないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。"]'
+      to: '["naoji の判断（2026-12-02）: この項目では原因を調べるところまでとし、プロダクトのコードは直さない。直す時期は、調べた結果をもとに naoji が決める。","この項目はプロダクトのコードを変えないため、区切り 6.6 のブランチとは別に、プロダクトのリポジトリの `develop`（上流の #517 の merge `c08192c`）を統合先にして流す。この不具合を残した `it.fails` は、画面の操作で流れを確かめる Browser Mode のテストのファイルにある。","PJR-J6W1 も、結果の状態で状態の機械が戻るや reset を受け付けないことに見える不具合で、同じ時期に別の実行で調べる。原因が同じかどうかは、この項目でも確かめる。","executor はサンドボックスでブラウザーや開発サーバーを起動できないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。"]'
+  previous_event_id: reg_4b8381e00e0740a4af52d86b614795f8
