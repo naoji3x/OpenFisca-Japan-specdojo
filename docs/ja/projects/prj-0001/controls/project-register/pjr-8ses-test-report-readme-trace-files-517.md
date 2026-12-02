@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8ses-test-report-readme-trace-files-517
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-01T14:44:53Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T11:13:53Z"
+  conclusion: README の 389 行目の遷移の記録の対象の文から一覧を消し、正本を traceTestFiles と言い切った（99b889b）。#517 は 2026-12-02 に c08192c で merge された
   derived_from:
     - PJR-1EB8
   commit_type: docs

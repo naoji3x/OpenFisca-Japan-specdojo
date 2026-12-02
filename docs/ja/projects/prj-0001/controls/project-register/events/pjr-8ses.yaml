@@ -125,3 +125,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_1836950d3f5b4f198fc2e4573b54d199
+- v: 1
+  id: reg_6b0e46e0f9794cdcae708059a1dc7292
+  ts: "2026-12-02T11:13:53Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: specdojo-orchestrator が統合のあとの検査（pytest 70 件、未分類 0 件）と、merge の時点の CI がすべて通ったことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: README の 389 行目の遷移の記録の対象の文から一覧を消し、正本を traceTestFiles と言い切った（99b889b）。#517 は 2026-12-02 に c08192c で merge された
+  previous_event_id: reg_fe197fd2c3ec45cc82d44566dddf7d89
