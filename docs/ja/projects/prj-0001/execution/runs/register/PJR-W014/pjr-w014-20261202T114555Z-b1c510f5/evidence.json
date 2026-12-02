@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-W014",
+  "run_id": "pjr-w014-20261202T114555Z-b1c510f5",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T11:47:42.774Z",
+    "completed_at": "2026-12-02T11:50:05.526Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-w014.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../pjr-w014-frontend-restart-after-result.md      | 84 +++++++++++++++++++---\n .../pipeline-state.json                            | 10 +--\n 2 files changed, 78 insertions(+), 16 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md",
+      "status": "passed",
+      "summary": "--write で整形したあと、check が通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script がない",
+      "reason": "プロジェクトの package.json に `validate:history-links` の script がない"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix <openfisca-japan>/dashboard run test:browser -- src/appFlow.browser.test.tsx",
+      "status": "requires_human",
+      "summary": "サンドボックスでブラウザーを起動できない。統合のあとに orchestrator が流し、2 つの `it.fails` が期待どおり通ることを確かめる"
+    },
+    {
+      "source": "executor",
+      "command": "git -C <openfisca-japan> log --oneline -1",
+      "status": "requires_human",
+      "summary": "サンドボックスで許可されなかった。プロダクトの worktree が `c08192c` かどうかを人が確かめる"
+    }
+  ],
+  "final_message": "PJR-W014 の原因を調べ、個票の影響範囲・対応方針・対応結果・関連ドキュメントを更新した。原因は `result` の状態が `reset` を受け付けず、トップで選んだモードの event が捨てられ、質問の画面の effect が前の答えで `/result` へ移すこと。PJR-J6W1 とは最後の段（effect）だけが共通。案 A〜C と推奨（案 A を PJR-J6W1 と 1 つの変更で、区切り 6.5 のあとすぐに入れる）を記載した。プロダクトのコードとテストは変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "直す時期と案は naoji が決める。推奨は、区切り 6.5 のあとにすぐ、この項目の案 A（`result` に `reset` を足し、`reset` の `exit` で `histories` を空にする）を PJR-J6W1 の案 A（effect を `result` に移ったときだけにする）と 1 つの変更で入れること。前の回の答えも消すかは別に決める必要がある。",
+    "別の問題として、`reset` の状態（`openfisca-japan:dashboard/src/state/questionState.ts` 1576–1591 行）は `histories` と答えを消さない。そのため今も、質問の途中でモードを選び直したあとの `前へ` が前の回の質問へ戻り得る。コードを読んだだけで、動かして確かめてはいない。",
+    "requires_human: executor のサンドボックスで `git -C` が許可されなかった。プロダクトの worktree が `develop` の `c08192c` かどうかは確かめていない。",
+    "requires_human: 統合のあとに orchestrator が `npm --prefix <openfisca-japan>/dashboard run test:browser -- src/appFlow.browser.test.tsx` を流す。2 つの `it.fails` が期待どおり通ること、この項目の `it.fails` が `shown('寝泊まりしている地域')` 待ちで止まることを確かめる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W014/pjr-w014-20261202T114555Z-b1c510f5/executor.log",
+      "bytes": 5948,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+PJR-W014 の原因を突き止め、個票の §3、§4、§5、§6 に書きました。naoji の判断どおり、プロダクトのコードとテストは変えていません。不具合は未解決のまま残っています。
+
+**原因:** 結果の画面に入った状態の機械（`result`）は `back` しか受け付けません（`state/questionState.ts` 1433–1441 行）。そのため、トップでモードを選んだときに `topPage.tsx` 57–64 行が送る `reset`・`見積もりモード`・`next` は 3 つとも捨てられます。`トップへ戻る`（`homeButton.tsx`）が戻すのは Recoil の atom だけで、状態の機械には何も送りません。機械は `result` のまま残り、質問の画面が開くと `question.tsx` 312–337 行の effect が前の答えから結果を作り直して `/result` へ移します。選ぶモードが同じでも違っても起きます。
+
+**もう 1 つの問題:** `reset` の状態（1576–1591 行）は `currentMember` しか戻さず、`histories` と答えは残ります。`result` に `reset` を足すだけで直すと、この点が表に出ます。
+
+**PJR-J6W1 との関係:** 原因の一部は同じです。
+- **共通の部分:** 機械が `result` のまま画面が開き、effect が結果へ飛ばす最後の段。
+- **違う部分:** 機械が `result` に残る理由。こちらは `reset` を受け付けない遷移の欠け、PJR-J6W1 はブラウザーの戻るが event を送らないことです。片方の直し方ではもう片方は直りません。
+
+**直し方の案:**
+- **案 A:** `result` に `reset` を足し、`reset` で `histories` も空にする。1 ファイルで小さく、今の送り方のまま直ります。前の回の答えまで消すかどうかは決める必要があります。
+- **案 B:** トップでモードを選んだときに状態の機械を作り直す。答えも含めてすべて初期値に戻りますが、`App.tsx` など 3 ファイルに広がります。
+- **案 C:** トップの画面で `result` を見て先に `back` を送る。機械は変えませんが、`histories` の問題は残ります。
+
+推奨は、区切り 6.5 のあとすぐに、案 A を PJR-J6W1 の案 A と 1 つの変更で入れることです。Recoil は原因に関わらないため、置き換えを待つ理由がありません。決めるのは naoji です。
+
+**流せなかった確かめ:**
+- **プロダクトのリポジトリの Git:** サンドボックスで許可されませんでした。読んだ worktree が `c08192c` かどうかは確かめていません。
+- **Browser Mode のテスト:** ブラウザーを起動できないため流していません。統合のあとに orchestrator が流す前提です。
+
+個票の整形（Prettier）と markdownlint は通りました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-W014 の原因を調べ、個票の影響範囲・対応方針・対応結果・関連ドキュメントを更新した。原因は `result` の状態が `reset` を受け付けず、トップで選んだモードの event が捨てられ、質問の画面の effect が前の答えで `/result` へ移すこと。PJR-J6W1 とは最後の段（effect）だけが共通。案 A〜C と推奨（案 A を PJR-J6W1 と 1 つの変更で、区切り 6.5 のあとすぐに入れる）を記載した。プロダクトのコードとテストは変えていない。","handoff":["直す時期と案は naoji が決める。推奨は、区切り 6.5 のあとにすぐ、この項目の案 A（`result` に `reset` を足し、`reset` の `exit` で `histories` を空にする）を PJR-J6W1 の案 A（effect を `result` に移ったときだけにする）と 1 つの変更で入れること。前の回の答えも消すかは別に決める必要がある。","別の問題として、`reset` の状態（`openfisca-japan:dashboard/src/state/questionState.ts` 1576–1591 行）は `histories` と答えを消さない。そのため今も、質問の途中でモードを選び直したあとの `前へ` が前の回の質問へ戻り得る。コードを読んだだけで、動かして確かめてはいない。","requires_human: executor のサンドボックスで `git -C` が許可されなかった。プロダクトの worktree が `develop` の `c08192c` かどうかは確かめていない。","requires_human: 統合のあとに orchestrator が `npm --prefix <openfisca-japan>/dashboard run test:browser -- src/appFlow.browser.test.tsx` を流す。2 つの `it.fails` が期待どおり通ること、この項目の `it.fails` が `shown('寝泊まりしている地域')` 待ちで止まることを確かめる。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md","status":"passed","summary":"--write で整形したあと、check が通った"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w014-frontend-restart-after-result.md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"script がない","reason":"プロジェクトの package.json に `validate:history-links` の script がない"},{"command":"npm --prefix <openfisca-japan>/dashboard run test:browser -- src/appFlow.browser.test.tsx","status":"requires_human","summary":"サンドボックスでブラウザーを起動できない。統合のあとに orchestrator が流し、2 つの `it.fails` が期待どおり通ることを確かめる"},{"command":"git -C <openfisca-japan> log --oneline -1","status":"requires_human","summary":"サンドボックスで許可されなかった。プロダクトの worktree が `c08192c` かどうかを人が確かめる"}]}
+</specdojo_executor_evidence>
