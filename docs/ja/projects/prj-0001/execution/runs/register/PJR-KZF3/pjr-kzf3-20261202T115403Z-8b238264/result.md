@@ -54,3 +54,19 @@ specdojo:
 ## 4. 進め方
 
 個票の判断どおり、両方の対応結果の案 A を 1 つの変更として適用した。質問の画面の effect で結果への遷移と開き直しを分け、状態機械の結果の状態に `reset` を足した。前の回の答えは残す。検査は executor で流せたものを流し、npm と npx とブラウザーが要るものは `requires_human` として申し送った。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-KZF3` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                    | exec branch                                | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------------------------- | ------------------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-KZF3` | `openfisca-japan` | `feature/frontend-result-restart-fix` | `feature/frontend-result-back-restart-fix` | merged | not applicable | `19eb942f46209036ab29bfc87685a44ca0486d01` | 2026-12-02T12:02:11.085Z |
+
+<!-- markdownlint-enable MD013 -->
