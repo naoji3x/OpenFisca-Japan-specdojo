@@ -12,7 +12,7 @@ specdojo:
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T03:15:10Z"
-  due_on: "2026-11-30"
+  due_on: "2026-12-10"
   derived_from:
     - PJR-XE4E
 ---
