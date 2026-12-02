@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-KZF3",
+  "run_id": "pjr-kzf3-20261202T115403Z-8b238264",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T11:55:01.913Z",
+    "completed_at": "2026-12-02T12:01:40.221Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-kzf3.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-kzf3-frontend-result-back-restart-fix.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/appFlow.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/question.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-kzf3-frontend-result-back-restart-fix.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/appFlow.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/questions/question.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/state/questionState.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/viewpoints.yaml",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-kzf3-frontend-result-back-restart-fix.md   | 51 ++++++++++++++++++----\n .../pipeline-state.json                            | 10 ++---\n 2 files changed, 48 insertions(+), 13 deletions(-)\n[openfisca-japan]\ndashboard/src/appFlow.browser.test.tsx          | 10 ++---\n dashboard/src/components/questions/question.tsx | 24 ++++++++++--\n dashboard/src/state/questionState.test.ts       | 52 +++++++++++++++++++++++++\n dashboard/src/state/questionState.ts            |  6 +++\n docs/frontend_test_note.md                      | 14 +++----\n tools/test_report/viewpoints.yaml               | 10 ++---\n 6 files changed, 95 insertions(+), 21 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "Regenerated the generated section of docs/frontend_test_note.md; a second run after the manual edit left the sha256 unchanged (no generated diff)"
+    },
+    {
+      "source": "executor",
+      "command": "make test-report",
+      "status": "passed",
+      "summary": "961 tests collected (unit 788, component 143, E2E 30); 0 unclassified; the new test is classified as transition:back"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report",
+      "status": "passed",
+      "summary": "64 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-kzf3-frontend-result-back-restart-fix.md",
+      "status": "passed",
+      "summary": "Formatted the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-kzf3-frontend-result-back-restart-fix.md",
+      "status": "passed",
+      "summary": "No findings"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (4 changed dashboard files)",
+      "status": "passed",
+      "summary": "The project repository's Prettier, run on the four changed dashboard files, reports them formatted; the dashboard's own pretty:check still needs to run"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan/dashboard after integration; npx in the product repository was not allowed in the sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan/dashboard after integration; npm in the product repository was not allowed in the sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan/dashboard after integration; npm in the product repository was not allowed in the sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan/dashboard after integration; confirm the state machine path tests pass unchanged and the new reset test passes"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui",
+      "status": "requires_human",
+      "summary": "Needs a browser; confirm the two tests in appFlow.browser.test.tsx that were it.fails now pass as it"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "requires_human",
+      "summary": "Run in openfisca-japan/dashboard after integration; npm in the product repository was not allowed in the sandbox"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e",
+      "status": "requires_human",
+      "summary": "Run after npm run build; needs a browser; expect 30 tests"
+    },
+    {
+      "source": "executor",
+      "command": "npm run dev (manual StrictMode check of back after browser back from the result)",
+      "status": "requires_human",
+      "summary": "Needs a dev server and a browser; confirm that 子どもの人数 appears"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "catalog_path is not set",
+      "reason": "prj-0001 does not set catalog_path in .specdojo/specdojo.config.json"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "No script",
+      "reason": "The project repository's package.json has no validate:history-links script"
+    }
+  ],
+  "final_message": "Applied option A of both PJR-J6W1 and PJR-W014 in openfisca-japan:dashboard/src/components/questions/question.tsx (navigate to /result only on the transition into result; send back once when the screen opens while the machine is in result) and openfisca-japan:dashboard/src/state/questionState.ts (result accepts reset; leaving reset empties histories but keeps answers). Turned the two it.fails in openfisca-japan:dashboard/src/appFlow.browser.test.tsx back into it, added a reset-after-result test to openfisca-japan:dashboard/src/state/questionState.test.ts, updated openfisca-japan:tools/test_report/viewpoints.yaml (classification and descriptions) and openfisca-japan:docs/frontend_test_note.md (manual section edited, generated section regenerated). Confirmed by reading code that answers from the previous mode leak into the household JSON (convert.ts); not fixed. Updated the ticket's work table and results. dashboard npm/npx checks could not run in the sandbox.",
+  "completion_status": "complete",
+  "handoff": [
+    "After integration, run in openfisca-japan/dashboard: `npx tsc --noEmit`, `npm run lint`, `npm run pretty:check`, `npm run test`, `npm run test:ui`, `npm run build`, then `npm run test:e2e` (30 tests). The executor sandbox did not allow npm or npx in the product repository.",
+    "Check by hand that StrictMode does not send `back` twice: `npm run dev`, finish かんたん見積もり to the result, press browser back. `子どもの人数` should appear; `配偶者はいますか？` means `back` was sent twice. The Browser Mode tests do not use StrictMode, so they cannot catch this.",
+    "Answers from the previous mode leak in, not fixed: `toOpenFiscaHousehold` in dashboard/src/state/convert.ts reads every answer regardless of mode (only disaster-only fields are gated by `isDisasterMode`), so choosing another mode after a result still sends old answers such as `年齢`, `預貯金`, `仕事`, `家を借りたいですか？` and `困りごとはありますか？`. Whether to fix this needs naoji's decision (details in ticket 5.2).",
+    "Known downside of option A: using browser forward to reach /result shows the previous household's result.",
+    "Work item 4 in the ticket stays `open` until the orchestrator has run the npm/npx checks above."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KZF3/pjr-kzf3-20261202T115403Z-8b238264/executor.log",
+      "bytes": 8251,
+      "truncated": false
+    }
+  ]
+}

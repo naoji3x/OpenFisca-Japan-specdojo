@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-KZF3",
+  "run_id": "pjr-kzf3-20261202T115403Z-8b238264",
+  "updated_at": "2026-12-02T12:02:11.089Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T11:55:01.913Z",
+      "completed_at": "2026-12-02T12:01:40.721Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KZF3/pjr-kzf3-20261202T115403Z-8b238264/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-02T12:01:40.726Z",
+      "completed_at": "2026-12-02T12:01:52.040Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KZF3/pjr-kzf3-20261202T115403Z-8b238264/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T11:54:04.983Z",
+      "completed_at": "2026-12-02T11:55:01.905Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T12:01:52.094Z",
+      "completed_at": "2026-12-02T12:02:11.089Z",
+      "artifact_ref": null,
+      "repos": {
+        "openfisca-japan": {
+          "status": "merged",
+          "commit": "19eb942f46209036ab29bfc87685a44ca0486d01",
+          "merged_at": "2026-12-02T12:02:06.684Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-02T12:02:06.687Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KZF3/pjr-kzf3-20261202T115403Z-8b238264/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KZF3/pjr-kzf3-20261202T115403Z-8b238264/result.md"
+  },
+  "integration_branches": {
+    "openfisca-japan": "feature/frontend-result-restart-fix"
+  }
+}

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -48,17 +48,52 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                              | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------- | ---- | ---- | ---- |
-| 1   | 結果の画面への移り方と、結果のあとの reset を直す | DEV  | open | -    |
-| 2   | `it.fails` を戻し、状態の機械のテストを足す       | DEV  | open | -    |
-| 3   | 前の答えの混ざりを調べて書く                      | DEV  | open | -    |
-| 4   | 文書を直し、統合のあとに検査とレポートを流す      | DEV  | open | -    |
+| No  | 作業                                              | 担当 | 状態 | メモ                                                                                                                               |
+| --- | ------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 結果の画面への移り方と、結果のあとの reset を直す | DEV  | done | 5.1                                                                                                                                |
+| 2   | `it.fails` を戻し、状態の機械のテストを足す       | DEV  | done | 5.1                                                                                                                                |
+| 3   | 前の答えの混ざりを調べて書く                      | DEV  | done | 5.2                                                                                                                                |
+| 4   | 文書を直し、統合のあとに検査とレポートを流す      | DEV  | open | 文書と `make test-report` は済み。npm・npx の検査（5.3）は executor のサンドボックスで許可されず、統合のあとに orchestrator が流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+PJR-J6W1 と PJR-W014 の案 A を 1 つの変更で入れた。行番号は `openfisca-japan:` からの相対パスで書く。
+
+### 5.1 変更
+
+| ファイル                                                       | 内容                                                                                                                                                                                                                                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dashboard/src/components/questions/question.tsx` 312–355 行   | 直前に見た状態を `useRef`（初期値 `null`）で持つ。`result` に「移ったとき」（直前が `result` 以外）だけ世帯を作って `/result` へ移す。画面を開いたとき（直前が `null`）に `result` なら `back` を送り、最後の質問へ戻す                                                         |
+| `dashboard/src/state/questionState.ts` 1438–1444・1586–1590 行 | `result` に `reset: { target: 'reset' }` を足した。`reset` の状態の `exit` で `histories` を空に戻す。答えは消さない。`topPage.tsx` の送り方は変えていない                                                                                                                      |
+| `dashboard/src/appFlow.browser.test.tsx` 262・278 行           | 2 件の `it.fails` を `it` に戻し、「Known defect」の注記を今の動きに直した。名前とタグは変えていない                                                                                                                                                                            |
+| `dashboard/src/state/questionState.test.ts` 6537 行〜          | 「結果のあとに最初の質問に戻り、履歴を空にして回答を残す」を足した（かんたん見積もりで `result` まで進め、`reset` のあと `見積もりモード`・`histories` が空・`currentMember` があなた・答えが残ることを確かめる）                                                               |
+| `tools/test_report/viewpoints.yaml`                            | 足したテストを既存の `reset` のテストと同じ `classification_rules`（`transition:back`）に入れた。`test_descriptions`（`questionState.test.ts`・`questionState.model.test.ts`・`appFlow.browser.test.tsx`）と「質問」の `risks` から `it.fails` の記載を除き、今の動きに合わせた |
+| `docs/frontend_test_note.md`                                   | 手で書く「保証していないこと・既知の制約」の 6 と「答え直し」の根拠を、別のモードを選び直したときに前の回の答えが送る世帯に入ることと、それを確かめるテストがないことに書き換えた。生成の区間は `report.py --write-test-note` で作り直した                                      |
+
+StrictMode で `back` が 2 回送られないことの確かめ方: `main.tsx` は `React.StrictMode` で描き、React 18.3 の StrictMode は同じ fiber で effect を 2 回動かすため ref は保たれる。1 回目は直前が `null` で `back` を送って ref を `result` にし、2 回目は同じ描画の `state.value`（`result`）と直前の `result` を比べて何もしない。テストの `TestProviders` は StrictMode を使わないため、画面のテストではこれを確かめられない。人の確かめは、`npm run dev` でかんたん見積もりを結果まで進め、ブラウザーで戻ったときに `子どもの人数`（`back` が 2 回なら `配偶者はいますか？`）が出ることを見る（`requires_human`）。
+
+### 5.2 前の答えの混ざり
+
+混ざる。直していない。
+
+- `dashboard/src/state/convert.ts` の `toOpenFiscaHousehold`（83 行〜）は、見積もりモードで分けずに context のすべての答えを読む。分けるのは地震被災者支援だけの項目（90–92 行の `isDisasterMode` と 343・606・1367 行の分岐）である。
+- 例: くわしく見積もりで答えたあと、結果のあとにかんたん見積もりを選ぶと、かんたん見積もりで聞かない「あなた」の `年齢`（98–102 行、誕生年月日）・`預貯金`（113–116 行）・`仕事`（119–122 行）・`家を借りたいですか？`（1358–1363 行、住宅入居費）が送る世帯に入る。`toFrontendHousehold`（1433 行〜）も `困りごとはありますか？` を読み、候補の制度に入る。
+- 地震被災者支援から別のモードへ選び直したときは、被災の項目は `isDisasterMode` で外れるため混ざらない。子どもは `子どもの人数`（633–636 行）の数だけ送るため、減らした分は混ざらない。
+- 同じことは、質問の途中でモードを選び直すときにも今までどおり起きる。
+
+### 5.3 確かめに使ったコマンドと結果
+
+| 確かめ                                                                                                                                            | 結果                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python tools/test_report/report.py --write-test-note`（プロダクトのリポジトリのルート）                                                          | 生成の区間を作り直した。手で直したあとにもう一度流し、`sha256sum` が同じ（生成の差が残らない）ことを確かめた                                |
+| `make test-report`                                                                                                                                | 961 件（単体 788・コンポーネント 143・E2E 30）を集め、未分類のテストは 0 件。足したテストは `transition:back` に分類された                  |
+| `python -m pytest tools/test_report`                                                                                                              | 64 件が通った                                                                                                                               |
+| `dashboard` の `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`・`npm run test`・`npm run test:ui`・`npm run build`・`npm run test:e2e` | `requires_human`。executor のサンドボックスでプロダクトのリポジトリの npm・npx が許可されず、流していない。統合のあとに orchestrator が流す |
+| StrictMode での `back` の回数（5.1）                                                                                                              | `requires_human`。開発サーバーとブラウザーを使うため                                                                                        |
+
+残課題: 5.2 の混ざりは直していない。直すかどうかは naoji の判断が要る。ブラウザーの進むで `/result` へ移ったときは、前の世帯の結果が出る（案 A の欠点）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-j6w1-frontend-back-from-result|PJR-J6W1]]: 結果の画面からブラウザーで戻ると答え直せない不具合の原因と案 A（派生元）。
+- [[prj-0001:pjr-w014-frontend-restart-after-result|PJR-W014]]: 結果のあとにモードを選び直すと前の結果に戻される不具合の原因と案 A（派生元）。
