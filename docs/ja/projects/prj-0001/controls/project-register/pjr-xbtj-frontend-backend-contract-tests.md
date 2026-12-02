@@ -42,13 +42,10 @@ specdojo:
 - **契約の入力**: 条件（世帯の型・人数・年齢・収入の帯・居住地・災害の状況・モードなど）の組み合わせの表を、プロダクトリポジトリに置く（形式と置き場所は executor が決める）。2 つの条件の組み合わせがどれも一度は出るように絞り（ペアワイズ）、絞り方と件数の理由を「5. 対応結果」に書く。
 - **世帯の JSON を作る**: 表の各行から、フロントエンドの実際の変換のコード（`src/state/convert.ts` など）を通して、`/calculate` に送る世帯の JSON を作り、ファイルに残す（手で書かない）。作り直して差がないかを確かめる手段（`make check-docs` のような差分の確認）を用意する。
 - **契約テスト**: 残した世帯の JSON をそれぞれ `create_app` の `/calculate` に送り、エラーにならず、フロントエンドが結果の画面で読む変数がすべて応答にあることを、pytest で確かめる。`make` の target（例: `make test-contract`）で流せるようにする。金額の正しさは確かめない（バックエンドの YAML のテストが担う）。
-- **モックを本物から作り直す**: `src/mocks/calculate/*.request.json` を `create_app` の `/calculate` に送って `*.response.json` を作り直す道具を作る。今のモックとの差があれば知らせる（差がある場合は、作り直すかどうかを「5. 対応結果」に書き、作り直したら story・Browser Mode・E2E が通ることを確かめる）。
-- **モックを OpenAPI の仕様で確かめる**: `create_app` の `/spec` から仕様を取り、`src/mocks/calculate/*.request.json` が `SituationInput` に、`*.response.json` が `SituationOutput` に合うことを確かめる。合わないもの（知らない変数・entity・型の誤りなど）は、場所つきで失敗にする。E2E と見た目の比較が使う固定の応答（`page.route` で返す JSON）と、MSW の handler が返す JSON も対象にする。検査には `jsonschema` を使う（`setup.py` の `dev` に足す。`setup.py` の変更の案は対応結果に書き、反映は naoji の承認のもとで行う）。足したあとに、きれいな環境で `make install`・`make test` が通り、ほかの依存の版が入れ替わっていないことを確かめる。仕様で確かめられない点（期間の書き方、値の範囲など）は対応結果に書く。本物から作り直す確かめとは別に、仕様だけで流せる速い検査にする。
 - **変数の名前の照合**: フロントエンドのコードが使う変数の名前（世帯の JSON の入力と、結果で読む変数）が、OpenFisca の制度の定義にあるかを機械的に確かめる。ないものがあれば失敗にする。
-- **smoke を本物で流す切り替え**: 環境変数（名前は executor が決める）を指定したときだけ、E2E が `/calculate` を横取りせず本物のバックエンドへ送るようにする。そのときは金額を確かめず、結果の画面が出て、制度が 1 つ以上表示されることを確かめる。指定しないときの動きと件数（25 件）は変えない。流し方を `dashboard/e2e/` か `tools/test_report/README.md` に書く。
-- **テストの全体の文書**: `docs/test_note.md`（全体の入口）の契約テストの節を、足した契約テスト・照合・モックの検査に合わせて直す。何があるか・数（数え方と時点つき）・流し方と CI・残っていることを書き、予定や登録簿の ID は書かない。`docs/frontend_test_note.md` の「保証していないこと」の契約テストの記載も合わせて直す。
-- **レポート**: PJR-67TM の `make test-report` のレポートに「契約」の段階を足し、条件の表の組み合わせのうちどれを通したか、照合で見つかった変数の名前の食い違い、モックと本物の差を出す。
-- pytest のテストと契約テストが通る。`make test`・`make check-syntax-errors`・`make check-style` が通る。`dashboard` で `npm run test`・`test:ui`・`build`・`lint`・`pretty:check` と、`npm run test:e2e`（モックを使う通常の 25 件）が通る。本物のバックエンドでの smoke は `requires_human` としてよく、統合のあとに orchestrator が流す。
+- **テストの全体の文書**: `docs/test_note.md`（全体の入口）の契約テストの節を、足した契約テストと照合に合わせて直す。何があるか・数（数え方と時点つき）・流し方と CI・残っていることを書き、予定や登録簿の ID は書かない。`docs/frontend_test_note.md` の「保証していないこと」の契約テストの記載も合わせて直す。
+- **レポート**: `make test-report` のレポートに「契約」の段階を足し、条件の表の組み合わせのうちどれを通したかと、照合で見つかった変数の名前の食い違いを出す。今のレポートの、Markdown のサマリーと CSV の詳細の分け方に合わせる。
+- pytest のテストと契約テストが通る。`make test`・`make check-syntax-errors`・`make check-style` が通る。`dashboard` で `npm run test`・`test:ui`・`build`・`lint`・`pretty:check` と、`npm run test:e2e`（モックを使う通常の 30 件）が通る。サンドボックスで流せない検査は `requires_human` としてよく、統合のあとに orchestrator が流す。
 - 上流の文書・コード・コメントに、登録簿の ID やリンクを書かない。登録簿との対応は commit メッセージの `Refs:` 行だけで取る。
 - 保護された設定（`.github/workflows/**` など）は書き換えない。CI で流す案があれば、変更案（差分）を「5. 対応結果」と報告の `handoff` に書く。反映は naoji の承認のもとで行う。
 
