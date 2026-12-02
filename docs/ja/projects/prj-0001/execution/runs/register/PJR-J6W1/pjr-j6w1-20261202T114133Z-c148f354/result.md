@@ -43,3 +43,19 @@ specdojo:
 ## 4. 進め方
 
 プロダクトのコードは直さず、状態の機械と画面の effect を読んで原因を特定した。結果を個票に記録し、PJR-W014 との共通点と相違点、修正案 A〜C を整理した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-J6W1` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch | exec branch                         | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ----------------- | ------------------ | ----------------------------------- | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-J6W1` | `openfisca-japan` | `develop`          | `feature/frontend-back-from-result` | unchanged | not applicable | not applicable (no changes) | 2026-12-02T11:45:51.308Z |
+
+<!-- markdownlint-enable MD013 -->
