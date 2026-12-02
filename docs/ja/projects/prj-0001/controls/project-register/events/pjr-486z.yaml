@@ -150,3 +150,16 @@
       from: "-"
       to: 消した 313 件に壊し方 1,398 件を当て、本物の 624 行すべてを道すじのテストが見つけた（空き 0 件）。2 件は消したテストがもともと保存を確かめられていなかった
   previous_event_id: reg_137094996fda4fa4ae38238d7c56579a
+- v: 1
+  id: reg_03eaf00e85cf45478d641bab7ef778a8
+  ts: "2026-12-02T11:14:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: "#517 の merge のあとに使い捨てのブランチを消したため"
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_ba3cdacdcb53466487bd807bfeb83a9b
