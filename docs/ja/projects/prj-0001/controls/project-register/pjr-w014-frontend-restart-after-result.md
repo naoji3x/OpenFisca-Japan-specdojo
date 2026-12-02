@@ -25,9 +25,10 @@ specdojo:
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- naoji の判断（2026-12-02）: この項目では原因を調べるところまでとし、プロダクトのコードは直さない。直す時期は、調べた結果をもとに naoji が決める。
+- 統合先は `feature/frontend-backend-contract`（上流の `develop` の #517 の merge `c08192c` から 2026-12-02 に切った）。この不具合を残した `it.fails` は `dashboard/src/appFlow.browser.test.tsx` にある。
+- PJR-J6W1 も、結果の状態で状態の機械が戻るや reset を受け付けないことに見える不具合で、同じ時期に別の実行で調べる。原因が同じかどうかは、この項目でも確かめる。
+- executor はサンドボックスでブラウザーや開発サーバーを起動できないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。
 
 ## 3. 影響範囲
 
