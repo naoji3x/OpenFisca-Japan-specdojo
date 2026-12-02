@@ -41,3 +41,19 @@ specdojo:
 ## 4. 進め方
 
 プロダクトのコードは変えず、原因の調査結果を個票の影響範囲・対応方針・対応結果・関連ドキュメントに反映した。直す時期と案の選択は naoji の判断に残し、ブラウザーで流す確認は統合後に orchestrator が行う前提とした。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-W014` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch | exec branch                             | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ----------------- | ------------------ | --------------------------------------- | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0001:PJR-W014` | `openfisca-japan` | `develop`          | `feature/frontend-restart-after-result` | unchanged | not applicable | not applicable (no changes) | 2026-12-02T11:50:18.288Z |
+
+<!-- markdownlint-enable MD013 -->
