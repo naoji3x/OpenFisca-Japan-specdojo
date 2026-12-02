@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-8XWT",
   "run_id": "pjr-8xwt-20261202T143404Z-228208ac",
-  "updated_at": "2026-12-02T15:02:53.479Z",
+  "updated_at": "2026-12-02T15:03:00.573Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,23 +21,22 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "claude-reporter",
       "attempts": 2,
       "started_at": "2026-12-02T15:02:53.479Z",
-      "completed_at": null,
+      "completed_at": "2026-12-02T15:03:00.573Z",
       "artifact_ref": null,
       "repos": {
         "openfisca-japan": {
-          "status": "pending",
-          "commit": null,
-          "merged_at": null
+          "status": "merged",
+          "commit": "2fc6f31a026c10fe7006c1f8d25a4abb6927853e",
+          "merged_at": "2026-12-02T15:02:59.625Z"
         },
         "project": {
-          "status": "failed",
+          "status": "merged",
           "commit": null,
-          "merged_at": null,
-          "error": "uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/pipeline-state.json"
+          "merged_at": "2026-12-02T15:02:59.626Z"
         }
       }
     }

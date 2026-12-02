@@ -51,3 +51,19 @@ specdojo:
 ## 4. 進め方
 
 前の実行で agent が混在していたため、作業ツリーの変更をすべて読み直して完了条件と照らした。モックはツールで作り直し、手では値を書かなかった。作り直した値を個票の 7 つの値と照合し、期待値を持つテストと文書を合わせたうえで、unit、UI、E2E、契約テストを流して確かめた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-8XWT` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                                  | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | -------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-8XWT` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/frontend-calculate-mocks-from-real` | merged | not applicable | `2fc6f31a026c10fe7006c1f8d25a4abb6927853e` | 2026-12-02T15:03:00.572Z |
+
+<!-- markdownlint-enable MD013 -->
