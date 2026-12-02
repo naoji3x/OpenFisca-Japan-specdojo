@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-XE4E"]'
+- v: 1
+  id: reg_3ceb2327202341f79b0c62c18e20b7e5
+  ts: "2026-12-02T11:38:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: naoji の判断（2026-12-02）で、原因の調査を 12-10 までに行うため
+  changes:
+    - field: due
+      from: "2026-11-30"
+      to: "2026-12-10"
+  previous_event_id: reg_a46d955245d541f48884f671dd417921
