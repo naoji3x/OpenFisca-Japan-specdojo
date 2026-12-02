@@ -12,7 +12,7 @@ specdojo:
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-03T03:24:39Z"
-  due_on: "2026-11-30"
+  due_on: "2026-12-10"
   depends_on:
     - PJR-67TM
   commit_type: test
