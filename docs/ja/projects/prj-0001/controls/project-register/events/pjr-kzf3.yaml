@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_467f71e604c7443085d79cadbd96248f
+  ts: "2026-12-02T11:53:30Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: naoji の判断（2026-12-02）で、J6W1 と W014 を案 A で 1 つの変更として直すため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 結果のあとにブラウザーで戻ったときとモードを選び直したときに、答え直せるようにする
+    - field: description
+      from: ""
+      to: 結果の画面からブラウザーで戻ると答え直せない不具合と、結果のあとにトップから同じモードを選ぶと前の結果に戻される不具合を、両方の調査の案 A で 1 つの変更として直す
+    - field: input
+      from: ""
+      to: '["naoji の判断（2026-12-02）: PJR-J6W1（結果の画面からブラウザーで戻ると答え直せない）と PJR-W014（結果のあとにトップから同じモードを選ぶと前の結果に戻される）を、1 つの変更で、両方の対応結果の案 A で直す。直す時期は区切り 6.5 のすぐあとで、区切り 6.6 とは別の小さな PR にする。","naoji の判断（2026-12-02）: 結果のあとにモードを選び直したとき、前の回の答えは消さずに残す（質問の途中でモードを選び直すときの今の動きと同じ）。","原因と行の位置は、PJR-J6W1 と PJR-W014 の対応結果の「原因」と「直し方の案」にある。状態の機械は App で 1 つだけ作られ、結果の状態は `back` だけを受け付ける。質問の画面の effect は、状態が結果なら、結果へ移ったときだけでなく開き直したときにも結果の画面へ移す。","プロダクトのリポジトリの統合先は、`develop`（上流の #517 の merge `c08192c`）から 2026-12-02 に切ったこの項目用のブランチである。","executor はサンドボックスで、プロダクトのリポジトリの npm・node・make・git や、ブラウザーを流せないことがある。流せない検査は `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。依存は足さない。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-J6W1","PJR-W014"]'
+    - field: commit_type
+      from: ""
+      to: fix
+    - field: commit_scope
+      from: ""
+      to: dashboard
