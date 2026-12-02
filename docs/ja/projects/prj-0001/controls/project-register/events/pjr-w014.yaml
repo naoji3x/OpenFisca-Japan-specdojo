@@ -122,3 +122,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_e39675ac13d54c26b2711ada3ed17957
+- v: 1
+  id: reg_93e036cba25e42ca86d94aa68ef6139b
+  ts: "2026-12-02T11:53:53Z"
+  action: update
+  actor: naoji
+  from_status: review
+  to_status: review
+  reason: 調査の結果をもとに、案 A で PJR-J6W1 と 1 つの変更で直すと決めたため
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_c34d7ac1e8bd48b2bf5d2e19ec3fc3d4
