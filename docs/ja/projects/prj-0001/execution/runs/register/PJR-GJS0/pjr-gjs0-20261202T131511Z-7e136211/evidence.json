@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-GJS0",
+  "run_id": "pjr-gjs0-20261202T131511Z-7e136211",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T13:16:09.235Z",
+    "completed_at": "2026-12-02T13:35:38.387Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-gjs0.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gjs0-frontend-mock-regen-spec-real-smoke.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:Makefile",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DetailedCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/SimpleCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/conftest.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/calculate_mocks.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate_mocks_real.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate_mocks_spec.py",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gjs0-frontend-mock-regen-spec-real-smoke.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:Makefile",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DetailedCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DisasterCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/SimpleCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/conftest.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/README.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/calculate_mocks.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate_mocks_real.py",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate_mocks_spec.py",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 17,
+    "summary": "...pjr-gjs0-frontend-mock-regen-spec-real-smoke.md | 36 +++++++++++++++++-----\n .../pipeline-state.json                            | 10 +++---\n 2 files changed, 33 insertions(+), 13 deletions(-)\n[openfisca-japan]\nMakefile                                  | 16 ++++++\n dashboard/e2e/DetailedCalculation.spec.ts | 35 ++++++------\n dashboard/e2e/DisasterCalculation.spec.ts |  9 ++--\n dashboard/e2e/SimpleCalculation.spec.ts   |  9 ++--\n dashboard/e2e/helpers.ts                  | 27 ++++++++++\n docs/dev_note.md                          | 24 ++++-----\n docs/frontend_test_note.md                |  8 +--\n docs/test_note.md                         | 24 ++++++---\n tests/contract/conftest.py                | 53 +++++++++++++++---\n tools/test_report/README.md               | 42 ++++++++++++---\n tools/test_report/report.py               | 90 ++++++++++++++++++++++++++-----\n tools/test_report/test_report.py          | 53 +++++++++++++++---\n 12 files changed, 302 insertions(+), 88 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json",
+      "status": "passed",
+      "summary": "openfisca-japan: 220 件のうち 216 passed・4 xfailed。既知の食い違いは `住宅入居費` の 1 件、モックと本物の既知の差は 3 件。`make test-contract` の中身と同じコマンド"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "openfisca-japan: 72 passed"
+    },
+    {
+      "source": "executor",
+      "command": "make test-contract",
+      "status": "requires_human",
+      "summary": "サンドボックスで `make` に承認が要る。同じ pytest のコマンドは通った。統合のあとに orchestrator が流す"
+    },
+    {
+      "source": "executor",
+      "command": "make test",
+      "status": "requires_human",
+      "summary": "サンドボックスで `make`・`openfisca test` に承認が要る。バックエンドのコードは変えていない。統合のあとに orchestrator が流す"
+    },
+    {
+      "source": "executor",
+      "command": "make check-syntax-errors",
+      "status": "requires_human",
+      "summary": "サンドボックスで `make` に承認が要る。変えた Python と `tests/` は pytest の中の compileall で通った"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "サンドボックスで `make`・`flake8`・`ruff` に承認が要る。変えた Python のファイルは pytest の中の flake8 の API でエラー 0。`ruff` の TID・COM の規則は目で確かめた"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "passed",
+      "summary": "dashboard: 9 files・787 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui",
+      "status": "passed",
+      "summary": "dashboard: 14 files・141 passed・2 expected fail（143）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "dashboard: built"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "dashboard: ESLint（src）でエラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "dashboard: 全ファイルが Prettier の形"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "summary": "dashboard: モックを使う通常の E2E 30 passed。`npx playwright test --list` も 30 件のまま"
+    },
+    {
+      "source": "executor",
+      "command": "E2E_REAL_BACKEND=1 npm run test:e2e",
+      "status": "requires_human",
+      "summary": "サンドボックスでバックエンド（`make serve-local`）を起動できない。統合のあとに orchestrator が、50000 番にバックエンドを起動してから流す"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-gjs0-frontend-mock-regen-spec-real-smoke.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-gjs0-frontend-mock-regen-spec-real-smoke.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "script がない",
+      "reason": "プロジェクトリポジトリの package.json に `validate:history-links` の script がない"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "catalog_path がない",
+      "reason": "`.specdojo/specdojo.config.json` の prj-0001 に `catalog_path` が設定されていない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "script がなく、YAML も変えていない",
+      "reason": "package.json に `validate:schema:file` がなく、変えた `*.yaml`・`*.yml` もない"
+    }
+  ],
+  "final_message": "モックを本物から作り直す道具（`make calculate-mocks`・`make check-calculate-mocks`）、`/spec` の OpenAPI での速い検査（`make check-calculate-mocks-spec`。8 ファイルとも合う）、E2E の smoke を本物のバックエンドで流す切り替え（`E2E_REAL_BACKEND=1`）を作った。本物との差は `benefit-only`・`both`・`loan-only` にあり、作り直さずに理由つきの既知の差（strict の `xfail`）として記録した。レポートの「契約」の節と `calculate_mocks.csv`、テストの文書、個票を更新した。契約テストは 216 passed・4 xfailed、道具の pytest は 72 passed。dashboard の test・test:ui・build・lint・pretty:check・test:e2e（30 件）も通った。本物での smoke と `make test`・`make check-syntax-errors`・`make check-style` は、サンドボックスで承認が要るため流していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "モックを作り直すかは naoji の判断を待つ。今は `benefit-only`・`both`・`loan-only` の金額が本物と違い（例: `loan-only` の `緊急小口資金` はモック 200000、本物 100000）、`tests/contract/test_calculate_mocks_real.py` の `KNOWN` に strict の `xfail` で記録した。作り直すなら `make calculate-mocks` のあとで `KNOWN` から消し、E2E（`expectLoanResult` の `~15 万円/月`・`~20 万円` と `児童扶養手当 1~4.5 万円/月`）、story・Browser Mode の金額、見た目の比較の期待値（`e2e/visual/docker.sh`）を直す。",
+    "`jsonschema >= 4.0.0, < 5.0.0` は `viewpoints.yaml` の検査のために、もう `setup.py` の `extras_require[\"dev\"]` にある。仮想環境にも 4.26.0 がある。そのため `setup.py` は変えておらず、きれいな環境での `make install` の確かめも要らない。PR の本文には、モックの仕様の検査が `dev` の `jsonschema` を使うことを目立つように書く。",
+    "統合のあとに orchestrator が流すもの: `make test`、`make check-syntax-errors`、`make check-style`、`make test-contract`。サンドボックスでは `make`・`openfisca`・`flake8`・`ruff` に承認が要った。代わりに `make test-contract` と同じ pytest のコマンドを流し、変えた Python のファイルを pytest の中から flake8 の API と compileall に通して確かめた。バックエンドのコード（`openfisca_japan/`）は変えていない。",
+    "統合のあとに本物のバックエンドで smoke を流す: 1 つめの端末で `make serve-local`（または `make serve-dev`・`docker compose up -d openfisca`）を起動する。2 つめの端末で `cd dashboard && npm run build && E2E_REAL_BACKEND=1 npm run test:e2e` を流す。30 件が通ることを確かめる。",
+    "CI の案（反映していない。naoji の承認が要る）: 仕様の検査と本物との比べは `make test-contract` の中にあり、今の `.github/workflows/test_backend.yml` で流れるので変更は要らない。本物での smoke を CI でも流すなら、`.github/workflows/test_frontend.yml` に `real-backend-smoke` ジョブを足す。手順は次の順にする: `actions/checkout@v4` → `actions/setup-python@v5`（3.11）→ `make install` → `make serve-local &` → `actions/setup-node@v3`（26.4.0）→ `npm ci`（`working-directory: ./dashboard`）→ `npx playwright install --with-deps chromium` → `npm run build` → `curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://localhost:50000/spec` → `E2E_REAL_BACKEND=1 npx playwright test --project chromium`。",
+    "仕様で確かめられない点: 期間の書き方（`ETERNITY`・日付・月）が変数の定義と合うか、値の範囲、役割（`親一覧` など）に書いた世帯員がいるか。仕様は null の値を許さないため、送るもの（`*.request.json`）を確かめるときだけ、変数の値に null を足して照らす。",
+    "個票は `feature/frontend-backend-contract` に積むと書いているが、`.specdojo/specdojo.config.json` の `integration_branch` は `feature/frontend-test-upgrade` である。どちらに統合するかを runner か naoji が確かめる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GJS0/pjr-gjs0-20261202T131511Z-7e136211/executor.log",
+      "bytes": 11216,
+      "truncated": false
+    }
+  ]
+}

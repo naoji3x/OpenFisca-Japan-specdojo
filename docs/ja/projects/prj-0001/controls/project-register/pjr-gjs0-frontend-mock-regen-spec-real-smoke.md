@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -55,17 +55,37 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                 | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------------------------------------------ | ---- | ---- | ---- |
-| 1   | モックを本物から作り直す道具を作り、差を確かめる                                     | DEV  | open | -    |
-| 2   | モックを OpenAPI の仕様で確かめる検査を作る（`jsonschema` を足す案は対応結果に書く） | DEV  | open | -    |
-| 3   | smoke を本物のバックエンドで流す切り替えを作る                                       | DEV  | open | -    |
-| 4   | レポートと、テストの全体の文書に足す                                                 | DEV  | open | -    |
+| No  | 作業                                                                                 | 担当 | 状態 | メモ                                                                                                                                       |
+| --- | ------------------------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | モックを本物から作り直す道具を作り、差を確かめる                                     | DEV  | done | `make calculate-mocks`・`make check-calculate-mocks`。差は 3 組にあり、作り直さずに既知の差として記録した（対応結果 1）                    |
+| 2   | モックを OpenAPI の仕様で確かめる検査を作る（`jsonschema` を足す案は対応結果に書く） | DEV  | done | `make check-calculate-mocks-spec`。8 ファイルとも合う。`jsonschema` は `setup.py` の `dev` に既にあり、変えていない（対応結果 2）          |
+| 3   | smoke を本物のバックエンドで流す切り替えを作る                                       | DEV  | done | `E2E_REAL_BACKEND=1`。モックの 30 件は通った。本物での実行は統合のあとに orchestrator が流す（対応結果 3）                                 |
+| 4   | レポートと、テストの全体の文書に足す                                                 | DEV  | done | 「契約」の節と `calculate_mocks.csv`、`docs/test_note.md`・`docs/frontend_test_note.md`・`docs/dev_note.md`・`tools/test_report/README.md` |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+変えたのは `openfisca-japan` の作業ツリーのファイルだけである。バックエンドのコード（`openfisca_japan/`）、`setup.py`、`.github/workflows/**` は変えていない。数はどれも 2026-12-02 の時点のもので、契約テストは executor の worktree で `python -m pytest tests/contract` を流して数えた（import されるのは `../OpenFisca-Japan` の `openfisca_japan`）。
+
+1. **モックを本物から作り直す道具**（`tests/contract/calculate_mocks.py`・`tests/contract/test_calculate_mocks_real.py`）: `*.request.json` を `create_app` の `/calculate` に送り、結果と `*.response.json` の差を `世帯一覧 > 世帯1 > 変数 > 期間: モックは …、本物は …` の形で出す。`make check-calculate-mocks` は比べるだけ、`make calculate-mocks`（`--update-calculate-mocks`）は書き直す。書き出す形は prettier と同じにした（今の 8 ファイルを読み書きしても同じバイト列になることを確かめた）。差は次の 3 組にある。`none` は本物と同じである。
+   - `benefit-only`: `児童扶養手当_最小` 10000 → 本物 11010、`児童扶養手当_最大` 45000 → 46680。
+   - `both`: `児童扶養手当_最小` 10000 → 46690、`児童扶養手当_最大` 45000 → 46690、`生活支援費` 150000 → 200000、`緊急小口資金` 200000 → 100000。
+   - `loan-only`: `緊急小口資金` 200000 → 100000。
+   - **作り直すかの判断: 作り直さない。** モックは `calculateFixtures.ts` と `docs/dev_note.md` で「表示のための手作りのデータ」としており、作り直すと E2E（`expectLoanResult` の `~15 万円/月`・`~20 万円`、`児童扶養手当 1~4.5 万円/月`）、story・Browser Mode の金額、見た目の比較の期待値（Docker の中でしか撮り直せない）が変わる。そのため 3 組を `KNOWN` に理由つきの `xfail`（strict）で記録し、`make test-contract` は通るようにした。差がなくなると失敗して知らせる。
+2. **モックの仕様での検査**（`tests/contract/test_calculate_mocks_spec.py`）: `/spec` の `SituationInput`・`SituationOutput` を `jsonschema` 4.26.0 の `Draft7Validator` で使い、`$ref` は仕様の `components` で解く。MSW の handler（`handlers.ts`）も、E2E と見た目の比較の `page.route` も、`src/mocks/calculate/*.response.json` を import して返すため、この 8 ファイルを確かめれば全部の固定の応答を確かめたことになる（ほかに固定の JSON を返すところはないことを `grep` で確かめた。HTTP 500 の本文 `Calculation failed` は JSON ではない）。壊したモックで、知らない変数・entity、型と選択肢の誤り、返すものの null を場所つきで見つけることもテストにした。
+   - **`jsonschema` と `setup.py`**: `jsonschema >= 4.0.0, < 5.0.0` は、`viewpoints.yaml` の形を確かめるために、もう `setup.py` の `extras_require["dev"]` に入っており、仮想環境にも 4.26.0（`referencing` 0.37.0・`attrs` 26.1.0）が入っている。そのため `setup.py` は変えておらず、依存の版が入れ替わるかを、きれいな環境の `make install` で確かめる必要もない。PR の本文では、仕様の検査が `dev` の `jsonschema` を使うことを書く。
+   - **仕様で確かめられない点**: `/spec` の entity のスキーマは変数ごとに値の型と選択肢だけを書くため、期間の書き方（`ETERNITY`・日付・月）が変数の定義の期間と合うか、値の範囲、役割（`親一覧` など）に書いた世帯員がいるかは確かめられない。仕様は計算を頼む null の値も許さないため、送るもの（`*.request.json`）を確かめるときだけ、変数の値に null を足して照らす（返すものは null を許さない）。
+3. **smoke を本物で流す切り替え**（`dashboard/e2e/helpers.ts` と 3 つの spec）: `E2E_REAL_BACKEND=1` のときだけ `page.route` を付けず、組み立てたアプリの送り先（`VITE_BRANCH` を指定しないビルドでは `http://localhost:50000`）へ送る。このときは金額の確かめを飛ばし、`/result` に移り、`見積もり結果` と金額のボタン（`万円` を含むボタン）が 1 つ以上出ることを確かめる。送った世帯の JSON の確かめと地震被災者支援のモードの表示の確かめは残す。指定しないときは今までどおりで、`npx playwright test --list` は 30 件のまま変わらない。`create_app` は `Origin` に応じて `Access-Control-Allow-Origin` を返すことを確かめた。流し方は `tools/test_report/README.md` の「E2E の smoke を本物のバックエンドで流す」に書いた。
+4. **レポートと文書**: `make test-report` の「契約」の節に、モックの仕様・モックと本物の 2 行の表、結論の文、場所と値つきの「モックと仕様・本物の差」の一覧を足し、集計の「契約」の行と段階の件数にモックを含めた。新しい CSV は `calculate_mocks.csv` である（列: モック・確かめ・結果・理由・詳細）。`tests/contract/conftest.py` は、モックのファイル名と組の名前ごとの結果と `詳細` を `contract.results.json` に書き、pytest の終わりに差を場所つきで出す。`docs/test_note.md` の契約テストの節（何があるか・数と数え方・流し方と CI・残っていること）、フロントエンドの節、`docs/frontend_test_note.md` の「保証していないこと」、`docs/dev_note.md` の「計算 API の固定データと再記録」（curl の手順を make の target に置き換えた）を直した。上流の文書とコードに登録簿の ID は書いていない。
+5. **CI の案（反映していない。naoji の承認が要る）**: 仕様の検査と本物との比べは `make test-contract` の中にあり、今の `.github/workflows/test_backend.yml` の `test` ジョブで流れる（`make build` が `[dev]` を入れるため `jsonschema` もある）ので、変更は要らない。本物のバックエンドでの smoke を CI で流すなら、`.github/workflows/test_frontend.yml` に次のジョブを足す案がある。
+   - 差分の案: `jobs:` に `real-backend-smoke:`（`runs-on: ubuntu-latest`）を足し、手順を `actions/checkout@v4` → `actions/setup-python@v5`（`python-version: "3.11"`）→ `make install` → `make serve-local &`（バックグラウンド）→ `actions/setup-node@v3`（`node-version: 26.4.0`）→ `npm ci`（`working-directory: ./dashboard`）→ `npx playwright install --with-deps chromium` → `npm run build` → `curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://localhost:50000/spec > /dev/null` → `E2E_REAL_BACKEND=1 npx playwright test --project chromium` の順にする。所要時間を抑えるため project は `chromium` だけにする案である。
+
+残っていること:
+
+- 本物のバックエンドでの smoke（`E2E_REAL_BACKEND=1 npm run test:e2e`）は、サンドボックスでバックエンドを起動できない（`make`・`openfisca serve` は承認が要る）ため流していない。統合のあとに orchestrator が流す。
+- `make test`・`make check-syntax-errors`・`make check-style` は、サンドボックスで `make`・`openfisca`・`flake8`・`ruff` を流すのに承認が要るため、正式には流せていない。代わりに、変えた Python のファイルを `python -m pytest` の中から flake8 の API と `compileall` に通して、エラーがないことを確かめた。バックエンドのコードは変えていない。
+- モックを作り直すかは、naoji が表示の期待値と合わせて決める。作り直すときは `make calculate-mocks` のあと、`KNOWN` から消し、E2E・story・Browser Mode と見た目の比較の期待値を直す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-xbtj-frontend-backend-contract-tests|PJR-XBTJ フロントエンドとバックエンドの契約テストと、smoke を本物のバックエンドで流す切り替えを作る]]（分けた元。条件の表・世帯の JSON・契約テスト・レポートの「契約」の節を作った）
+- 影響先（`openfisca-japan`）: `tests/contract/`・`tools/test_report/`・`dashboard/e2e/`・`docs/test_note.md`・`docs/frontend_test_note.md`・`docs/dev_note.md`・`Makefile`
