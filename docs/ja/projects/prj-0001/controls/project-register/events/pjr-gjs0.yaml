@@ -86,3 +86,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_5164fe004f274a07a10668799d0672ff
+- v: 1
+  id: reg_5022db9bdeb74e3494d57253071c24c5
+  ts: "2026-12-02T14:16:48Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 統合のあとに orchestrator が make・dashboard・本物のバックエンドでの smoke・レポートを流し、すべて通ったことを確かめた（naoji の承認、2026-12-02）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: モックを本物から作り直す道具・モックの仕様での検査・smoke を本物のバックエンドで流す切り替えを作った（feature/frontend-backend-contract の f6e616b）。モックと本物の差 3 組は既知として記録した
+  previous_event_id: reg_81f4f2c55a98449c95a24514294a40dc

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gjs0-frontend-mock-regen-spec-real-smoke
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-02T11:37:07Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T14:16:48Z"
+  conclusion: モックを本物から作り直す道具・モックの仕様での検査・smoke を本物のバックエンドで流す切り替えを作った（feature/frontend-backend-contract の f6e616b）。モックと本物の差 3 組は既知として記録した
   derived_from:
     - PJR-XBTJ
   depends_on:
