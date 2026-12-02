@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kzf3-frontend-result-back-restart-fix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:53:29Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T13:12:22Z"
+  conclusion: 結果の画面からブラウザーで戻ったときと、結果のあとにモードを選び直したときに、答え直せるようにした（feature/frontend-result-restart-fix の 19eb942）
   derived_from:
     - PJR-J6W1
     - PJR-W014
