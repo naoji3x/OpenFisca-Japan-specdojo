@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-8XWT",
+  "run_id": "pjr-8xwt-20261202T143404Z-228208ac",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T14:53:55.939Z",
+    "completed_at": "2026-12-02T15:01:36.036Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-8xwt.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-8xwt-frontend-calculate-mocks-from-real.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/DetailedCalculation.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/e2e/helpers.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/appFlow.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/layout/uiCompatibility.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/result.stories.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/calculate/benefit-only.response.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/calculate/both.response.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/calculate/loan-only.response.json",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/mocks/calculateFixtures.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tests/contract/test_calculate_mocks_real.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-8xwt-frontend-calculate-mocks-from-real.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/frontend_test_note.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 15,
+    "summary": ".../pjr-8xwt-frontend-calculate-mocks-from-real.md | 25 +++++++++++++++-------\n .../pipeline-state.json                            | 24 ++++++++++-----------\n .../pjr-8xwt-20261202T143404Z-228208ac/plan.md     |  6 ++++++\n 3 files changed, 35 insertions(+), 20 deletions(-)\n[openfisca-japan]\ndashboard/e2e/DetailedCalculation.spec.ts          |  4 +-\n dashboard/e2e/helpers.ts                           | 11 +++--\n dashboard/src/appFlow.browser.test.tsx             |  4 +-\n .../layout/uiCompatibility.browser.test.tsx        |  4 +-\n dashboard/src/components/result/result.stories.tsx | 47 +++++++++++++++-------\n .../src/mocks/calculate/benefit-only.response.json |  4 +-\n dashboard/src/mocks/calculate/both.response.json   |  8 ++--\n .../src/mocks/calculate/loan-only.response.json    |  2 +-\n dashboard/src/mocks/calculateFixtures.ts           |  3 +-\n docs/dev_note.md                                   |  9 +++--\n docs/frontend_test_note.md                         |  2 +-\n docs/test_note.md                                  |  6 +--\n tests/contract/test_calculate_mocks_real.py        | 10 ++---\n 13 files changed, 67 insertions(+), 47 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals --update-calculate-mocks",
+      "status": "passed",
+      "summary": "Same as `make calculate-mocks`: rewrote 4 `*.response.json` files (5 passed); the values match the 7 in the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json",
+      "status": "passed",
+      "summary": "Same as `make test-contract`: 219 passed, 1 xfailed (the known 住宅入居費 mismatch only)"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_spec.py tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf",
+      "status": "passed",
+      "summary": "Same as `make check-calculate-mocks`: 15 passed, no xfail"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "72 passed after regenerating the frontend test note region"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit",
+      "status": "passed",
+      "summary": "dashboard: no type errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "dashboard: eslint clean"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "dashboard: all files formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test",
+      "status": "passed",
+      "summary": "dashboard: 787 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:ui",
+      "status": "passed",
+      "summary": "dashboard: 141 passed, 2 expected fail (143)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "dashboard build succeeded"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "summary": "30 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py",
+      "status": "passed",
+      "summary": "Same as `make test-report`: 0 unclassified tests; contract mock vs real differences 0 (0 known) / 4"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-8xwt-frontend-calculate-mocks-from-real.md",
+      "status": "passed",
+      "summary": "Ticket formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-8xwt-frontend-calculate-mocks-from-real.md",
+      "status": "passed",
+      "summary": "Ticket lint clean"
+    },
+    {
+      "source": "executor",
+      "command": "e2e/visual/docker.sh (visual comparison snapshot update)",
+      "status": "requires_human",
+      "summary": "Docker only; the orchestrator retakes the result 3 screens x desktop/mobile after integration and commits them separately"
+    }
+  ],
+  "final_message": "Re-checked the work-tree changes against the completion conditions. The mocks were regenerated with the tool (the pytest run with `--update-calculate-mocks`). All 7 values in the ticket match, and `KNOWN` is empty. The amount expectations in `result.stories.tsx`, `appFlow.browser.test.tsx`, `uiCompatibility.browser.test.tsx`, `e2e/helpers.ts` and `e2e/DetailedCalculation.spec.ts` all match the display rounded down to 0.1 万円. The generated section of `docs/frontend_test_note.md` was stale and was regenerated with `report.py --write-test-note`. The dev, test and frontend test notes are verified. All checks passed. Not verified: the visual-comparison snapshots are not retaken (to be done after integration), and the product repository's git history (diff against `c08192c`) could not be read.",
+  "completion_status": "complete",
+  "handoff": [
+    "Visual-comparison snapshots not retaken: the 3 result screens (`result-benefit-only`, `result-both`, `result-loan-only`) on desktop and mobile in `dashboard/e2e/visual/snapshots/` need retaking. The ARIA snapshots still show old amounts such as `児童扶養手当 1~4.5 万円/月`. After integration, the orchestrator should retake them in Docker (`e2e/visual/docker.sh`), check the diff, and commit them separately.",
+    "`make` cannot run in the sandbox, so the bodies of `make test-contract`, `make check-calculate-mocks`, `make calculate-mocks` and `make test-report` were run directly with the same pytest and python commands. After integration, run them through `make` itself.",
+    "The product repository's git commands needed approval in the sandbox, so the diff against `c08192c` could not be checked. The values and expectations were checked by reading the files and by running the tests."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/executor.log",
+      "bytes": 6497,
+      "truncated": false
+    }
+  ]
+}

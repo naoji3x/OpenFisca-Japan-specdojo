@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T14:33:55Z"
   due_on: "2026-12-10"
-  block_reason: "integrate failed: project: pre-integration check failed (no repository was integrated in this attempt): project: uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/ru…"
   derived_from:
     - PJR-GJS0
   commit_type: test
@@ -47,17 +46,26 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                             | 担当 | 状態 | メモ                                                  |
-| --- | ---------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------- |
-| 1   | モックを本物から作り直し、既知の差を消す                         | DEV  | open | -                                                     |
-| 2   | テストと story の金額の期待値を直す                              | DEV  | open | -                                                     |
-| 3   | 文書を直す                                                       | DEV  | open | -                                                     |
-| 4   | 統合のあとに検査を流し、見た目の比較のスナップショットを撮り直す | DEV  | open | orchestrator が Docker で撮り直し、別の commit にする |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                                                        |
+| --- | ---------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------- |
+| 1   | モックを本物から作り直し、既知の差を消す                         | DEV  | done | `--update-calculate-mocks` の pytest で作り直し、`KNOWN` は空                               |
+| 2   | テストと story の金額の期待値を直す                              | DEV  | done | 5 ファイルとも作り直したモックの表示と一致を確かめた                                        |
+| 3   | 文書を直す                                                       | DEV  | done | 生成の区間は `report.py --write-test-note` で作り直した                                     |
+| 4   | 統合のあとに検査を流し、見た目の比較のスナップショットを撮り直す | DEV  | open | executor は Docker で撮り直せない。統合のあとに orchestrator が撮り直し、別の commit にする |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+再開のときに、作業ツリーの変更（書いた agent が分からないもの）を読み直し、完了条件に照らして確かめた。誤りは見つからず、生成の区間が古いことだけを直した。
+
+- **モック**: `python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals --update-calculate-mocks`（`make calculate-mocks` の中身。`make` はサンドボックスで流せない）で 4 組の `*.response.json` を書き直した。`*.request.json` は変えていない。入力の 7 つの値と比べ、すべて一致した: `benefit-only` 児童扶養手当 最小 11010・最大 46680、`both` 児童扶養手当 最小 46690・最大 46690、生活支援費 200000、緊急小口資金 100000、`loan-only` 緊急小口資金 100000。`none` はすべて 0 のまま。
+- **既知の差**: `tests/contract/test_calculate_mocks_real.py` の `KNOWN` は空（`{}`）で、仕組みは残した。制度の変更などですぐに作り直せない差が出たときに理由つきで記録でき、strict の `xfail` で差が消えたことを知らせるためである。
+- **金額の求め方**: 結果の画面と同じく、円を `Math.floor(円 / 1000) / 10` で 0.1 万円に切り捨てる（給付は `benefit.tsx`、貸付は `loanAccordion.tsx`）。最小と最大が同じなら 1 つの値、違えば `最小~最大`。これで `benefit-only` 児童扶養手当 `1.1~4.6 万円/月`、`both` 児童扶養手当 `4.6 万円/月`、生活支援費 `both` `~20 万円/月`・`loan-only` `~15 万円/月`、緊急小口資金 `~10 万円`、児童手当 `1.5 万円/月` になる。
+- **期待値**: `result.stories.tsx`・`appFlow.browser.test.tsx`・`uiCompatibility.browser.test.tsx`・`e2e/helpers.ts`・`e2e/DetailedCalculation.spec.ts` の金額は、どれも上の表示と一致した。ほかに古い金額を見るテストはない（`resultDetails.stories.tsx` は自前のデータで幅のある表示 `1~4.5 万円/月` を確かめ続ける）。名前・タグはゆるめていない。
+- **文書**: `docs/dev_note.md` の「計算 API の固定データと再記録」、`docs/test_note.md` の契約テストの「どこまでか」と残っていることの 3、`docs/frontend_test_note.md` の金額と判定は、モックが本物から作った値であること（2026 年 12 月 2 日の時点で既知の差 0）に合っていた。`docs/frontend_test_note.md` の生成の区間が `tools/test_report/viewpoints.yaml` と合わず `test_frontend_test_note_region_matches_definitions` が落ちたため、`python tools/test_report/report.py --write-test-note` で作り直した。
+- **検査**（2026-12-02、サンドボックス）: 契約テスト（`make test-contract` と同じ pytest）220 件のうち 219 件が通り、1 件は `住宅入居費` の既知の `xfail`。モックの仕様と本物の比べ 15 件が `xfail` なしで通った。`python -m pytest tools/test_report tools/make_docs` 72 件、`npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`、`npm run test` 787 件、`npm run test:ui` 143 件（141 件が通り、2 件は `it.fails` の想定の失敗）、`npm run build`、`npm run test:e2e` 30 件がすべて通った。`python tools/test_report/report.py`（`make test-report` の中身）は未分類 0 件、契約の「モックと本物の差」0（既知 0）/ 4。`make` そのものはサンドボックスで流せないため、同じコマンドを直接流した。
+- **見た目の比較**: 撮り直していない。撮り直しが要るのは結果の 3 画面（`result-benefit-only`・`result-both`・`result-loan-only`）の PC（`desktop`）とスマートフォン（`mobile`）で、ARIA スナップショットには `児童扶養手当 1~4.5 万円/月` などの古い表示が残る。統合のあとに orchestrator が Docker で撮り直し、差分を確かめて別の commit にする。
+- **残課題**: 作業内容の 4（統合のあとの検査とスナップショットの撮り直し）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-gjs0-frontend-mock-regen-spec-real-smoke|PJR-GJS0 モックを本物のバックエンドから作り直す道具と、仕様での検査と、smoke を本物で流す切り替えを作る]]: 作り直しの道具と `KNOWN` の仕組みの由来
