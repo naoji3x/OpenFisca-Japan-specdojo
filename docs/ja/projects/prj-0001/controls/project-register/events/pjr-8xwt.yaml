@@ -57,3 +57,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_ecb614c8d2114b7995521446b7a686fb
+- v: 1
+  id: reg_4cf11f4f08654f2683919ca236b7ca93
+  ts: "2026-12-02T15:02:07Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: pre-integration check failed (no repository was integrated in this attempt): project: uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/ru…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: pre-integration check failed (no repository was integrated in this attempt): project: uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/ru…"
+  previous_event_id: reg_41d264349ef04920a619a4c6f9982840

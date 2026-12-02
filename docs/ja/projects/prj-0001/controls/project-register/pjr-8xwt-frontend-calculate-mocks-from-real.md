@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T14:33:55Z"
   due_on: "2026-12-10"
+  block_reason: "integrate failed: project: pre-integration check failed (no repository was integrated in this attempt): project: uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/ru…"
   derived_from:
     - PJR-GJS0
   commit_type: test

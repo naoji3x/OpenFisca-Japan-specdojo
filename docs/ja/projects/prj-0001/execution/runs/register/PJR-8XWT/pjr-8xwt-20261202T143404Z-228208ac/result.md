@@ -4,13 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-8XWT
   mode: edit
-  status: complete
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-8XWT/pjr-8xwt-20261202T143404Z-228208ac/plan.md
   started_at: "2026-12-02T14:34:05.334Z"
   completed_at: "2026-12-02T15:01:50.283Z"
   agent: opus-executor
+  block_reason: "integrate failed: project: pre-integration check failed (no repository was integrated in this attempt): project: uncommitted changes at root overlap merge paths: docs/ja/projects/prj-0001/execution/ru…"
 ---
 
 # Edit Result
