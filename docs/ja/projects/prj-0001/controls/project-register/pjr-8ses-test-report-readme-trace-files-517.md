@@ -42,11 +42,11 @@ tools/test_report/README.md で、遷移の記録の対象の正本を trace_fil
 
 ## 4. 作業内容
 
-| No  | 作業                                      | 担当                  | 状態 | メモ                                                                  |
-| --- | ----------------------------------------- | --------------------- | ---- | --------------------------------------------------------------------- |
-| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | done | `openfisca-japan:tools/test_report/README.md` の 389 行目だけを直した |
-| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | done | pytest 70 件、`make test-report` 未分類 0 件                          |
-| 3   | push と PR への返信                       | naoji                 | open | -                                                                     |
+| No  | 作業                                      | 担当                  | 状態 | メモ                                                                                            |
+| --- | ----------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | README の文から一覧を消し、正本を言い切る | opus-executor         | done | `openfisca-japan:tools/test_report/README.md` の 389 行目だけを直した                           |
+| 2   | 統合のあとに検査を流し、結果を書く        | specdojo-orchestrator | done | pytest 70 件、`make test-report` 未分類 0 件                                                    |
+| 3   | push と PR への返信                       | naoji                 | done | naoji が `99b889b` を push し、389 行目のコメントに返信した。#517 は 2026-12-02 に merge された |
 
 ## 5. 対応結果
 

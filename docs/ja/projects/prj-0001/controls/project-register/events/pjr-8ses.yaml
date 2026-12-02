@@ -112,3 +112,16 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_357af95c52f24f4fa7f7715013769d10
+- v: 1
+  id: reg_fe197fd2c3ec45cc82d44566dddf7d89
+  ts: "2026-12-02T11:13:42Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: push と返信が済み、#517 が merge されたため
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_1836950d3f5b4f198fc2e4573b54d199
