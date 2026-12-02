@@ -67,3 +67,19 @@ specdojo:
 ## 4. 進め方
 
 個票と plan に沿い、`create_app` でサーバーを起動せずに `/calculate` と `/spec` を使う方式でモックの作り直し・OpenAPI での検査・本物との比べを `tests/contract/` に実装した。E2E は環境変数で本物のバックエンドへ切り替える。バックエンドのコード（`openfisca_japan/`）は変えていない。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-GJS0` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                                   | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | --------------------------------------------- | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-GJS0` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/frontend-mock-regen-spec-real-smoke` | merged | not applicable | `f6e616b101a607bf5be60e177bd27b01b661e1b4` | 2026-12-02T13:36:05.136Z |
+
+<!-- markdownlint-enable MD013 -->
