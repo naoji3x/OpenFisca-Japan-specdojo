@@ -67,3 +67,16 @@
       from: "-"
       to: '["naoji の判断（2026-12-02）: この項目では原因を調べるところまでとし、プロダクトのコードは直さない。直す時期は、調べた結果をもとに naoji が決める。","統合先は `feature/frontend-backend-contract`（上流の `develop` の #517 の merge `c08192c` から 2026-12-02 に切った）。この不具合を残した `it.fails` は `dashboard/src/appFlow.browser.test.tsx` にある。","PJR-W014 も、結果の状態で状態の機械が戻るや reset を受け付けないことに見える不具合で、同じ時期に別の実行で調べる。原因が同じかどうかは、この項目でも確かめる。","executor はサンドボックスでブラウザーや開発サーバーを起動できないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。`npm ci` と `npx playwright install` は流さない。"]'
   previous_event_id: reg_8afb6c077cb14ebf8f79f84c0a93018c
+- v: 1
+  id: reg_735da34f76894b3da9a35a4bdd8a1eae
+  ts: "2026-12-02T11:38:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: naoji の判断（2026-12-02）で、原因の調査を 12-10 までに行うため
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_e123ea711aba4953b40a0acf3a2813f7
