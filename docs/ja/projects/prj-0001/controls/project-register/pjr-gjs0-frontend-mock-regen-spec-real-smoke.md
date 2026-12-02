@@ -85,6 +85,23 @@ specdojo:
 - `make test`・`make check-syntax-errors`・`make check-style` は、サンドボックスで `make`・`openfisca`・`flake8`・`ruff` を流すのに承認が要るため、正式には流せていない。代わりに、変えた Python のファイルを `python -m pytest` の中から flake8 の API と `compileall` に通して、エラーがないことを確かめた。バックエンドのコードは変えていない。
 - モックを作り直すかは、naoji が表示の期待値と合わせて決める。作り直すときは `make calculate-mocks` のあと、`KNOWN` から消し、E2E・story・Browser Mode と見た目の比較の期待値を直す。
 
+### 検査（specdojo-orchestrator、統合のあと、2026-12-02）
+
+プロダクトのリポジトリの `feature/frontend-backend-contract` の `f6e616b` で流した。
+
+| 検査                                                                                       | 結果                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-syntax-errors`・`make check-style`・`make check-docs`                          | 通った                                                                                                                                                                                                                                |
+| `make test`                                                                                | 1,829 件が通った                                                                                                                                                                                                                      |
+| `make test-contract`                                                                       | 216 件が通り、4 件が `xfail`（`住宅入居費` の食い違い 1 と、モックと本物の差 3）                                                                                                                                                      |
+| `make check-contract-households`                                                           | 37 件が通り、差がなかった                                                                                                                                                                                                             |
+| `make check-calculate-mocks`                                                               | 2 件が通り、3 件が `xfail`                                                                                                                                                                                                            |
+| `python -m pytest tools/test_report tools/make_docs`                                       | 72 件が通った                                                                                                                                                                                                                         |
+| `dashboard` の `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`・`npm run build` | 通った                                                                                                                                                                                                                                |
+| `dashboard` の `npm run test`・`npm run test:ui`・`npm run test:e2e`                       | 787 件、141 件と `it.fails` 2 件、30 件（モックを使う通常の流し方）。どれも期待どおり                                                                                                                                                 |
+| 本物のバックエンドでの smoke                                                               | `make serve-local` で 50000 番にバックエンドを起動し、`E2E_REAL_BACKEND=1 npx playwright test` で 30 件が通った。バックエンドを止めて同じ流し方でかんたん見積もりを流すと、結果の画面へ移れずに失敗し、本物へ送っていることを確かめた |
+| README の手順で結果と網羅率を取り `make test-report`                                       | 960 件がすべて通り、未分類 0 件、遷移 273 / 330（判定不能 0）。契約は組み合わせ 32 / 32 が成功、名前の食い違い 1（既知 1）、モックが仕様に合わない 0 / 8、モックと本物の差 3（既知 3）/ 4                                             |
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-xbtj-frontend-backend-contract-tests|PJR-XBTJ フロントエンドとバックエンドの契約テストと、smoke を本物のバックエンドで流す切り替えを作る]]（分けた元。条件の表・世帯の JSON・契約テスト・レポートの「契約」の節を作った）
