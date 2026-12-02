@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_841e32cf72b2437a813e0873f86d19d9
+  ts: "2026-12-02T13:12:50Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: PJR-KZF3 で見つけたため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: モードを選び直すと、前のモードの答えが計算に混ざる
+    - field: description
+      from: ""
+      to: 見積もりモードを選び直しても前の答えが残り、新しいモードで聞かない答え（くわしく見積もりの年齢・預貯金・仕事など）が計算に送る世帯に入る
+    - field: input
+      from: ""
+      to: '["PJR-KZF3 で、結果のあとにモードを選び直しても答えを残すと決めたうえで、executor がコードで確かめた（対応結果の「前の答えの混ざり」）。toOpenFiscaHousehold は見積もりモードで分けずに context のすべての答えを読み、地震被災者支援だけの項目だけを分ける。質問の途中でモードを選び直すときにも以前から起きる。","naoji の判断（2026-12-02）: issue として起票する。直し方と時期は、原因を確かめてから決める。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-KZF3"]'
