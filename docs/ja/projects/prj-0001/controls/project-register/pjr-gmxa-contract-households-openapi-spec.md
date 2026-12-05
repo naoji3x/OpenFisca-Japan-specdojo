@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -42,14 +42,50 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                               | 担当 | 状態 | メモ                                                                                                                                                            |
+| --- | -------------------------------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 世帯の JSON・応答を `SituationInput`・`SituationOutput` に照らすテストを足す（道具はモックと共通） | DEV  | done | `calculate_mocks.py` に `schema_problems` を切り出し、モックの検査と契約テストの両方が使う。32 件のうち 21 が合い、11 が既知                                    |
+| 2   | `住宅入居費` を strict の `xfail` にし、壊した世帯の JSON のテストと既知の一覧のテストを足す       | DEV  | done | `raises` を既知の食い違いの例外に限り、ほかの場所の誤りは既知の組み合わせでも失敗にする。直ったとき・ほかの誤りのときに失敗することを使い捨てのテストで確かめた |
+| 3   | `make test-report` の「契約」の節・`contract.csv`・README とレポートの道具のテストを直す           | DEV  | done | 集計の行・表の行・「世帯の JSON・応答と仕様の差」の節・`contract.csv` の 3 列（仕様・仕様の理由・仕様の詳細）                                                   |
+| 4   | `docs/test_note.md` の契約テストの節を直す                                                         | DEV  | done | 何があるか・どこまでか（254 件）・残っていることの 1 と 4、流し方                                                                                               |
+| 5   | 完了条件 6 の確かめを流す                                                                          | DEV  | done | `make check-style` だけは `requires_human`（対応結果を参照）                                                                                                    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+区切り 6.6 のブランチ（openfisca-japan の worktree）に、契約テストの世帯の JSON とその応答を `/spec` の仕様に照らすテストを入れた。
+
+### 変更したファイル（openfisca-japan）
+
+- `tests/contract/calculate_mocks.py`: モックの検査から、送るもの・返すものを仕様に照らす部分を `schema_problems(spec, kind, data)` として切り出した（計算を頼む null を送るものでだけ許すのも同じ）。`spec_problems` はこれを呼ぶ。
+- `tests/contract/test_calculate.py`: 32 の組み合わせごとに、世帯の JSON を `SituationInput`、応答を `SituationOutput` に照らすテストを足した（`送るもの: 世帯一覧 > 世帯1 > 変数 > 期間: …`・`応答: …` の形で場所つきの失敗）。/calculate は 2 つのテストで 1 度だけ送る。既知の食い違いは変数の名前ごとの `KNOWN_SPEC` に書き、その変数を送る組み合わせを `xfail(strict=True, raises=KnownSpecMismatch)` にする。壊した世帯の JSON（`収入` を文字列、知らない変数）の場所つきの失敗を確かめるテストと、既知の変数が今も送られていることを確かめるテストを足した。
+- `tests/contract/conftest.py`: 結果の種類 `組み合わせの仕様`（引数 `spec_case_id`）を足し、端末の要約にも出す。
+- `tools/test_report/report.py`・`tools/test_report/test_report.py`・`tools/test_report/README.md`: 「契約」の節に、仕様に合わない組み合わせの数とうち既知の数（集計の行・結論の文・表の行）と「世帯の JSON・応答と仕様の差」の節を足し、`contract.csv` に `仕様`・`仕様の理由`・`仕様の詳細` の列を足した。集計の表の契約の件数は、組み合わせを 2 回（/calculate と仕様）数える。
+- `docs/test_note.md`: 契約テストの節の「何があるか」「どこまでか」「流し方」「残っていること」の 1 と 4。
+- `Makefile`: `test-contract` の説明に仕様の照合を足した。
+
+### 決めたことと理由
+
+- 既知の食い違いは、組み合わせの ID ではなく変数の名前（`住宅入居費`）で持つ。世帯の JSON を作り直して該当する組み合わせが変わっても一覧を直さずに済み、直れば（その変数の場所が仕様に合えば）strict の `xfail` が外れて失敗する。どの世帯の JSON にもその変数がなくなったときは、既知の一覧のテストが失敗する。
+- `xfail` の `raises` を既知の食い違いの例外に限り、既知の組み合わせでもほかの場所が仕様に合わなければ普通の失敗にした。11 の組み合わせを丸ごと `xfail` にすると、ほかの型の誤りを隠すためである。
+- 組み合わせごとに 1 件のテストで送るもの・応答の両方を照らす。完了条件 4 の「合わない組み合わせの数」と 1 対 1 にするためである。
+
+### 確かめたコマンドと結果（2026-12-05、openfisca-japan の worktree）
+
+- `python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json`（`make test-contract` の中身）: 254 件、242 passed・12 xfailed（名前の照合 1、仕様の照合 11。11 は orchestrator の試しと同じ組み合わせ c02・c04・c07・c09・c13・c16・c19・c22・c25・c26・c27）。
+- `python -m pytest tests/contract/test_calculate_mocks_spec.py --no-showlocals`・`python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf`（`make check-calculate-mocks` の中身）: 10 passed・5 passed。
+- `cd dashboard && CI=true npx vitest run --config vitest.contract.config.mts`（`make check-contract-households` の中身）: 37 passed。
+- `python -m pytest tools/test_report tools/make_docs`: 72 passed（フロントエンドのテストの文書を作り直しても変わらないことを確かめるテストを含む）。
+- `python tools/test_report/report.py --write-test-note`: 流した。上のテストが通り、`docs/frontend_test_note.md` は編集していない。
+- `python tools/test_report/report.py`（契約の結果を入力に、出力は作業用のディレクトリ）: 未分類のテスト 0 件。「契約」の集計は「世帯の JSON・応答が仕様に合わない: 11（うち既知 11） / 32」。
+- strict の `xfail` と `raises` の組み合わせを使い捨てのテストで確かめた: 既知の例外は xfailed、直ったときは XPASS(strict) で failed、ほかの失敗は failed。
+- `requires_human`: `make check-style`。レシピが `git config --local core.quotepath false` を流すため executor は流さず、中の `flake8`・`ruff check` も sandbox で実行の許可が下りなかった。変更した Python のファイルは `setup.cfg`・`ruff.toml` の規則に照らして手で見た（行末の空白なし、継続行の位置、末尾のカンマ）。統合のあとに orchestrator が `make check-style` を流す。
+- 本物のバックエンドで流す E2E の件数（30）は数え直していない（`npx playwright test --list` の実行の許可が下りなかった）。文書ではその件数だけ 12 月 2 日の時点と書いた。
+
+### 残課題
+
+- `住宅入居費` そのものは直していない（完了条件 7。別の項目で扱う）。直したら `tests/contract/test_calculate.py` の `KNOWN_SPEC` と `tests/contract/test_variable_names.py` の `KNOWN` から消す。
+- `docs/frontend_test_note.md` の「API の形」は、契約テストが世帯の JSON・応答を仕様に照らすことに触れていない。完了条件はこの文書を対象にしないため変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-xbtj-frontend-backend-contract-tests|PJR-XBTJ フロントエンドとバックエンドの契約テストと、smoke を本物のバックエンドで流す切り替えを作る]]: 派生元（契約テストと名前の照合の既知の食い違い）。
