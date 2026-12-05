@@ -1,0 +1,32 @@
+世帯の JSON とその応答を `/spec` の仕様に照らす契約テストを入れ、完了条件 1〜5 と 7・8 を満たしました。完了条件 6 は `make check-style` だけ流せず、統合のあとに orchestrator が流す必要があります。
+
+**結果（`tests/contract` の pytest）:** 254 件のうち 242 が通り、12 が既知の食い違い（`xfail`）です。仕様に照らした 32 の組み合わせでは 21 が合い、`住宅入居費` を送る 11 が既知の食い違いでした。この 11 は orchestrator の試しと同じ組み合わせです。残りの 1 件の `xfail` は、前からある名前の照合の分です。
+
+**変えたもの（openfisca-japan）:**
+- `tests/contract/calculate_mocks.py`: モックの検査から照合の部分を `schema_problems` として切り出しました。モックの検査と契約テストの両方がこれを使うので、同じ処理を 2 か所に書いていません。
+- `tests/contract/test_calculate.py`:
+  - 組み合わせごとに、送る世帯の JSON と応答を照らすテストを足しました。合わない点は `送るもの: 世帯一覧 > 世帯1 > 変数 > 期間` の形で場所つきの失敗になります。
+  - 既知の食い違いは組み合わせの ID ではなく変数の名前で `KNOWN_SPEC` に持ちます。世帯の JSON を作り直して該当する組み合わせが変わっても、一覧を直さずに済むためです。
+  - 既知の組み合わせでも、`住宅入居費` 以外の場所が仕様に合わなければ普通の失敗になります。11 件を丸ごと `xfail` にすると、ほかの型の誤りを隠すためです。
+  - 壊した世帯の JSON（型の誤りと知らない変数）のテストと、既知の変数が今も送られているかを確かめるテストも足しました。
+- `tests/contract/conftest.py`: 照合の結果を、レポートが読む結果の JSON に書きます。
+- レポートの道具（`report.py`・`test_report.py`・`README.md`）: 「契約」の節に、仕様に合わない組み合わせの数とうち既知の数、合わない点の一覧の節を足し、`contract.csv` に仕様の 3 列を足しました。
+- `docs/test_note.md`（契約テストの節）と `Makefile` の `test-contract` の説明も直しました。
+
+strict の `xfail` は、使い捨てのテストで「`住宅入居費` が直ったら失敗」「ほかの場所の誤りは既知の組み合わせでも失敗」になることを確かめました。
+
+**確かめたこと:**
+- `make test-contract`・`make check-calculate-mocks`・`make check-contract-households` は、`make` を流す許可が下りなかったため、中のコマンドを直接流しました（`check-contract-households` は Vitest 37 件）。どれも通りました。
+- `python -m pytest tools/test_report tools/make_docs` は 72 件が通りました。
+- `--write-test-note` で作り直しても、フロントエンドのテストの文書（`docs/frontend_test_note.md`）は変わらないことをテストで確かめました。
+- `make test-report` で未分類のテストは 0 件でした。
+
+**確かめられなかったこと:**
+- `make check-style`: レシピが git の設定を書き換えるため流しませんでした。中の flake8・ruff も実行の許可が下りませんでした。設定に照らして手で見ただけなので、統合のあとに流す必要があります。
+- `docs/test_note.md` の本物のバックエンドで流す E2E の件数（30）は数え直していません。文書ではこの件数だけ 12 月 2 日の時点と書きました。
+
+個票の作業内容（5 行すべて `done`）・対応結果・関連ドキュメントを書きました。登録簿の状態は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"契約テストの 32 の組み合わせの世帯の JSON と応答を `/spec` の `SituationInput`・`SituationOutput` に照らすテストを足した（照合の道具はモックの検査と共通）。`住宅入居費` を送る 11 の組み合わせは strict の `xfail` で、`raises` を既知の例外に限った。壊した世帯の JSON のテスト、レポートの「契約」の節・`contract.csv`・README・レポートの道具のテスト、`docs/test_note.md` も直した。契約テストは 254 件のうち 242 が通り、12 が `xfail`。`make check-style` は `requires_human`。","handoff":["`make check-style` は executor が流していない。レシピが `git config --local core.quotepath false` を流すうえ、中の `flake8`・`ruff check` も sandbox で実行の許可が下りなかった。統合のあとに orchestrator が openfisca-japan で `make check-style` を流す。","`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` は `make` の実行の許可が下りなかったため、レシピの中のコマンドを直接流して通った。統合のあとに `make` の形でも流すとよい。","`docs/test_note.md` の本物のバックエンドで流す E2E の件数（30）は数え直していない（`npx playwright test --list` の実行の許可が下りなかった）。文書ではその件数だけ 12 月 2 日の時点と書いた。必要なら `cd dashboard && E2E_REAL_BACKEND=1 npx playwright test --list` で数え直す。","`住宅入居費` そのものは直していない（完了条件 7）。直したら `tests/contract/test_calculate.py` の `KNOWN_SPEC` と `tests/contract/test_variable_names.py` の `KNOWN` から消す。","`docs/frontend_test_note.md` の「API の形」は、契約テストが世帯の JSON・応答を仕様に照らすことに触れていない。完了条件はこの文書を対象にしないため変えていない。足すかは人間が決める。"],"validations":[{"command":"python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json","status":"passed","summary":"`make test-contract` の中身。254 件のうち 242 passed・12 xfailed（名前の照合 1、仕様の照合 11）"},{"command":"python -m pytest tests/contract/test_calculate_mocks_spec.py --no-showlocals","status":"passed","summary":"`make check-calculate-mocks-spec` の中身。10 passed"},{"command":"python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf","status":"passed","summary":"`make check-calculate-mocks` の中身。5 passed"},{"command":"cd dashboard && CI=true npx vitest run --config vitest.contract.config.mts","status":"passed","summary":"`make check-contract-households` の中身。37 passed"},{"command":"python -m pytest tools/test_report tools/make_docs","status":"passed","summary":"72 passed（作り直しても `docs/frontend_test_note.md` が変わらないことを確かめるテストを含む）"},{"command":"python tools/test_report/report.py --write-test-note","status":"passed","summary":"流した。`docs/frontend_test_note.md` は編集しておらず、作り直しても変わらないことは上のテストが確かめる"},{"command":"python tools/test_report/report.py --input-dir <契約の結果のディレクトリ>","status":"passed","summary":"`make test-report` と同じ道具。未分類のテスト 0 件。「世帯の JSON・応答が仕様に合わない: 11（うち既知 11） / 32」"},{"command":"make check-style","status":"requires_human","summary":"レシピが git の設定を書き換え、`flake8`・`ruff check` も sandbox で実行の許可が下りない。統合のあとに orchestrator が流す"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md","status":"passed","summary":"個票は Prettier の形に合う"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md","status":"passed","summary":"警告なし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"スクリプトがない","reason":"project の `package.json` に `validate:history-links` のスクリプトがない"},{"command":"specdojo catalog validate","status":"not_applicable","summary":"`catalog_path` が設定されていない","reason":"`.specdojo/specdojo.config.json` の prj-0001 は `catalog_path` を設定していない"}]}
+</specdojo_executor_evidence>
