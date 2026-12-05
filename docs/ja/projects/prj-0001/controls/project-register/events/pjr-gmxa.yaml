@@ -161,3 +161,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_0087bd2eda64425c8b8e44034a18d41e
+- v: 1
+  id: reg_1627d7264ec14a0fb032881b5de1d991
+  ts: "2026-12-05T12:56:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回の実行の統合のあとに orchestrator が check-style・test-contract・check-docs・道具の pytest・レポートを流して確かめた（naoji の承認、2026-12-05）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 契約テストで、32 の組み合わせの世帯の JSON と応答を /spec の仕様に照らすようにし（住宅入居費の 11 件は既知の食い違い）、テストの文書に、契約を両側から確かめる段ごとの分担の表と、状態を持たない前提、デプロイの版のずれを確かめないことを書いた（feature/frontend-backend-contract の ba8cd50・b0253ec・9e60661）
+  previous_event_id: reg_a87e25bc47cd46f589c2cb964eff4c91

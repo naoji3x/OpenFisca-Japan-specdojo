@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gmxa-contract-households-openapi-spec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T11:13:17Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T12:56:39Z"
+  conclusion: 契約テストで、32 の組み合わせの世帯の JSON と応答を /spec の仕様に照らすようにし（住宅入居費の 11 件は既知の食い違い）、テストの文書に、契約を両側から確かめる段ごとの分担の表と、状態を持たない前提、デプロイの版のずれを確かめないことを書いた（feature/frontend-backend-contract の ba8cd50・b0253ec・9e60661）
   derived_from:
     - PJR-XBTJ
   commit_type: test
