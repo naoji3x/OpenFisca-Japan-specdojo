@@ -50,3 +50,19 @@ specdojo:
 ## 4. 進め方
 
 個票の完了条件に沿い、モックの仕様検査と共通の照合の道具を契約テストに適用した。送る JSON・応答の両方を `SituationInput`・`SituationOutput` に照らし、既知の 11 世帯の `住宅入居費` の型違反は strict の `xfail` で固定した。レポートの道具と文書も合わせて更新し、実行できる検査は直接コマンドで確かめた。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-GMXA` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                                | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | ------------------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-GMXA` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/contract-households-openapi-spec` | merged | not applicable | `ba8cd508e92cd5bfd75c512b734fd68af12a6d6a` | 2026-12-05T11:26:57.065Z |
+
+<!-- markdownlint-enable MD013 -->
