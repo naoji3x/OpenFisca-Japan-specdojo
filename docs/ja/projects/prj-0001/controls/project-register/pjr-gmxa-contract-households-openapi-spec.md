@@ -15,6 +15,7 @@ specdojo:
   due_on: "2026-12-17"
   derived_from:
     - PJR-XBTJ
+  commit_type: test
 ---
 
 # PJR-GMXA 契約テストで、送る世帯の JSON と応答を OpenAPI の仕様に照らす
@@ -39,6 +40,16 @@ specdojo:
 6. 次が通る: `make check-style`、`make test-contract`、`make check-calculate-mocks`、`make check-contract-households`、`python -m pytest tools/test_report tools/make_docs`。`python tools/test_report/report.py --write-test-note` で作り直してもフロントエンドのテストの文書に差が出ない。`make test-report` で未分類のテストが 0 件。流せなかったものは対応結果に `requires_human` と書く。
 7. フロントエンドのコード、世帯の JSON、モックは変えない。`住宅入居費` そのものは直さない（別の項目で扱う）。
 8. 上流に出すもの（コード・文書・commit のメッセージの本文）に登録簿の ID を書かない。確かめたコマンドと結果、決めたことと理由は、個票の対応結果に書く。
+9. 2 回目の実行（2026-12-05、naoji の依頼）: テストの文書（`docs/test_note.md`）の契約テストの節で、結合を 4 つの段に分けると書いた冒頭の文の直後に、段ごとの分担の表を足す。列は「段」「確かめるテスト」「何と比べるか」「見つかるもの」「見つからないもの」とし、行は次の 7 つにする。
+   - ① 答え → 世帯の JSON: フロントエンドの単体テスト（convert のテスト）。テストに書いた期待値と比べる。変換の分岐の誤り（年齢の換算、未回答の扱いなど）が見つかる。期待値そのものの誤り（バックエンドの型や名前の取り違え）は見つからない。
+   - ② 世帯の JSON → 計算: 契約テスト。本物の /calculate の応答と比べる。バックエンドがエラーにする JSON、計算されない変数が見つかる。金額の誤り、黙って受け取られる型の誤りは見つからない。
+   - ② 変数の名前: 名前の照合。制度の定義の変数と entity と比べる。ない名前、置く場所の誤り、結果の画面が読むのに計算を頼んでいない変数が見つかる。値の型は見つからない。
+   - ② 型と選択肢: 1 回目で足した仕様の照合。/spec の型と選択肢と比べる。型や選択肢の誤り（黙って受け取られるものを含む）が見つかる。期間の書き方、値の範囲は見つからない。
+   - ③ 計算 → 金額: バックエンドの YAML のテスト。制度に照らして人が書いた金額と比べる。計算式の誤りが見つかる。フロントエンドが送る JSON の形は見つからない。
+   - ④ 応答 → 結果の画面: story・Browser Mode・E2E・見た目の比較。モックの応答から期待する表示と比べる。表示の誤りが見つかる。本物の応答との違いは見つからない（モックの照合と作り直しで補う）。
+   - ④ のモック: モックの仕様の検査と本物との比べ。/spec と本物の /calculate と比べる。古いモック、仕様に合わないモックが見つかる。
+     表のあとに、住宅入居費は ① の期待値が真偽値を正しいとしていたため ① では見つからず、② の名前の照合と仕様の照合で見つかった、という例を 1 文で書く。テストのファイルの名前は、文書のほかの箇所と同じ書き方にそろえる。表を足したあと、`npx prettier --check` と markdownlint（リポジトリの設定があれば）で文書の形を確かめ、`make check-docs` が通ることを確かめる。
+10. 2 回目の実行（2026-12-05、orchestrator が統合のあとに確かめて見つけた点）: `make check-style` の flake8 が、1 回目で直したレポートの道具のテスト（`tools/test_report/test_report.py` の 434 行、契約の結果の例の辞書）で `E127 continuation line over-indented for visual indent` を出して失敗する。上流の CI の `test_backend.yml` も同じ検査を流すため、続きの行の字下げを直し、`flake8` と `ruff check` が通るようにする。executor が `make check-style` を流せない場合は、`flake8 --exclude=simulation/sample.py` を変更したファイルに当てて確かめ、流せなければ `requires_human` と書く。
 
 ## 4. 作業内容
 

@@ -80,3 +80,19 @@
       from: in-progress
       to: review
   previous_event_id: reg_24245529e111416780aeabbceeac814f
+- v: 1
+  id: reg_e31115b5303340bfbd5172b72046a49e
+  ts: "2026-12-05T11:29:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 2 回目の実行として、段ごとの分担の表（naoji の依頼）と flake8 の直しを完了条件に足す。上流の commit の慣例に合わせ type を test にする
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: commit_type
+      from: "-"
+      to: test
+  previous_event_id: reg_acbc0f2ee5dd422080a3fba7e23f5271
