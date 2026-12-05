@@ -41,3 +41,19 @@ specdojo:
 ## 4. 進め方
 
 個票の完了条件 11 に沿い、`docs/test_note.md` の契約テスト節だけを変更した。プロダクトリポジトリのコマンドはサンドボックスで拒否されたため `requires_human` として記録した。個票には prettier と markdownlint を実行して通過を確認した。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-GMXA` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                                | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | ------------------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-GMXA` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/contract-households-openapi-spec` | merged | not applicable | `9e606611cfb37559ffac25ed8b334847af9df4e8` | 2026-12-05T12:09:58.144Z |
+
+<!-- markdownlint-enable MD013 -->
