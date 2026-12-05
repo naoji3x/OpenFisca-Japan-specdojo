@@ -122,3 +122,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_6bd621aebbe34159b199b2f6b950aec4
+- v: 1
+  id: reg_3ebb087f15b048b08c7299af76b379ae
+  ts: "2026-12-05T12:06:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 3 回目の実行として、契約を両側から確かめることと状態を持たない前提を文書に書く（naoji の依頼）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_3227d593a92f4571b00d6e7c8c6371da
