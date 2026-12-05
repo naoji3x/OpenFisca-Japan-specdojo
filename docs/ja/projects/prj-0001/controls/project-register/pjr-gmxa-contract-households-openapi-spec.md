@@ -60,15 +60,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                  | 担当 | 状態 | メモ                                                                                                                                                            |
-| --- | ----------------------------------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 世帯の JSON・応答を `SituationInput`・`SituationOutput` に照らすテストを足す（道具はモックと共通）    | DEV  | done | `calculate_mocks.py` に `schema_problems` を切り出し、モックの検査と契約テストの両方が使う。32 件のうち 21 が合い、11 が既知                                    |
-| 2   | `住宅入居費` を strict の `xfail` にし、壊した世帯の JSON のテストと既知の一覧のテストを足す          | DEV  | done | `raises` を既知の食い違いの例外に限り、ほかの場所の誤りは既知の組み合わせでも失敗にする。直ったとき・ほかの誤りのときに失敗することを使い捨てのテストで確かめた |
-| 3   | `make test-report` の「契約」の節・`contract.csv`・README とレポートの道具のテストを直す              | DEV  | done | 集計の行・表の行・「世帯の JSON・応答と仕様の差」の節・`contract.csv` の 3 列（仕様・仕様の理由・仕様の詳細）                                                   |
-| 4   | `docs/test_note.md` の契約テストの節を直す                                                            | DEV  | done | 何があるか・どこまでか（254 件）・残っていることの 1 と 4、流し方                                                                                               |
-| 5   | 完了条件 6 の確かめを流す                                                                             | DEV  | done | `make check-style` だけは `requires_human`（対応結果を参照）                                                                                                    |
-| 6   | `docs/test_note.md` の契約テストの節に段ごとの分担の表と `住宅入居費` の例の 1 文を足す（完了条件 9） | DEV  | done | 表は 7 行。`npx prettier --check`・markdownlint・`make check-docs` は sandbox で流せず `requires_human`（対応結果を参照）                                       |
-| 7   | `tools/test_report/test_report.py` の 434 行の E127 を直す（完了条件 10）                             | DEV  | done | 字下げを 34 から 33 にした。`flake8`・`ruff check` は sandbox で流せず `requires_human`（対応結果を参照）                                                       |
+| No  | 作業                                                                                                  | 担当 | 状態 | メモ                                                                                                                                                                |
+| --- | ----------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 世帯の JSON・応答を `SituationInput`・`SituationOutput` に照らすテストを足す（道具はモックと共通）    | DEV  | done | `calculate_mocks.py` に `schema_problems` を切り出し、モックの検査と契約テストの両方が使う。32 件のうち 21 が合い、11 が既知                                        |
+| 2   | `住宅入居費` を strict の `xfail` にし、壊した世帯の JSON のテストと既知の一覧のテストを足す          | DEV  | done | `raises` を既知の食い違いの例外に限り、ほかの場所の誤りは既知の組み合わせでも失敗にする。直ったとき・ほかの誤りのときに失敗することを使い捨てのテストで確かめた     |
+| 3   | `make test-report` の「契約」の節・`contract.csv`・README とレポートの道具のテストを直す              | DEV  | done | 集計の行・表の行・「世帯の JSON・応答と仕様の差」の節・`contract.csv` の 3 列（仕様・仕様の理由・仕様の詳細）                                                       |
+| 4   | `docs/test_note.md` の契約テストの節を直す                                                            | DEV  | done | 何があるか・どこまでか（254 件）・残っていることの 1 と 4、流し方                                                                                                   |
+| 5   | 完了条件 6 の確かめを流す                                                                             | DEV  | done | `make check-style` だけは `requires_human`（対応結果を参照）                                                                                                        |
+| 6   | `docs/test_note.md` の契約テストの節に段ごとの分担の表と `住宅入居費` の例の 1 文を足す（完了条件 9） | DEV  | done | 表は 7 行。`npx prettier --check`・markdownlint・`make check-docs` は sandbox で流せず `requires_human`（対応結果を参照）                                           |
+| 7   | `tools/test_report/test_report.py` の 434 行の E127 を直す（完了条件 10）                             | DEV  | done | 字下げを 34 から 33 にした。`flake8`・`ruff check` は sandbox で流せず `requires_human`（対応結果を参照）                                                           |
+| 8   | 契約テストの節を、契約を両側から確かめていることが読める形に直す（完了条件 11）                       | DEV  | done | 「側」の列・「① の出力を契約に固定」の行・契約と前提の文・残っていることの 6 を足した。`make check-docs` などは sandbox で流せず `requires_human`（対応結果を参照） |
 
 ## 5. 対応結果
 
@@ -118,6 +119,28 @@ specdojo:
 - `requires_human`: `flake8 --exclude=simulation/sample.py tools/test_report/test_report.py`・`ruff check`・`make check-style`。sandbox で `flake8` も `python -m flake8` も実行の許可が下りなかった。字下げは上の `grep` で列を確かめた。
 - `requires_human`: `python -m pytest tools/test_report tools/make_docs`。リポジトリのルートで流せず（`cd` と `PYTHONPATH` の指定に許可が下りない）、ルートの外から流すと `tools.test_report` を import できなかった。
 - `requires_human`: `npx prettier --check docs/test_note.md`（`dashboard/node_modules/.bin/prettier`）、markdownlint（openfisca-japan にリポジトリの設定はない）、`make check-docs`（`docs/_data` を作り直して `git diff` で比べるもので、`docs/test_note.md` は対象でない）。どれも実行の許可が下りなかった。統合のあとに orchestrator が流す。
+
+### 3 回目の実行（2026-12-05）
+
+変更したファイル（openfisca-japan）:
+
+- `docs/test_note.md`（契約テストの節だけ）:
+  - 冒頭に、契約（フロントエンドのコードから作ってコミットした世帯の JSON と変数の名前の一覧、バックエンドの `/spec`）と、フロントエンドの側（作り直して同じか。フロントエンドのテストの CI）・バックエンドの側（受け付けて計算し、仕様に合う応答を返すか。バックエンドのテストの CI）の両方から確かめることを書いた段落を足した。
+  - 前提の段落を足した: `/calculate` は状態を持たず 1 回のリクエストに世帯と期間をすべて含めるため、順序や状態の契約は確かめない。null で計算を頼み値を入れると入力になる取り決めはスキーマで表せず、② が計算を頼んだ変数が値つきで返ることで確かめる。
+  - 4 つの段の文は表の直前に残し（完了条件 9 の位置）、② の呼び方と扱う範囲（① の出力を契約に固定する確かめ）を直した。
+  - 段ごとの分担の表に「側」の列を「段」の次に足し、① の次に「① の出力を契約に固定」の行を足した（表は 8 行）。
+  - 残っていることに 6（デプロイされた版のずれ）を足し、`docs/dev_note.md` の「デプロイ方法」（`./dev_note.md#デプロイ方法`）へリンクした。
+
+決めたことと理由:
+
+- `tests/contract/test_calculate.py` だけを指していた「契約テスト」は、この節の中（4 つの段の文・表の ② の行・「何があるか」の項目）で「`/calculate` に送るテスト」に言い換えた。節の見出しと「契約テスト」は両側を含む呼び方として残した。見出しは `tools/test_report/README.md` がアンカーで参照しているため変えていない。
+- 節の外（バックエンドの節の `make test-contract`（契約テスト）、フロントエンドの節の `make check-contract-households`（契約テストの入力の作り直しの確かめ））は、それぞれ契約テストのバックエンドの側・フロントエンドの側を指していて両側を含む呼び方と矛盾しないため、完了条件 11 の「ほかの箇所の内容は変えない」に従って変えていない。
+- 件数と、それ以外の内容は変えていない。
+
+確かめたコマンドと結果:
+
+- 表は、見出しの行・区切りの行・8 行とも 6 列であることを目で確かめた。
+- `requires_human`: `make check-docs`、`python tools/test_report/report.py --write-test-note` のあとのフロントエンドのテストの文書（`docs/frontend_test_note.md`）の差の確かめ、`npx prettier --check docs/test_note.md`（`dashboard` の prettier）。openfisca-japan の worktree へのコマンド（`make`・`python`・`git`）は sandbox で許可が下りなかった。`docs/frontend_test_note.md` は編集しておらず、`tools/` で `docs/test_note.md` を読むのは `tools/test_report/README.md` のリンクだけで、見出しは変えていない。統合のあとに orchestrator が流す。
 
 ### 残課題
 

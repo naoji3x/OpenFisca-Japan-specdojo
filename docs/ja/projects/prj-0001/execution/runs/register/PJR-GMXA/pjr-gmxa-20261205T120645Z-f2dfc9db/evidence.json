@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-GMXA",
+  "run_id": "pjr-gmxa-20261205T120645Z-f2dfc9db",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T12:07:51.279Z",
+    "completed_at": "2026-12-05T12:09:40.590Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-gmxa.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-gmxa-contract-households-openapi-spec.md   | 41 +++++++++++++++++-----\n .../pipeline-state.json                            | 10 +++---\n 2 files changed, 37 insertions(+), 14 deletions(-)\n[openfisca-japan]\ndocs/test_note.md | 30 ++++++++++++++++++------------\n 1 file changed, 18 insertions(+), 12 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "make check-docs",
+      "status": "requires_human",
+      "summary": "Sandbox refused make in the openfisca-japan worktree. Orchestrator to run after integration."
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "requires_human",
+      "summary": "Sandbox refused python in the openfisca-japan worktree. Confirm docs/frontend_test_note.md shows no diff. That file was not edited and the docs/test_note.md heading is unchanged."
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/test_note.md",
+      "status": "requires_human",
+      "summary": "Commands in the openfisca-japan worktree are not permitted in the sandbox. The table's 6 columns were checked by reading."
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md",
+      "status": "passed",
+      "summary": "Formatted the ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-gmxa-contract-households-openapi-spec.md",
+      "status": "passed",
+      "summary": "No errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "Script not defined",
+      "reason": "The project repo's package.json has no validate:history-links script"
+    },
+    {
+      "source": "executor",
+      "command": "specdojo catalog validate",
+      "status": "not_applicable",
+      "summary": "No catalog",
+      "reason": "Project prj-0001 does not set catalog_path in .specdojo/specdojo.config.json"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "Placeholder script",
+      "reason": "The project repo's test script is the npm init placeholder (echo Error: no test specified && exit 1)"
+    }
+  ],
+  "final_message": "Done (condition 11): the contract-test section of openfisca-japan:docs/test_note.md now says the contract is checked from both sides. Added the 側 column and the 「① の出力を契約に固定」 row to the table, the contract definition and the stateless/null assumptions, and open item 6 (deployed-version drift, linked to dev_note.md#デプロイ方法). Updated the ticket's work table and results. Product-repo checks could not run in the sandbox and are requires_human.",
+  "completion_status": "complete",
+  "handoff": [
+    "Run in the openfisca-japan worktree after integration: `make check-docs`; then `python tools/test_report/report.py --write-test-note` and confirm `docs/frontend_test_note.md` shows no diff; then `npx prettier --check docs/test_note.md` with the dashboard's prettier. The sandbox refused all make, python and git commands in the product repo.",
+    "Within the contract-test section of `docs/test_note.md`, wording that meant only `tests/contract/test_calculate.py` was changed to 「`/calculate` に送るテスト」. The section heading was kept because `tools/test_report/README.md` links to its anchor. Mentions of 契約テスト outside the section (the backend section's `make test-contract` and the frontend section's `make check-contract-households`) each refer to one side of the contract. They were left as-is because condition 11 says not to change other parts of the document."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GMXA/pjr-gmxa-20261205T120645Z-f2dfc9db/executor.log",
+      "bytes": 5083,
+      "truncated": false
+    }
+  ]
+}
