@@ -116,13 +116,13 @@ StrictMode で `back` が 2 回送られないことの確かめ方: `main.tsx` 
 
 naoji が `feature/frontend-result-restart-fix` を fork に push し、上流の `develop` へ PR を出した。
 
-| 項目  | 内容                                                                    |
-| ----- | ----------------------------------------------------------------------- |
-| PR    | #518（<https://github.com/project-inclusive/OpenFisca-Japan/pull/518>） |
-| head  | `19eb942`（fork の push とローカルのブランチが一致）                    |
-| base  | 上流の `develop`（`c08192c`、#517 の merge。取り込み直しは不要）        |
-| CI    | `test` 2 件・`visual`・`build` の 4 件がすべて成功（2026-12-05 時点）   |
-| merge | 未。merge されたら区切りの記録（PJR-1EB8）を更新する                    |
+| 項目  | 内容                                                                         |
+| ----- | ---------------------------------------------------------------------------- |
+| PR    | #518（<https://github.com/project-inclusive/OpenFisca-Japan/pull/518>）      |
+| head  | `19eb942`（fork の push とローカルのブランチが一致）                         |
+| base  | 上流の `develop`（`c08192c`、#517 の merge。取り込み直しは不要）             |
+| CI    | `test` 2 件・`visual`・`build` の 4 件がすべて成功（2026-12-05 時点）        |
+| merge | 2026-12-05、Syuparn。merge の commit `5966fdc`。レビューのコメントはなかった |
 
 PR を出す前に、このブランチで `bash e2e/visual/docker.sh compare` を流し、期待値と一致することを確かめた。PR の本文には、naoji が開発サーバーで、直す前の `develop` で 2 つの不具合が再現し、このブランチで解消することを確かめた結果を書いた。
 

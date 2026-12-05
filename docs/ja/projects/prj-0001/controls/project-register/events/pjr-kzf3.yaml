@@ -118,3 +118,16 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_36dc597cd31141ea9e8554c0e2acc89b
+- v: 1
+  id: reg_723f5dd060314219b51da3afa65d42f7
+  ts: "2026-12-05T09:14:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: "上流の PR #518 の merge を記録する（2026-12-05）"
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_eba2fb1d78084b17a76f07bc3b79424a
