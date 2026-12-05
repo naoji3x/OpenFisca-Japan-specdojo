@@ -96,3 +96,16 @@
       from: "-"
       to: test
   previous_event_id: reg_acbc0f2ee5dd422080a3fba7e23f5271
+- v: 1
+  id: reg_6bd621aebbe34159b199b2f6b950aec4
+  ts: "2026-12-05T11:29:52Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_e31115b5303340bfbd5172b72046a49e
