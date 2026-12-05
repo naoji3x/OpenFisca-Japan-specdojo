@@ -112,6 +112,20 @@ StrictMode で `back` が 2 回送られないことの確かめ方: `main.tsx` 
 
 `make test-report` は、executor が流した結果（961 件、未分類 0 件）を使い、orchestrator は流し直していない。
 
+### 上流の PR（specdojo-orchestrator、2026-12-05）
+
+naoji が `feature/frontend-result-restart-fix` を fork に push し、上流の `develop` へ PR を出した。
+
+| 項目  | 内容                                                                    |
+| ----- | ----------------------------------------------------------------------- |
+| PR    | #518（<https://github.com/project-inclusive/OpenFisca-Japan/pull/518>） |
+| head  | `19eb942`（fork の push とローカルのブランチが一致）                    |
+| base  | 上流の `develop`（`c08192c`、#517 の merge。取り込み直しは不要）        |
+| CI    | `test` 2 件・`visual`・`build` の 4 件がすべて成功（2026-12-05 時点）   |
+| merge | 未。merge されたら区切りの記録（PJR-1EB8）を更新する                    |
+
+PR を出す前に、このブランチで `bash e2e/visual/docker.sh compare` を流し、期待値と一致することを確かめた。PR の本文には、naoji が開発サーバーで、直す前の `develop` で 2 つの不具合が再現し、このブランチで解消することを確かめた結果を書いた。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-j6w1-frontend-back-from-result|PJR-J6W1]]: 結果の画面からブラウザーで戻ると答え直せない不具合の原因と案 A（派生元）。

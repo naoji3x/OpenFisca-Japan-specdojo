@@ -105,3 +105,16 @@
       from: "-"
       to: 結果の画面からブラウザーで戻ったときと、結果のあとにモードを選び直したときに、答え直せるようにした（feature/frontend-result-restart-fix の 19eb942）
   previous_event_id: reg_7ecd07d221d04f2b85c4d733198257ba
+- v: 1
+  id: reg_eba2fb1d78084b17a76f07bc3b79424a
+  ts: "2026-12-05T04:39:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: "上流の PR #518 を出したことと CI の結果を記録する（naoji の依頼、2026-12-05）"
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_36dc597cd31141ea9e8554c0e2acc89b
