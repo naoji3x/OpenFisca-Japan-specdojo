@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_984e9c92138b4153ba4a2646bf4d303f
+  ts: "2026-12-05T11:13:17Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 契約テストで、送る世帯の JSON と応答を OpenAPI の仕様に照らす
+    - field: description
+      from: ""
+      to: 契約テストの 32 世帯の JSON とその応答を /spec の仕様に照らし、型の誤り（住宅入居費の真偽値など）を見つけられるようにする。区切り 6.6 の PR の前に入れる
+    - field: input
+      from: ""
+      to: '["naoji の判断（2026-12-05）: 区切り 6.6 の PR を出す前に、区切り 6.6 のブランチに入れる（案 A）。担当は DEV、期限は 2026-12-17。","orchestrator の試し（2026-12-05、ブランチには入れていない）: モックの仕様の検査の道具で 32 世帯を照らすと、送る JSON・応答とも 11 世帯で 住宅入居費 の True・False が number でないと出た。ほかの変数・型・選択肢はすべて仕様に合った。","executor はサンドボックスでプロダクトのリポジトリのコマンドを流せないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。npm ci は流さない。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XBTJ"]'
