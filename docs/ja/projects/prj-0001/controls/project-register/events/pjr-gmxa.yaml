@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-XBTJ"]'
+- v: 1
+  id: reg_cc44b2cdf36c43da98ea70deb7d5a121
+  ts: "2026-12-05T11:13:38Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 完了条件を書く（naoji と合意した案 A の範囲）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_984e9c92138b4153ba4a2646bf4d303f
