@@ -281,6 +281,18 @@ PR は #517（2026-11-29 に提出）。本文は、プロダクトのリポジ�
 
 merge（PR #517、2026-12-02 日本時間、Syuparn）: 上流の `develop` に、merge の commit `c08192c` で入った。PR の先端は `99b889b` である。
 
+### 区切り 6.5 のあとの不具合の直し（#518、2026-12-05 に提出・merge、`feature/frontend-result-restart-fix` の `19eb942`）
+
+変わること:
+
+- 結果の画面からブラウザーの戻るで戻ると、答え直せない不具合を直した（原因の調査は [[prj-0001:pjr-j6w1-frontend-back-from-result\|PJR-J6W1]]）。
+- 結果のあとにトップから同じモードを選ぶと、前の結果が出る不具合を直した（原因の調査は [[prj-0001:pjr-w014-frontend-restart-after-result\|PJR-W014]]）。モードを選び直したときの前の答えは残す（naoji の判断）。
+- 2 つは、naoji の判断（2026-12-02）で、案 A の 1 つの変更として直した（[[prj-0001:pjr-kzf3-frontend-result-back-restart-fix\|PJR-KZF3]]、`19eb942`）。区切り 6.5 で残した `it.fails` 2 件を `it` に戻した。
+
+区切り 6.6 とは別の PR にするため、上流の `develop`（#517 の merge `c08192c`）から作り、`--integration-branch openfisca-japan=feature/frontend-result-restart-fix` で流した。取り込み直しは要らなかった。PR は #518（2026-12-05 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-result-restart-fix.md`（git の管理外）の下書きを使った。CI の 4 件（`test` 2 件・`visual`・`build`）は通った。
+
+merge（PR #518、2026-12-05 日本時間、Syuparn）: レビューのコメントはなく、上流の `develop` に merge の commit `5966fdc` で入った。区切り 6.6 のブランチ `feature/frontend-backend-contract` は、`docs/frontend_test_note.md` と `appFlow.browser.test.tsx` を同じく変えているため、この merge を取り込んでから PR を出す。
+
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
 #### どの区切りでも行うこと

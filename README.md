@@ -77,6 +77,7 @@ openfisca-japan-workspace/
 | 5. E2E を 3 つのブラウザーで流し、網羅率を測れるようにしたとき（PJR-1WNM・MS7F の close の後）                                  | PJR-1WNM・MS7F・YWDR                                           | `1736140`     | `feature/frontend-e2e-browsers-coverage` |
 | 6. テストのレポートを自動で作れるようにしたとき（PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD・ZBG0 の close の後） | PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD・ZBG0 | `3caf23f`     | `feature/frontend-test-report`           |
 | 6.5. 質問の流れと通しを固めたとき（9 件の close の後）                                                                          | PJR-93NG・C80M・XE4E・4K59・R2PW・TW7J・A06W・BHT7・8SES       | `99b889b`     | `feature/frontend-flow-tests`            |
+| 6.5 の直し. 区切り 6.5 で見つかった不具合 2 件を直したとき（PJR-KZF3 の close の後）                                            | PJR-J6W1・W014・KZF3                                           | `19eb942`     | `feature/frontend-result-restart-fix`    |
 
 区切り 1 は PR #507 で merge 済み（2026-11-10、merge commit）。`d3475d0` は、その PR のレビューの間に積んだ直しである（`vite.config.ts` が Vitest を型だけ読み込み、Node.js 18 でも build できるようにした）。区切り 2 で設定を `vite.config.mts`（Vite 8、Node.js 20.19 以上が必要）に作り直すため、`feature/frontend-test-upgrade` には取り込まない。区切り 2 のブランチに `develop` を merge するときは、`vite.config.ts` の衝突を区切り 2 の側で解く。
 
@@ -93,6 +94,8 @@ openfisca-japan-workspace/
 区切り 6 は、#513 の merge のあと `develop` を merge し（`5adae63`）、区切り 2.5 のテストの分類（PJR-BPCC、`bcd50c0`）、テストで何を保証しているかのまとめ（PJR-DX50）、テストの一覧の CSV（PJR-SSBD、`04880fe`）、レポートのサマリー化と詳細の CSV（PJR-12HT、`7fc870b`）、定義の YAML のスキーマ（PJR-SYK3、`996db4a`）、テストの文書の改名と全体の入口（PJR-7WPD、`13f419f`）、テストを足すときに定義で直すことの手順（PJR-ZBG0、`62df2ad`）を積んだ（2026-11-22、naoji の判断で範囲を広げた）。runner が commit のタイトルに付けた `\_` は、push の前に naoji が直した。PR は #514（2026-11-23 に提出）。上流の CI の `make check-style` で見つかった flake8 の指摘 4 件を、`3caf23f` で直した。レビューを受けて、形の検査を `jsonschema` に任せ、devcontainer に YAML の拡張を足した（PJR-0WJH、`f504d17`。CI は通った）。テストを作る skill は区切り 6.5 に回した（PJR-A06W）。#514 は 2026-11-23 に merge された（`4b790d1`）。
 
 区切り 6.5 は、区切り 6 のブランチを取り込み（`6951875`、`f504d17` を merge）、上流の `develop`（#514 の merge `4b790d1`）を取り込んだ（`33c827e`）。制度の一覧が更新されないことがあるかの調査（PJR-93NG、`99d7ee2`）、地震被災者支援のモードの E2E（PJR-C80M、`061dcc7`）、画面の操作だけで流れを確かめるテスト（PJR-XE4E、`9cee1fe`・`6570bf3`）、状態の機械の道すじのテスト（PJR-4K59、`e68b27a`）、レポートの遷移の数への道すじのテストの分（PJR-R2PW、`b49b17a`）、重なる 313 件の削除（PJR-TW7J、`5e1f6a2`）、テストを作る skill と手順の直し（PJR-A06W、`d4f9cf2`・`d571452`・`8571dd2`）、skill の確かめと書き足し（PJR-BHT7、`b86bf42`・`2a4b105`）を積んだ。消した 313 件を壊し方で確かめた結果（PJR-486Z）は、使い捨てのブランチにあり、PR の本文に書く。push の前に、`e3ea901` のタイトルを naoji が直したので、それより後の commit のハッシュが変わった（対応は PJR-1EB8）。PR は #517（2026-11-29 に提出）。レビューを受けて README の 1 文を直し（PJR-8SES、`99b889b`）、2026-12-02 に merge された（merge の commit `c08192c`）。
+
+区切り 6.5 の直しは、区切り 6.5 で `it.fails` で残した不具合 2 件（結果の画面からブラウザーで戻ると答え直せない、結果のあとに同じモードを選ぶと前の結果が出る）の原因を調べ（PJR-J6W1・W014）、1 つの変更で直した（PJR-KZF3、`19eb942`）。区切り 6.6 とは別の PR にするため、上流の `develop`（#517 の merge `c08192c`）から作った。PR は #518（2026-12-05 に提出・merge、merge の commit `5966fdc`）。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 
