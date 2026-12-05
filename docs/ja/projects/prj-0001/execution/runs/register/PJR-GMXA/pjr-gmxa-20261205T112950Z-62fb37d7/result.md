@@ -45,3 +45,19 @@ specdojo:
 ## 4. 進め方
 
 個票の入力に従い、契約テストで型の誤りを見つけられるようにする説明を `docs/test_note.md` に追加しました。あわせて、スタイル違反が1件見つかったため `test_report.py` で直しました。製品リポジトリの検査はサンドボックスで実行できなかったため、`requires_human` として申し送っています。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0001:PJR-GMXA` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch                  | exec branch                                | state  | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ----------------------------------- | ------------------------------------------ | ------ | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0001:PJR-GMXA` | `openfisca-japan` | `feature/frontend-backend-contract` | `feature/contract-households-openapi-spec` | merged | not applicable | `b0253ecff2cadd7c5de35c6121754a807a62d283` | 2026-12-05T11:34:06.775Z |
+
+<!-- markdownlint-enable MD013 -->
