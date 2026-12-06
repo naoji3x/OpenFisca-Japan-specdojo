@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-FPAS",
+  "run_id": "20261120T114319352Z-9370d387",
+  "stage": {
+    "role": "executor",
+    "actor": "gemma-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-20T11:45:20.873Z",
+    "completed_at": "2026-11-20T11:57:12.770Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-fpas.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/resultDetails.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/config/社会福祉協議会.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-fpas-frontend-welfare-council-url-data.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/result/resultDetails.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/config/社会福祉協議会.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../project-register/pjr-fpas-frontend-welfare-council-url-data.md | 7 +++++--\n 1 file changed, 5 insertions(+), 2 deletions(-)\n[openfisca-japan]\n.../components/result/resultDetails.browser.test.tsx  | 19 ++++++++-----------\n dashboard/src/config/社会福祉協議会.ts                |  4 ++--\n 2 files changed, 10 insertions(+), 13 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run test:browser",
+      "status": "passed",
+      "summary": "86 passed, 1 expected fail (applicable.browser.test.tsx)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "no issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "all matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "built successfully"
+    }
+  ],
+  "final_message": "東京都羽村市と利島村の社会福祉協議会の Web サイト URL を修正し、対応するテストを正常系に変更して検証を完了しました。",
+  "completion_status": "complete",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FPAS/20261120T114319352Z-9370d387/executor.log",
+      "bytes": 1431,
+      "truncated": false
+    }
+  ]
+}
