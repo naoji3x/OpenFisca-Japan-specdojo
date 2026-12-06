@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-S87T",
+  "run_id": "20261117T164508949Z-5822e247",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-17T16:46:50.106Z",
+    "completed_at": "2026-11-17T16:49:55.490Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-s87t.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-s87t-frontend-response-error-direct-open.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/errors/FormResponseError.tsx",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-s87t-frontend-response-error-direct-open.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/App.browser.test.tsx",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/src/components/errors/FormResponseError.tsx",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../project-register/pjr-s87t-frontend-response-error-direct-open.md | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)\n[openfisca-japan]\ndashboard/src/App.browser.test.tsx                    | 15 +++++----------\n dashboard/src/components/errors/FormResponseError.tsx |  8 ++++----\n 2 files changed, 9 insertions(+), 14 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run test",
+      "status": "passed",
+      "summary": "8 ファイル、1,087 テスト成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run test:ui",
+      "status": "requires_human",
+      "summary": "サンドボックス制限による uv_interface_addresses エラーで起動不可。ホスト環境で再実行が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run lint",
+      "status": "passed",
+      "summary": "ESLint 成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run pretty",
+      "status": "passed",
+      "summary": "整形成功。変更は対象の2ファイルのみ。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run pretty:check",
+      "status": "passed",
+      "summary": "整形チェック成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix ../openfisca-japan/dashboard run build",
+      "status": "passed",
+      "summary": "TypeScript 検査と本番ビルド成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-s87t-frontend-response-error-direct-open.md",
+      "status": "passed",
+      "summary": "個票の整形成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-s87t-frontend-response-error-direct-open.md",
+      "status": "passed",
+      "summary": "個票の Markdown 検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo register build --project prj-0001 --dry-run > /tmp/pjr-s87t-register-build.log",
+      "status": "passed",
+      "summary": "登録簿の検証・生成成功。書き込みは行わず、一時ログは削除済み。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "プロジェクト側の差分検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "git -C ../openfisca-japan diff --check",
+      "status": "passed",
+      "summary": "製品側の差分検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "not_applicable",
+      "summary": "カタログ検査は適用外。",
+      "reason": "対象プロジェクトに `catalog_path` の設定がない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "スキーマ検査は適用外。",
+      "reason": "該当 script がなく、今回 YAML ファイルを変更していない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "独立した typecheck script は適用外。",
+      "reason": "プロジェクト・dashboard ともに該当 script がない。製品の型検査は build で成功した。"
+    }
+  ],
+  "final_message": "openfisca-japan:dashboard/src/components/errors/FormResponseError.tsx に状態欠落時の処理を追加し、既存の戻り先の優先順位を維持した。openfisca-japan:dashboard/src/App.browser.test.tsx の該当テストを通常の it に変更した。docs/ja/projects/prj-0001/controls/project-register/pjr-s87t-frontend-response-error-direct-open.md に対応結果と検証結果を記録した。result・登録簿の行・ステータスは変更していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "ホスト環境で npm --prefix ../openfisca-japan/dashboard run test:ui を再実行し、直接アクセスの回帰テストと既存の戻り先・優先順位の Storybook テストの成功を確認する。サンドボックスでは Storybook 設定読込時の uv_interface_addresses エラーで停止した。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-S87T/20261117T164508949Z-5822e247/executor.log",
+      "bytes": 3664,
+      "truncated": false
+    }
+  ]
+}
