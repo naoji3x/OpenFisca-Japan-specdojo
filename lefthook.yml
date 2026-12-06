@@ -2,6 +2,9 @@
 pre-commit:
   parallel: false
   commands:
+    git-lock-warning:
+      run: node tools/specdojo-pre-commit.mjs git-lock-warning
+
     prettier:
       glob: "*.{md,yaml,yml}"
       run: node tools/specdojo-pre-commit.mjs prettier {staged_files}
@@ -14,3 +17,17 @@ pre-commit:
     register-build:
       run: node tools/specdojo-pre-commit.mjs register-build
       stage_fixed: true
+
+    register-branch-guard:
+      run: node tools/specdojo-pre-commit.mjs register-branch-guard
+
+    evidence-secret-scan:
+      run: node tools/specdojo-evidence-scan.mjs --staged
+
+# Git passes the pushed refs on stdin, which reaches only one use_stdin command,
+# so the record layout, sync branch and optional main checks share one entry.
+pre-push:
+  commands:
+    specdojo-checks:
+      run: node tools/specdojo-pre-push.mjs
+      use_stdin: true

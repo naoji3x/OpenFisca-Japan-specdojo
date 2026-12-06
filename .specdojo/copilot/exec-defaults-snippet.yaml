@@ -9,6 +9,7 @@ providers:
   copilot:
     # edit / review とも同一の許可リスト構成のため、プレースホルダは使わない。
     # -p は引数必須のため、標準入力で渡される plan を "$(cat)" で受ける。
+    # "$(cat)" と一重引用符は POSIX の shell に頼る。Windows では cmd.exe で動くため使えない。
     command_template: >-
       copilot -p "$(cat)" --no-color --no-ask-user
       --sync-session=off --disable-builtin-mcps
