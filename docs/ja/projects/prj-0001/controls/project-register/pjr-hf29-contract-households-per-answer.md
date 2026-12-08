@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -56,14 +56,62 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                               | 担当 | 状態 | メモ                                                                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1   | `conditions.ts` に流れの実行と答えの差し替えの生成（`answerVariants`）を足し、`answerFor` の既定を代表の先頭にする | DEV  | done | c01〜c32・`cases.json`・`variable_names.json` は変わらないことを `CI=true` の vitest で確かめた                         |
+| 2   | `contract.test.ts` に着かない質問の失敗・一覧と世帯の JSON のスナップショット・残りのファイルの確かめを足す        | DEV  | done | 152 件が通る                                                                                                            |
+| 3   | `tests/contract` で作った世帯の JSON を `/calculate` と `/spec` に送る                                             | DEV  | done | 378 passed・101 xfailed                                                                                                 |
+| 4   | `make test-report` の「契約」の節・`contract_answers.csv`・道具のテスト・README を合わせる                         | DEV  | done | 未分類 0 件、`--write-test-note` で差なし                                                                               |
+| 5   | `docs/test_note.md` の契約テストの節と、`docs/dev_note.md` の「質問を足したとき」の節を書く                        | DEV  | done | -                                                                                                                       |
+| 6   | `make check-style`（flake8・ruff）と `make` 経由の実行                                                             | DEV  | open | executor のサンドボックスでは `make`・`flake8`・`ruff` の起動が承認待ちで流せなかった。統合のあとに orchestrator が流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+製品のリポジトリ（`feature/frontend-backend-contract`）で、契約テストの世帯の JSON を、質問の状態機械を通して質問の答えを 1 つずつ差し替えて自動で作るようにした。上流に出すもの（コード・文書）には登録簿の ID を書いていない。
+
+### 作り方（完了条件 2・3・5）
+
+- 答えの候補は `conditions.ts` の `representatives`（変数の名前の照合と同じもの）を使い回した。`answerFor` で決めていない質問はエラーにせず `representatives(key)[0]` を答える。このため、はい/いいえの代表を `[false, true]`、複数選択の代表を `[[], すべて, 1 つずつ…]` の順にした。変数の名前の照合の起点はこれまでどおり「はい」「すべて選ぶ」にした（`broadest`）。起点を先頭にすると、結果の画面の名前の一覧から埼玉県・富士見市の制度などの 5 つの名前が抜けたためである。c01〜c32 の世帯の JSON・`cases.json`・`variable_names.json` は変わっていない。
+- 質問ごとに、c01 から順に見て最初にその質問に着く流れを起点にした。その流れでその質問に最初に聞かれた世帯員の答えだけを差し替え（起点で答えたものと同じ代表は除く）、残りは条件の表の回答で状態機械を結果まで進め、`toOpenFiscaHousehold` で作る。差し替えで初めて着く質問は、その流れを起点に同じことを繰り返す（幅優先、決まった順）。状態機械の文脈に値は直接入れていない。
+- 世帯員は、質問ごとに最初に聞かれた世帯員だけにした。112 件のうち、あなたは 105、1 人目の子どもは 6（高校の質問など、子どもにだけ聞く質問）、配偶者は 1 である。理由: 契約の側で確かめたいのは、その質問の答えの型と選択肢が送る JSON をバックエンドが受け付けるか、である。世帯員ごとに同じ答えを差し替えても変換の同じ分岐を通るものが多く、件数が数倍になる割に見つかるものが増えない。世帯員の違いによる変換の誤りは、フロントエンドの単体テストが受け持つ。
+- 件数は 112（55 の質問のすべてを差し替える。差し替えを 2 段重ねたものが 18、3 段重ねたものが 5。どの流れからも着かない質問は 0）。調べの「約 160」より少ないのは、起点で答えたものと同じ代表を除いたためである。
+
+### 置き場と ID（完了条件 6）
+
+- 世帯ごとに 1 ファイルとし、`dashboard/contract/answers/a001.json`〜`a112.json`（112 ファイル、759,710 バイト）に置いた。何をどう差し替えたか（起点の組み合わせ・何番目・質問・世帯員・答え）と着かない質問は `dashboard/contract/answers.json`（44,735 バイト）にまとめた。c01〜c32 は 32 ファイルで 220,428 バイト。
+- 理由: c01〜c32 と同じ形にすると、pytest の 1 件と 1 ファイルが対応し、失敗したときにどの世帯かがファイルの名前で分かる。1 つにまとめると、1 か所の変更で大きな 1 ファイルの差になり、レビューで読みにくい。ID は作る順の連番で、質問を足すと後ろの ID がずれるが、`make contract-households` で作り直せば揃う。
+- `make check-contract-households` の vitest は、`answers.json` と各世帯の JSON をスナップショットで比べ、`answers/` にある一覧にないファイルも失敗にする（c01〜c32 と同じ `leftovers`）。
+
+### バックエンドとレポート（完了条件 7・8）
+
+- `tests/contract/test_calculate.py` に、作った世帯の JSON を `/calculate` に送るテストと `/spec` に照らすテストを足した（引数の名前は `answer_id`・`spec_answer_id`、結果の種類は「答えの差し替え」「答えの差し替えの仕様」）。`住宅入居費` の strict の `xfail` は、その変数を送る 89 件にも効く。一覧と `answers/` のファイルが対応し、着かない質問がないことも確かめる。
+- `make test-report` の「契約」の節に、答えの差し替えの /calculate と仕様の行、件数・計算できた数・仕様に合わない数（うち既知）・着かない質問の数の文を足した。失敗したものと、既知でなく仕様に合わないものは一覧に出す。`contract_answers.csv` を足し、道具のテストと README を合わせた。今の結果は「答えの差し替え: 成功 112・失敗 0 / 112、仕様に合わない: 89（うち既知 89） / 112、着かない質問: 0」。
+
+### 文書（完了条件 9・10）
+
+- `docs/test_note.md`: 答えを差し替えた世帯の JSON の作り方と件数を書き、pytest の件数を 254 から 479 に、vitest を 37 から 152 に数え直した。残っていることに、状態機械そのものの誤りは契約テストでは見つからず、フロントエンドの単体テストと状態機械のテストが受け持つことを足した。
+- `docs/dev_note.md`: 「質問を足したとき」の節を足した（契約の側は自動で確かめられること、人が書き足すのは単体テストの期待値と状態機械のテストであること、`factors` を直すのは制度の境目の新しい条件を足したいときであること、`make contract-households` で作り直してコミットすること、着かない質問があるときの直し方）。
+
+### 確かめたこと（完了条件 11）
+
+| 確かめ                                                                                                            | 結果                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `make check-contract-households` の中身（`CI=true npx vitest run --config vitest.contract.config.mts`）           | 152 passed                                                                                                    |
+| `make test-contract` の中身（`python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results …`） | 378 passed・101 xfailed。かかった時間は、変える前 3.40 秒（242 passed・12 xfailed）、変えたあと 4.18〜5.00 秒 |
+| `make check-calculate-mocks` の中身（spec と real の pytest）                                                     | 10 passed・5 passed                                                                                           |
+| `python -m pytest tools/test_report tools/make_docs`                                                              | 72 passed                                                                                                     |
+| `dashboard` の `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`                                         | 通る                                                                                                          |
+| `python tools/test_report/report.py --write-test-note`                                                            | `docs/frontend_test_note.md` の差なし（前後の sha1 が同じ）                                                   |
+| `python tools/test_report/report.py`（`make test-report` の中身）                                                 | 未分類のテスト 0 件                                                                                           |
+| `make check-style`（flake8・ruff）                                                                                | `requires_human`: サンドボックスで `make`・`flake8`・`ruff` を起動できなかった                                |
+| `make` の target そのものの起動                                                                                   | `requires_human`: 上の各 target は中身のコマンドを直接流した                                                  |
+
+### 残っていること
+
+- `make check-style`・`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` を、統合のあとに `make` で流す（`requires_human`）。
+- 製品のリポジトリの git の状態（変更したファイルの一覧）は、サンドボックスで git を起動できず確かめていない。製品の `tmp/hf29_summary.py` は調べのための一時ファイルで、`.gitignore` の `/tmp` に入る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-gmxa-contract-households-openapi-spec|PJR-GMXA 契約テストで、送る世帯の JSON と応答を OpenAPI の仕様に照らす]]: 仕様の照合と `住宅入居費` の既知の食い違いの由来。
+- [[prj-0001:pjr-1eb8-frontend-pr-assurance|PJR-1EB8 上流への PR の区切りごとの現行保証]]: #519 の区切りの保証。
