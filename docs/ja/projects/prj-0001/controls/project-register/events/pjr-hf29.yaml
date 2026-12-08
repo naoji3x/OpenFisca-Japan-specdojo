@@ -44,3 +44,29 @@
     - field: commit_type
       from: ""
       to: test
+- v: 1
+  id: reg_3e2d34c3b86c48be8fa3bbe59333ba44
+  ts: "2026-12-08T13:47:40Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_aa5725fcc54248e1928c1e4d54a9c175
+- v: 1
+  id: reg_e2f12e64bf8e47faa5780f5667a16f7f
+  ts: "2026-12-08T14:04:02Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3e2d34c3b86c48be8fa3bbe59333ba44
