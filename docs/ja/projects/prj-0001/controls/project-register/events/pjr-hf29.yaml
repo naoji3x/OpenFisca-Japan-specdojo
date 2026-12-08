@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_aa5725fcc54248e1928c1e4d54a9c175
+  ts: "2026-12-08T13:47:11Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: "#519 のレビューへの対応として naoji の判断で起票する"
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 契約テストの世帯を、状態機械を通して質問の答えごとに自動で作る
+    - field: description
+      from: ""
+      to: "#519 のレビュー（Syuparn、2026-12-08）で、質問を足したときに契約テストの条件の表（`dashboard/contract/conditions.ts` の `factors`・`answerFor`）の直し漏れが起きると指摘された。条件の表の 32 の組み合わせとは別に、質問の状態機械を通して質問の答えを 1 つずつ差し替えた世帯の JSON を自動で作り、`/calculate` と仕様の照合に送る。質問を足しても、契約の側（送りうる JSON をバックエンドが受け付けるか）は手で直さずに確かめられるようにする。#519 のブランチに足す。"
+    - field: input
+      from: ""
+      to: '["Syuparn のレビュー（#519、2026-12-08、dashboard/contract/conditions.ts）: 質問を追加するときにこのファイルの改修漏れが起きるので、xstate の定義から factors や answersFor を自動生成できるとよい。難しければ、改修漏れをコンパイルエラーやテスト失敗で検知でき、`dev_note.md` を見れば何を足せばよいか分かる形でもよい。","naoji の判断（2026-12-08）: 状態機械を通して答えを差し替えた世帯を自動で作る案（B）にする。#519 のブランチ（feature/frontend-backend-contract）に足す。担当は DEV、期限は 2026-12-17。","naoji の確認（2026-12-08）: 実装から作るとテストにならないのでは、という問いに対し、自動で作るのは入力（送る世帯の JSON）で、正しさの判定はバックエンドの側（/calculate・/spec・変数の定義）が受け持つ。状態機械そのものの誤りは見つからず、フロントエンドの単体テストと状態機械のテストが受け持つ、という整理で進める。","orchestrator の調べ（2026-12-08、#519 の head 64322c0）: 質問は 55 あり、answerFor で答えを明示しているのは 27。はい/いいえの 24 と複数選択の 4 は、決めていなければ「いいえ」「選ばない」を黙って使う。型ごとの代表の答えは約 160 通り。32 の世帯を /calculate に送るテストは約 5 秒、households は 32 ファイルで 284KB。","factors（条件と水準）は制度の境目を狙った人の設計なので、自動にしない。32 の組み合わせは残す。","executor はサンドボックスでプロダクトのリポジトリのコマンドを流せないことがある。流せない確かめは `requires_human` としてよく、統合のあとに orchestrator が流す。npm ci は流さない。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-1EB8","PJR-GMXA"]'
+    - field: commit_type
+      from: ""
+      to: test
