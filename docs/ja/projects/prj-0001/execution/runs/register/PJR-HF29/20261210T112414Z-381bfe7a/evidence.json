@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-HF29",
+  "run_id": "pjr-hf29-20261210T112414Z-381bfe7a",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-10T11:25:11.487Z",
+    "completed_at": "2026-12-10T11:31:42.694Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:tools/test_report/test_report.py",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 6,
+    "summary": ".../pjr-hf29-contract-households-per-answer.md     | 35 ++++++++++++++++++++--\n .../20261210T112414Z-381bfe7a/pipeline-state.json  | 10 +++----\n 2 files changed, 38 insertions(+), 7 deletions(-)\n[openfisca-japan]\ndashboard/contract/conditions.ts    |   5 +-\n dashboard/contract/contract.test.ts | 120 ++++++++++++++++++++++++++++++++++++\n docs/dev_note.md                    |  12 +++-\n docs/test_note.md                   |   4 +-\n tools/test_report/test_report.py    |   4 +-\n 5 files changed, 139 insertions(+), 6 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "CI=true npx vitest run --config vitest.contract.config.mts (openfisca-japan:dashboard, body of make check-contract-households)",
+      "status": "passed",
+      "summary": "184 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json (body of make test-contract)",
+      "status": "passed",
+      "summary": "378 passed, 101 xfailed in 4.73s"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_spec.py --no-showlocals",
+      "status": "passed",
+      "summary": "10 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf",
+      "status": "passed",
+      "summary": "5 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "72 passed (66 passed for tools/test_report after the final edits)"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "no errors; npx tsc --noEmit -p contract/tsconfig.json also clean"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "eslint clean"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check (openfisca-japan:dashboard)",
+      "status": "passed",
+      "summary": "all files formatted after prettier --write on contract/contract.test.ts"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md sha1 unchanged"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py",
+      "status": "passed",
+      "summary": "unclassified tests 0; answer variants 112/112 calculated, 89 spec mismatches (89 known), no unreached questions"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "flake8, ruff and make need approval in the executor sandbox; orchestrator runs it after integration"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "passed",
+      "summary": "formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "passed",
+      "summary": "no issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm test",
+      "status": "not_applicable",
+      "summary": "placeholder test script",
+      "reason": "package.json test script is the npm init placeholder, which counts as absent"
+    }
+  ],
+  "final_message": "Second run done. Fixed the FS003 lines in tools/test_report/test_report.py, added 32 row-level tests to contract.test.ts that compare factor levels with the questions actually asked (184 vitest pass; a temporary flow change made 4 rows fail and was reverted), and documented the triggers for reviewing factors/constraints in docs/dev_note.md with recounted docs/test_note.md. make check-style could not run in the sandbox and is requires_human.",
+  "completion_status": "complete",
+  "handoff": [
+    "After integration, run `make check-style` (flake8 and ruff) to confirm FS003 no longer fires on tools/test_report/test_report.py lines 505-506. flake8, ruff and make need approval in the executor sandbox.",
+    "After integration, run `make test-contract`, `make check-calculate-mocks` and `make check-contract-households` through make. Their underlying commands passed when run directly: 378 passed and 101 xfailed; 10 and 5 passed; 184 passed.",
+    "Git could not be invoked in the product repo. Confirm with `git diff` that dashboard/src/state/questionState.ts has no changes, because the temporary flow change was reverted with grep confirmation only. The product tmp/hf29_summary.py and tmp/hf29_fs003.py files are scratch files under the gitignored /tmp."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HF29/20261210T112414Z-381bfe7a/executor.log",
+      "bytes": 6893,
+      "truncated": false
+    },
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HF29/20261210T112414Z-381bfe7a/reporter-attempt-1.stderr.log",
+      "bytes": 180,
+      "truncated": false
+    }
+  ]
+}

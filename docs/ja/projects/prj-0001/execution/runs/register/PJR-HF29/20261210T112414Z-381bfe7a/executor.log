@@ -1,0 +1,31 @@
+2 回目の作業（完了条件 14〜17）は済みましたが、`make check-style`（flake8・ruff）だけは流せていません。サンドボックスで起動に承認が要ったためで、統合のあとに orchestrator が流す必要があります。
+
+**直したこと（製品のリポジトリ）**
+- **flake8 の失敗（条件 14）:** `tools/test_report/test_report.py` の 505・506 行の末尾に `# noqa: FS003` を付けました。このファイルのほかの行と同じやり方です。
+- **条件の表の水準と質問の流れを比べるテスト（条件 15）:** `dashboard/contract/contract.test.ts` に、表の行ごとに 1 件、計 32 件を足しました。`conditions.ts` には、聞かれた質問を返す `askedSteps` を足し、`FactorName` を export しました。
+  - 対象はモード・世帯の型・人数・年齢・災害の状況・病気・障害の 6 つです。収入の帯と居住地は、水準によらず同じ質問を聞くので外しました。
+  - 失敗の文面は「`c01: 年齢=聞かない では「年齢（あなた）」を聞かないはずだが、実際は聞かれた`」の形で、`constraints` と `answerFor` を見直すよう書いています。
+  - 使い捨ての変更で、状態機械をかんたん見積もりでもあなたの年齢を聞くようにすると、c01・c10・c12・c21 の 4 件が失敗しました。変更は元に戻し、残っていないことを grep で確かめました。
+- **見直すきっかけ（条件 16）:** `docs/dev_note.md` の「質問を足したとき」の節に、条件と水準を見直す 4 つのきっかけを表で書きました。質問を足すだけのときと、金額や計算式が変わったときは見直さなくてよいことも書きました。`docs/test_note.md` は Vitest の件数を 152 から 184 に直し、日付を 12 月 10 日にしました。
+
+**確かめた結果（`make` は起動できなかったので、中身のコマンドを直接流しました）**
+- 契約の Vitest: 184 件通過
+- 契約の pytest: 378 件通過、101 件は既知の食い違い（`xfail`）、4.73 秒
+- モックの確かめ: 10 件・5 件通過
+- レポートの道具のテスト: 72 件通過（編集のあと `tools/test_report` を流し直して 66 件）
+- `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`: 通過
+  - `contract.test.ts` は prettier で整えました。
+- `--write-test-note`: フロントエンドのテストの文書に差なし
+- `make test-report`: 未分類のテストは 0 件
+
+個票は作業内容の表に 2 回目の 3 行（すべて `done`）を足し、対応結果に 2 回目の節を足しました。`make check-style` の行は理由を書いて `open` のままです。
+
+**統合のあとに要る確かめ**
+- `make check-style`・`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` を `make` で流す。
+- `git diff` で `dashboard/src/state/questionState.ts` に差がないことを確かめる（git も起動できなかったため）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Second run done. Fixed the FS003 lines in tools/test_report/test_report.py, added 32 row-level tests to contract.test.ts that compare factor levels with the questions actually asked (184 vitest pass; a temporary flow change made 4 rows fail and was reverted), and documented the triggers for reviewing factors/constraints in docs/dev_note.md with recounted docs/test_note.md. make check-style could not run in the sandbox and is requires_human.","handoff":["After integration, run `make check-style` (flake8 and ruff) to confirm FS003 no longer fires on tools/test_report/test_report.py lines 505-506. flake8, ruff and make need approval in the executor sandbox.","After integration, run `make test-contract`, `make check-calculate-mocks` and `make check-contract-households` through make. Their underlying commands passed when run directly: 378 passed and 101 xfailed; 10 and 5 passed; 184 passed.","Git could not be invoked in the product repo. Confirm with `git diff` that dashboard/src/state/questionState.ts has no changes, because the temporary flow change was reverted with grep confirmation only. The product tmp/hf29_summary.py and tmp/hf29_fs003.py files are scratch files under the gitignored /tmp."],"validations":[{"command":"CI=true npx vitest run --config vitest.contract.config.mts (openfisca-japan:dashboard, body of make check-contract-households)","status":"passed","summary":"184 passed"},{"command":"python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json (body of make test-contract)","status":"passed","summary":"378 passed, 101 xfailed in 4.73s"},{"command":"python -m pytest tests/contract/test_calculate_mocks_spec.py --no-showlocals","status":"passed","summary":"10 passed"},{"command":"python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf","status":"passed","summary":"5 passed"},{"command":"python -m pytest tools/test_report tools/make_docs","status":"passed","summary":"72 passed (66 passed for tools/test_report after the final edits)"},{"command":"npx tsc --noEmit (openfisca-japan:dashboard)","status":"passed","summary":"no errors; npx tsc --noEmit -p contract/tsconfig.json also clean"},{"command":"npm run lint (openfisca-japan:dashboard)","status":"passed","summary":"eslint clean"},{"command":"npm run pretty:check (openfisca-japan:dashboard)","status":"passed","summary":"all files formatted after prettier --write on contract/contract.test.ts"},{"command":"python tools/test_report/report.py --write-test-note","status":"passed","summary":"docs/frontend_test_note.md sha1 unchanged"},{"command":"python tools/test_report/report.py","status":"passed","summary":"unclassified tests 0; answer variants 112/112 calculated, 89 spec mismatches (89 known), no unreached questions"},{"command":"make check-style","status":"requires_human","summary":"flake8, ruff and make need approval in the executor sandbox; orchestrator runs it after integration"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md","status":"passed","summary":"formatted"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md","status":"passed","summary":"no issues"},{"command":"npm test","status":"not_applicable","summary":"placeholder test script","reason":"package.json test script is the npm init placeholder, which counts as absent"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in can end at any time from now until 2026-12-12. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
