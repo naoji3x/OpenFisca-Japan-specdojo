@@ -109,3 +109,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_93c5741d4b5045118d02f4aabd26d800
+- v: 1
+  id: reg_acbd9d5b473643299d087be80f4e88ac
+  ts: "2026-12-10T13:25:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 3 回目の実行の完了条件を足す（conditions.ts を役割ごとに分け、冒頭に流れのコメントを置く）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_9d8d1977e73a49acb453debaf8521373
