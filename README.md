@@ -78,7 +78,7 @@ openfisca-japan-workspace/
 | 6. テストのレポートを自動で作れるようにしたとき（PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD・ZBG0 の close の後） | PJR-67TM・DT1Q・F70A・BPCC・DX50・SSBD・12HT・SYK3・7WPD・ZBG0 | `3caf23f`     | `feature/frontend-test-report`           |
 | 6.5. 質問の流れと通しを固めたとき（9 件の close の後）                                                                          | PJR-93NG・C80M・XE4E・4K59・R2PW・TW7J・A06W・BHT7・8SES       | `99b889b`     | `feature/frontend-flow-tests`            |
 | 6.5 の直し. 区切り 6.5 で見つかった不具合 2 件を直したとき（PJR-KZF3 の close の後）                                            | PJR-J6W1・W014・KZF3                                           | `19eb942`     | `feature/frontend-result-restart-fix`    |
-| 6.6. バックエンドとの結合を確かめたとき（4 件の close の後）                                                                    | PJR-XBTJ・GJS0・8XWT・GMXA                                     | `64322c0`     | `feature/frontend-backend-contract`      |
+| 6.6. バックエンドとの結合を確かめたとき（5 件の close の後）                                                                    | PJR-XBTJ・GJS0・8XWT・GMXA・HF29                               | `05b179f`     | `feature/frontend-backend-contract`      |
 
 区切り 1 は PR #507 で merge 済み（2026-11-10、merge commit）。`d3475d0` は、その PR のレビューの間に積んだ直しである（`vite.config.ts` が Vitest を型だけ読み込み、Node.js 18 でも build できるようにした）。区切り 2 で設定を `vite.config.mts`（Vite 8、Node.js 20.19 以上が必要）に作り直すため、`feature/frontend-test-upgrade` には取り込まない。区切り 2 のブランチに `develop` を merge するときは、`vite.config.ts` の衝突を区切り 2 の側で解く。
 
@@ -98,7 +98,7 @@ openfisca-japan-workspace/
 
 区切り 6.5 の直しは、区切り 6.5 で `it.fails` で残した不具合 2 件（結果の画面からブラウザーで戻ると答え直せない、結果のあとに同じモードを選ぶと前の結果が出る）の原因を調べ（PJR-J6W1・W014）、1 つの変更で直した（PJR-KZF3、`19eb942`）。区切り 6.6 とは別の PR にするため、上流の `develop`（#517 の merge `c08192c`）から作った。PR は #518（2026-12-05 に提出・merge、merge の commit `5966fdc`）。
 
-区切り 6.6 は、契約テストと CI（PJR-XBTJ、`a2308ee`・`77bcb8e`）、モックの道具（PJR-GJS0、`f6e616b`）、モックの作り直し（PJR-8XWT、`2fc6f31`）と見た目の期待値の撮り直し（`b6c8d00`）を積み、#518 の merge を取り込んだ（`92c69f0`）あと、世帯の JSON と応答の仕様の照合と文書の表（PJR-GMXA、`64322c0`。3 回の実行を naoji が 1 つにまとめた）を積んだ。PR は #519（2026-12-05 に提出）。
+区切り 6.6 は、契約テストと CI（PJR-XBTJ、`a2308ee`・`77bcb8e`）、モックの道具（PJR-GJS0、`f6e616b`）、モックの作り直し（PJR-8XWT、`2fc6f31`）と見た目の期待値の撮り直し（`b6c8d00`）を積み、#518 の merge を取り込んだ（`92c69f0`）あと、世帯の JSON と応答の仕様の照合と文書の表（PJR-GMXA、`64322c0`。3 回の実行を naoji が 1 つにまとめた）を積んだ。PR は #519（2026-12-05 に提出）。#519 のレビューを受けて、状態機械を通して答えを 1 つずつ差し替えた世帯の JSON の自動生成と、条件の表と質問の流れの照合を足し（PJR-HF29、`654eb1f`）、`conditions.ts` を役割ごとのファイルに分けた（同じく `05b179f`）。
 
 1. 区切りの項目を close したら、区切りの最後の commit を指す **PR 用のブランチ**を作り、push する。`feature/frontend-test-upgrade` からは PR を出さない（理由は下記）。
 

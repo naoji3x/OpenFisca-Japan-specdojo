@@ -293,7 +293,7 @@ merge（PR #517、2026-12-02 日本時間、Syuparn）: 上流の `develop` に�
 
 merge（PR #518、2026-12-05 日本時間、Syuparn）: レビューのコメントはなく、上流の `develop` に merge の commit `5966fdc` で入った。区切り 6.6 のブランチ `feature/frontend-backend-contract` は、`docs/frontend_test_note.md` と `appFlow.browser.test.tsx` を同じく変えているため、この merge を取り込んでから PR を出す。
 
-### 区切り 6.6: バックエンドとの結合（#519、2026-12-05 に提出、`feature/frontend-backend-contract` の `64322c0`）
+### 区切り 6.6: バックエンドとの結合（#519、2026-12-05 に提出、`feature/frontend-backend-contract` の `05b179f`）
 
 変わること:
 
@@ -301,10 +301,13 @@ merge（PR #518、2026-12-05 日本時間、Syuparn）: レビューのコメン
 - 計算の API のモックを仕様に照らす検査と、本物から作り直す道具を足した（[[prj-0001:pjr-gjs0-frontend-mock-regen-spec-real-smoke\|PJR-GJS0]]、`f6e616b`）。
 - モック 4 組のうち、本物と違っていた 3 組を本物から作り直し、テストの金額を合わせた（[[prj-0001:pjr-8xwt-frontend-calculate-mocks-from-real\|PJR-8XWT]]、`2fc6f31`）。結果の画面の見た目の期待値は、orchestrator が撮り直した（`b6c8d00`）。
 - 世帯の JSON と応答を `/spec` の仕様に照らし、テストの文書に、契約を両側から確かめる段ごとの分担の表と、状態を持たない前提、デプロイの版のずれを確かめないことを書いた（[[prj-0001:pjr-gmxa-contract-households-openapi-spec\|PJR-GMXA]]、`64322c0`）。3 回の実行の commit を、push の前に naoji が 1 つにまとめた。版のずれを確かめる todo は起票しない（naoji の判断、2026-12-05）。
+- 上流の #519 のレビュー（Syuparn、2026-12-08）で、質問を足したときに契約テストの条件の表の直し漏れが起きると指摘された。条件の表の 32 の組み合わせとは別に、状態機械を通して質問の答えを 1 つずつ差し替えた世帯の JSON 112 件を自動で作り、`/calculate` と仕様の照合に送るようにした。あわせて、条件の表の各行の水準が実際の質問の流れと合うかを確かめるテストを足し、`conditions.ts` を役割ごとのファイルに分けて冒頭に流れのコメントを置いた（[[prj-0001:pjr-hf29-contract-households-per-answer\|PJR-HF29]]、`654eb1f`・`05b179f`）。factors を xstate の定義から作る案は、条件と水準が制度の境目を狙った人の設計であるため採らず、答えは実装から作り正しさはバックエンドの側で判定する整理にした（naoji の判断、2026-12-08）。3 回の実行のうち、1・2 回目の commit は push の前に naoji が 1 つにまとめ、3 回目はファイル分けの `refactor` の commit としてメッセージを書き直した。
 
 上流の #518 の merge を取り込むため、`develop`（`5966fdc`）を merge した（`92c69f0`、衝突なし）。取り込んだあとに、dashboard の検査・test:ui（3 回）・E2E（モックと本物のバックエンド）・見た目の比較・契約テスト・レポートを流し直した。見つかって直していないこと: 貸付制度の `住宅入居費` に「家を借りたいですか？」の真偽値を送っていること（[[prj-0001:pjr-0wsw-frontend-housing-entry-cost-mismatch\|PJR-0WSW]]。名前の照合で 1 件、仕様の照合で 11 件の既知の食い違い）。
 
 PR は #519（2026-12-05 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-backend-contract.md`（git の管理外）の下書きを使った。CI の 4 件（`test` 2 件・`visual`・`build`）は通り、バックエンドの契約テストとフロントエンドの契約の入力の確かめも CI で流れた。
+
+レビューへの対応（PJR-HF29）を 2026-12-10 に push した。CI の 4 件は `05b179f` でも通った。Syuparn への返信の文案は、プロダクトのリポジトリの `tmp/reply-519-syuparn.md`（git の管理外）に置き、レビューのスレッドへの reply で送ることを勧めた。
 
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
