@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-HF29",
+  "run_id": "pjr-hf29-20261210T132547Z-fffdf67e",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-10T13:26:43.167Z",
+    "completed_at": "2026-12-10T13:32:45.915Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/householdFlow.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/representatives.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/variableNames.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/conditions.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/contract.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/dev_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:docs/test_note.md",
+      "status": "M"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/householdFlow.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/representatives.ts",
+      "status": "??"
+    },
+    {
+      "path": "openfisca-japan:dashboard/contract/variableNames.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-hf29-contract-households-per-answer.md     | 35 ++++++++++++++++++++++\n .../20261210T132547Z-fffdf67e/pipeline-state.json  | 10 +++----\n 2 files changed, 40 insertions(+), 5 deletions(-)\n[openfisca-japan]\ndashboard/contract/conditions.ts    | 417 +-----------------------------------\n dashboard/contract/contract.test.ts |  15 +-\n docs/dev_note.md                    |   6 +-\n docs/test_note.md                   |   6 +-\n 4 files changed, 20 insertions(+), 424 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "CI=true npx vitest run --config vitest.contract.config.mts",
+      "status": "passed",
+      "summary": "184 passed; regenerated outputs match the files on disk"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.contract.config.mts --update",
+      "status": "passed",
+      "summary": "184 passed (equivalent of make contract-households)"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract --maxfail=0 --no-showlocals --contract-results tmp/test-report/contract.results.json",
+      "status": "passed",
+      "summary": "378 passed, 101 xfailed in 8.23s"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_spec.py --no-showlocals",
+      "status": "passed",
+      "summary": "10 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tests/contract/test_calculate_mocks_real.py --no-showlocals -rxf",
+      "status": "passed",
+      "summary": "5 passed"
+    },
+    {
+      "source": "executor",
+      "command": "python -m pytest tools/test_report tools/make_docs",
+      "status": "passed",
+      "summary": "72 passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit",
+      "status": "passed",
+      "summary": "dashboard type check passes"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc --noEmit -p contract/tsconfig.json",
+      "status": "passed",
+      "summary": "split contract files type-check"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint",
+      "status": "passed",
+      "summary": "eslint src passes (contract/ is outside lint scope)"
+    },
+    {
+      "source": "executor",
+      "command": "npm run pretty:check",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py --write-test-note",
+      "status": "passed",
+      "summary": "docs/frontend_test_note.md sha1 unchanged"
+    },
+    {
+      "source": "executor",
+      "command": "python tools/test_report/report.py",
+      "status": "passed",
+      "summary": "unclassified tests 0; answer variants 112/112 calculated, spec mismatches 89 (known 89), unreached 0"
+    },
+    {
+      "source": "executor",
+      "command": "make check-style",
+      "status": "requires_human",
+      "summary": "flake8 needs approval in the sandbox; the orchestrator runs it after integration"
+    },
+    {
+      "source": "executor",
+      "command": "git status (product repository)",
+      "status": "requires_human",
+      "summary": "git could not be run in the sandbox; check after integration that generated outputs are unchanged"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "passed",
+      "summary": "ticket formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-hf29-contract-households-per-answer.md",
+      "status": "passed",
+      "summary": "no issues"
+    }
+  ],
+  "final_message": "3 回目（完了条件 18〜20）: `dashboard/contract/conditions.ts` を `conditions.ts`（条件の表）・`householdFlow.ts`（世帯の JSON の作り方の入口。全体の流れを冒頭に書いた）・`representatives.ts`（代表の答え・`broadest`・`residences`）・`variableNames.ts`（変数の名前の収集）に分け、各ファイルの冒頭に役割とつながりを書いた。動きは変えていない。`contract.test.ts` の import と失敗の文面、`docs/dev_note.md`・`docs/test_note.md` の参照を合わせた。contract の vitest は 184 passed で生成物と一致、バックエンドの契約テストも通る。個票の作業内容と対応結果を更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "統合のあと、製品のリポジトリで `git status` を流し、生成物（`cases.json`・`households/`・`answers/`・`answers.json`・`variable_names.json`）に変更がないことを確かめる（`requires_human`、サンドボックスで git を起動できなかった）。変更は `dashboard/contract/` の `conditions.ts`・`contract.test.ts`・新規の `householdFlow.ts`・`representatives.ts`・`variableNames.ts` と、`docs/dev_note.md`・`docs/test_note.md` だけのはずである。",
+    "`make check-style`（flake8・ruff）は承認待ちで起動できず `requires_human`。3 回目は Python のファイルを変えていないが、2 回目の FS003 の修正（`tools/test_report/test_report.py`）の確かめを含めて、統合のあとに orchestrator が流す。",
+    "naoji の判断が要る: `dashboard/contract/` は分ける前から `npm run lint`（`eslint src`、`eslint.config.mjs` の `files` も `src/**`）の対象外で、CI の型の検査も `contract/tsconfig.json` を流していない。CI でも効かせるには `eslint.config.mjs`・`package.json` の `lint`・`test_frontend.yml` を変える必要があり、CI の設定を変えない条件（完了条件 12）に当たるため変えていない。",
+    "`make test-contract` の時間は 3 回目に 8.23 秒（2 回目は 4.73 秒）。生成物と件数は同じなので、マシンの負荷の差とみている。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HF29/20261210T132547Z-fffdf67e/executor.log",
+      "bytes": 8349,
+      "truncated": false
+    },
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HF29/20261210T132547Z-fffdf67e/reporter-attempt-1.stderr.log",
+      "bytes": 180,
+      "truncated": false
+    }
+  ]
+}

@@ -78,6 +78,8 @@ specdojo:
 | 7   | 2 回目: `test_report.py` の FS003（505・506 行）を `# noqa: FS003` で抑える                                        | DEV  | done | flake8 は 2 回目も起動できず、確かめは No 6 に含める                                                                    |
 | 8   | 2 回目: `contract.test.ts` に、条件の表の各行の水準と実際に聞かれた質問を比べるテストを足す                        | DEV  | done | 32 件を足し 184 件が通る。使い捨ての流れの変更で 4 行が失敗することを確かめて戻した                                     |
 | 9   | 2 回目: `docs/dev_note.md` に条件と水準を見直すきっかけを書き、`docs/test_note.md` の件数を数え直す                | DEV  | done | Vitest 152 → 184                                                                                                        |
+| 10  | 3 回目: `conditions.ts` を役割ごとの 4 ファイルに分け、各ファイルの冒頭に役割とつながりのコメントを置く            | DEV  | done | 184 件が通り、`CI=true` の比較で生成物に差なし                                                                          |
+| 11  | 3 回目: `contract.test.ts` の import と失敗の文面、`docs/dev_note.md`・`docs/test_note.md` のファイル名を合わせる  | DEV  | done | -                                                                                                                       |
 
 ## 5. 対応結果
 
@@ -148,8 +150,41 @@ specdojo:
 | `python tools/test_report/report.py`                                                                    | 未分類のテスト 0 件。答えの差し替え 112 のうち 112 が計算でき、仕様に合わないもの 89（うち既知 89）、着かない質問なし                                |
 | `make check-style`（flake8・ruff）                                                                      | `requires_human`: サンドボックスで `flake8`・`ruff`・`make` の起動が承認待ちで流せなかった                                                           |
 
+### 3 回目の実行（2026-12-10、完了条件 18〜20）
+
+`dashboard/contract/conditions.ts` を次の 4 つに分けた。関数の中身は移しただけで変えていない。
+
+| ファイル             | 置いたもの                                                                                                                                         | 境目の理由                                                                                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `conditions.ts`      | `factors`・`constraints`・`pairwiseCases`・`requiredPairs`・`coveredPairs`・`lowerBound` と型（`FactorName`・`Conditions`・`ContractCase`）        | 人が制度の境目を狙って決める条件の表だけにする。名前は中身（条件と水準）に合い、`docs/test_note.md` の「選び方は `conditions.ts` にある」がそのまま正しい             |
+| `householdFlow.ts`   | `answerFor`・`runFlow`・`answeredContext`・`askedSteps`・`householdFor`・`answerVariants`・`currentDate`、行の水準を値に読み替える表（年齢・年収） | 状態機械を通して世帯の JSON を作る入口。冒頭に完了条件 19 の全体の流れを書いた。`households.ts` は `households/` と紛らわしいため避けた                               |
+| `representatives.ts` | `representatives`・`broadest`・`residences`                                                                                                        | 先頭が既定の答えになることと、名前の収集の起点が `broadest` であることを同じファイルで読めるようにした。`residences` は住所の代表と居住地の水準の両方に使うため置いた |
+| `variableNames.ts`   | `variableNames` とその周り（`contextWith` など）                                                                                                   | 状態機械を通さず文脈に値を直接入れる理由（起こりえない世帯でもよく、名前を漏れなく集めるため）を冒頭に書いた                                                          |
+
+- 依存の向きは `householdFlow.ts`・`variableNames.ts` → `representatives.ts`、`householdFlow.ts` → `conditions.ts`（型だけ）、`variableNames.ts` → `householdFlow.ts`（`currentDate` だけ）で、循環しない。
+- `contract.test.ts` の import を 3 つのファイルに分け、冒頭に全体の流れは `householdFlow.ts` にあると書いた。条件の水準のテストの失敗の文面は「`conditions.ts の constraints（起こりえない組み合わせ）と householdFlow.ts の answerFor（水準からの回答）を見直す`」にした。
+- `docs/dev_note.md` の「質問を足したとき」で `answerFor` を指す 2 か所を `householdFlow.ts`、代表の答えを `representatives.ts` に合わせ、`factors` は `dashboard/contract/conditions.ts` のままにした。`docs/test_note.md` の世帯の JSON・答えの差し替え・変数の名前の一覧の説明に、作り方のファイル（`householdFlow.ts`・`representatives.ts`・`variableNames.ts`）を足した。件数は変わらない。
+- 設定の確かめ: `dashboard/contract/tsconfig.json` は `include: ["."]` のため、分けたファイルはどれも `npx tsc --noEmit -p contract/tsconfig.json` の対象に入る（通る）。prettier（`npm run pretty:check`、対象は `.`）も対象に入る。lint は `npm run lint` が `eslint src` で、`eslint.config.mjs` の `files` も `src/**` のため、分ける前の `conditions.ts` と同じく `contract/` は lint の対象外である。完了条件 12（CI の設定は変えない）と「動きは変えない」に従い、設定は変えずに残っていることに書いた。
+
+3 回目の確かめ（完了条件 20）:
+
+| 確かめ                                                                                                                  | 結果                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-contract-households` の中身（`CI=true npx vitest run --config vitest.contract.config.mts`）                 | 184 passed（分けたあとのコードで作り直した結果が、ディスクの `cases.json`・`households/`・`answers/`・`answers.json`・`variable_names.json` と同じ） |
+| `make contract-households` の中身（`npx vitest run --config vitest.contract.config.mts --update`）                      | 184 passed。上の `CI=true` の比較が通ったあとに流したため、生成物の中身は変わらない                                                                  |
+| `make test-contract` の中身                                                                                             | 378 passed・101 xfailed、8.23 秒（生成物は変わらないため件数は 2 回目と同じ。時間は 2 回目の 4.73 秒より長いが、マシンの負荷の差とみている）         |
+| `make check-calculate-mocks` の中身（spec と real の pytest）                                                           | 10 passed・5 passed                                                                                                                                  |
+| `python -m pytest tools/test_report tools/make_docs`                                                                    | 72 passed                                                                                                                                            |
+| `dashboard` の `npx tsc --noEmit`・`npx tsc --noEmit -p contract/tsconfig.json`・`npm run lint`・`npm run pretty:check` | 通る                                                                                                                                                 |
+| `python tools/test_report/report.py --write-test-note`                                                                  | `docs/frontend_test_note.md` の差なし（前後の sha1 が同じ）                                                                                          |
+| `python tools/test_report/report.py`                                                                                    | 未分類のテスト 0 件。答えの差し替え 112 のうち 112 が計算でき、仕様に合わないもの 89（うち既知 89）、着かない質問 0                                  |
+| `make check-style`（flake8・ruff）                                                                                      | `requires_human`: サンドボックスで `flake8` の起動が承認待ちで流せなかった。3 回目は Python のファイルを変えていない                                 |
+| 製品のリポジトリの `git status`                                                                                         | `requires_human`: サンドボックスで git を起動できなかった                                                                                            |
+
 ### 残っていること
 
+- 3 回目の確かめ: 統合のあと、製品のリポジトリの `git status` で、生成物（`cases.json`・`households/`・`answers/`・`answers.json`・`variable_names.json`）に変更がなく、変更が `dashboard/contract/` の 5 つの `.ts`（うち新規 3）と `docs/dev_note.md`・`docs/test_note.md` だけであることを確かめる（`requires_human`）。
+- `contract/` は `npm run lint` と CI の型の検査（`npx tsc --noEmit` は `src` だけ）の対象外である。lint と型の検査を CI で効かせるなら、`eslint.config.mjs` と `package.json` の `lint` に `contract` を足し、`test_frontend.yml` に `npx tsc --noEmit -p contract/tsconfig.json` を足す必要がある。CI の設定を変えるため、naoji の判断を待つ。
 - `make check-style`・`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` を、統合のあとに `make` で流す（`requires_human`）。`make check-style` では、2 回目に直した `tools/test_report/test_report.py` の FS003 が出ないことを確かめる。
 - 製品のリポジトリの git の状態（変更したファイルの一覧）は、サンドボックスで git を起動できず確かめていない。製品の `tmp/hf29_summary.py`・`tmp/hf29_fs003.py` は調べのための一時ファイルで、`.gitignore` の `/tmp` に入る。統合のあと、`dashboard/src/state/questionState.ts` に差がないこと（使い捨ての変更を戻したこと）を `git diff` で確かめる。
 
