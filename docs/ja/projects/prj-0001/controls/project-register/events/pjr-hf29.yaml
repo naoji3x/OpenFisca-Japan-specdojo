@@ -148,3 +148,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_141a2ab91d8c4d21974638d89228bea9
+- v: 1
+  id: reg_d189e835e5b548d1bb4ced54005c47e0
+  ts: "2026-12-10T13:48:04Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: orchestrator が統合のあとに完了条件 1〜20 を確かめ、#519 の CI（05b179f）が 4 件とも通ったことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-10"
+    - field: conclusion
+      from: "-"
+      to: 3 回の実行で、状態機械を通して質問の答えを 1 つずつ差し替えた世帯の JSON 112 件の自動生成と /calculate・仕様の照合、条件の表の水準と質問の流れの照合、役割ごとのファイル分けと流れのコメント、開発ドキュメントとテストの文書を、#519 のブランチ（feature/frontend-backend-contract の 654eb1f・05b179f）に入れた
+  previous_event_id: reg_aa500f9f62654c4bb82b770d61798133

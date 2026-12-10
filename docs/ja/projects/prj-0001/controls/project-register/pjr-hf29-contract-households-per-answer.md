@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hf29-contract-households-per-answer
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T13:47:10Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-10T13:48:04Z"
+  conclusion: 3 回の実行で、状態機械を通して質問の答えを 1 つずつ差し替えた世帯の JSON 112 件の自動生成と /calculate・仕様の照合、条件の表の水準と質問の流れの照合、役割ごとのファイル分けと流れのコメント、開発ドキュメントとテストの文書を、#519 のブランチ（feature/frontend-backend-contract の 654eb1f・05b179f）に入れた
   derived_from:
     - PJR-1EB8
     - PJR-GMXA
