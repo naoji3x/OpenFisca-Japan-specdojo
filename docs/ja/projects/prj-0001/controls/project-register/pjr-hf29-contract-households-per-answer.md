@@ -68,6 +68,9 @@ specdojo:
 | 4   | `make test-report` の「契約」の節・`contract_answers.csv`・道具のテスト・README を合わせる                         | DEV  | done | 未分類 0 件、`--write-test-note` で差なし                                                                               |
 | 5   | `docs/test_note.md` の契約テストの節と、`docs/dev_note.md` の「質問を足したとき」の節を書く                        | DEV  | done | -                                                                                                                       |
 | 6   | `make check-style`（flake8・ruff）と `make` 経由の実行                                                             | DEV  | open | executor のサンドボックスでは `make`・`flake8`・`ruff` の起動が承認待ちで流せなかった。統合のあとに orchestrator が流す |
+| 7   | 2 回目: `test_report.py` の FS003（505・506 行）を `# noqa: FS003` で抑える                                        | DEV  | done | flake8 は 2 回目も起動できず、確かめは No 6 に含める                                                                    |
+| 8   | 2 回目: `contract.test.ts` に、条件の表の各行の水準と実際に聞かれた質問を比べるテストを足す                        | DEV  | done | 32 件を足し 184 件が通る。使い捨ての流れの変更で 4 行が失敗することを確かめて戻した                                     |
+| 9   | 2 回目: `docs/dev_note.md` に条件と水準を見直すきっかけを書き、`docs/test_note.md` の件数を数え直す                | DEV  | done | Vitest 152 → 184                                                                                                        |
 
 ## 5. 対応結果
 
@@ -110,10 +113,38 @@ specdojo:
 | `make check-style`（flake8・ruff）                                                                                | `requires_human`: サンドボックスで `make`・`flake8`・`ruff` を起動できなかった                                |
 | `make` の target そのものの起動                                                                                   | `requires_human`: 上の各 target は中身のコマンドを直接流した                                                  |
 
+### 2 回目の実行（2026-12-10、完了条件 14〜17）
+
+- 完了条件 14: `tools/test_report/test_report.py` の `contract_answers.csv` の期待値の 2 行（505・506 行）の末尾に、このファイルのほかの行と同じく `# noqa: FS003` を付けた。orchestrator の flake8 で見つかったのはこの 2 行だけである。flake8 は 2 回目もサンドボックスで起動できなかった（`requires_human`）。
+- 完了条件 15: `conditions.ts` に、条件の表の回答で結果まで進めたときに聞かれた質問を返す `askedSteps` を足し、`FactorName` を export した。`contract.test.ts` に、行ごとのテスト「`<ID>` の条件の水準は、実際に聞かれた質問と合う」（32 件）を足した。条件と、確かめに使う質問は次のとおりで、どれもその水準でだけ聞かれる（または人数が決まる）質問を状態機械から選んだ。
+  - モード: あなたの `預貯金`（くわしく見積もりでだけ聞く）と `被災前の年収`（地震被災者支援制度見積もりでだけ聞く）。どちらも聞かれなければかんたん見積もり。
+  - 世帯の型: 配偶者に何か聞いたか（夫婦・夫婦と子どもでだけ聞く）。
+  - 人数: 聞いた子どもの人数（ひとり親・夫婦と子どもでは 1 か 2、ほかは 0）と、聞いた親の人数（親と同居では 1 か 2、ほかは 0）。かんたん見積もりと親と同居の組み合わせのように、親の質問を聞かない流れもこれで分かる。
+  - 年齢: あなたの `年齢` を聞いたか（「聞かない」でだけ聞かない）。
+  - 災害の状況: あなたの `住宅が被害を受けていますか？`（「聞かない」以外で聞く）と `住宅被害の状況（…）`（全壊・中規模半壊でだけ聞く）。
+  - 病気・障害: あなたの `入院中ですか？`（病気で入院でだけ聞く）と `身体障害者手帳を持っていますか？`（身体障害者手帳1級でだけ聞く）。
+  - 収入の帯と居住地は、水準によらず同じ質問（`年収`・`被災前の年収`、`寝泊まりしている地域`）を聞くため対象にしない。
+  - 失敗の文面は「`c01: 年齢=聞かない では「年齢（あなた）」を聞かないはずだが、実際は聞かれた`」の形で、`conditions.ts` の `constraints` と `answerFor` を見直すよう書く。
+  - 使い捨ての変更で確かめた: `dashboard/src/state/questionState.ts` の `寝泊まりしている地域` のかんたん見積もりの分岐（`年収` へ進む）の guard を一時的に `false && isSimpleMode(...)` にし、かんたん見積もりでもあなたの年齢を聞くようにしたところ、新しいテストは c01・c10・c12・c21（年齢=聞かない の行）の 4 件が上の文面で失敗した。そのあと元に戻し、`false && isSimpleMode` が残っていないことを grep で確かめた。c01〜c32・`cases.json` は作り直していない（`CI=true` で比べて通る）。
+- 完了条件 16: `docs/dev_note.md` の「質問を足したとき」の節に、`factors`・`constraints` を見直すきっかけの 4 つ（地域を限った制度、質問の流れの変化、見積もりのモードの追加、答えを 2 つ以上そろえないと着かない質問）を、見直すものと気づき方の表で書いた。質問を足すだけのときと、制度の金額や計算式が変わったときは見直さなくてよいことも書いた。`docs/test_note.md` の条件の表の説明に新しいテストを足し、Vitest の件数を 152 から 184 に数え直した（水準と質問の流れ 32・世帯の JSON 32・答えの差し替えの世帯の JSON 112・そのほか 8）。節の数の日付を 12 月 10 日にした。pytest の件数（479）は変わらない。
+
+2 回目の確かめ（完了条件 17）:
+
+| 確かめ                                                                                                  | 結果                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-contract-households` の中身（`CI=true npx vitest run --config vitest.contract.config.mts`） | 184 passed                                                                                                                                           |
+| `make test-contract` の中身                                                                             | 378 passed・101 xfailed、4.73 秒（`time` で 5.14 秒）                                                                                                |
+| `make check-calculate-mocks` の中身（spec と real の pytest）                                           | 10 passed・5 passed                                                                                                                                  |
+| `python -m pytest tools/test_report tools/make_docs`                                                    | 72 passed                                                                                                                                            |
+| `dashboard` の `npx tsc --noEmit`・`npm run lint`・`npm run pretty:check`                               | 通る（`npx tsc --noEmit -p contract/tsconfig.json` も通る。`pretty:check` は 1 回目に `contract.test.ts` の形で失敗し、`prettier --write` で直した） |
+| `python tools/test_report/report.py --write-test-note`                                                  | `docs/frontend_test_note.md` の差なし（前後の sha1 が同じ）                                                                                          |
+| `python tools/test_report/report.py`                                                                    | 未分類のテスト 0 件。答えの差し替え 112 のうち 112 が計算でき、仕様に合わないもの 89（うち既知 89）、着かない質問なし                                |
+| `make check-style`（flake8・ruff）                                                                      | `requires_human`: サンドボックスで `flake8`・`ruff`・`make` の起動が承認待ちで流せなかった                                                           |
+
 ### 残っていること
 
-- `make check-style`・`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` を、統合のあとに `make` で流す（`requires_human`）。
-- 製品のリポジトリの git の状態（変更したファイルの一覧）は、サンドボックスで git を起動できず確かめていない。製品の `tmp/hf29_summary.py` は調べのための一時ファイルで、`.gitignore` の `/tmp` に入る。
+- `make check-style`・`make test-contract`・`make check-calculate-mocks`・`make check-contract-households` を、統合のあとに `make` で流す（`requires_human`）。`make check-style` では、2 回目に直した `tools/test_report/test_report.py` の FS003 が出ないことを確かめる。
+- 製品のリポジトリの git の状態（変更したファイルの一覧）は、サンドボックスで git を起動できず確かめていない。製品の `tmp/hf29_summary.py`・`tmp/hf29_fs003.py` は調べのための一時ファイルで、`.gitignore` の `/tmp` に入る。統合のあと、`dashboard/src/state/questionState.ts` に差がないこと（使い捨ての変更を戻したこと）を `git diff` で確かめる。
 
 ## 6. 関連ドキュメント
 
