@@ -53,6 +53,10 @@ specdojo:
 11. 次が通る: `make check-style`、`make test-contract`、`make check-calculate-mocks`、`make check-contract-households`、`python -m pytest tools/test_report tools/make_docs`、`dashboard` の `npx tsc --noEmit` と `npm run lint` と `npm run pretty:check`。`python tools/test_report/report.py --write-test-note` で作り直してもフロントエンドのテストの文書に差が出ない。`make test-report` で未分類のテストが 0 件。`make test-contract` にかかった時間を、変える前と後で個票の対応結果に書く。流せなかったものは対応結果に `requires_human` と書く。
 12. アプリのコード（`dashboard/src/`）、モック、CI の設定は変えない。`住宅入居費` そのものは直さない。
 13. 上流に出すもの（コード・文書・commit のメッセージの本文）に登録簿の ID を書かない。確かめたコマンドと結果、決めたことと理由は、個票の対応結果に書く。
+14. 2 回目の実行（2026-12-10、orchestrator が統合のあとに確かめて見つけた点）: `make check-style` の flake8 が、1 回目で足したレポートの道具のテスト（`tools/test_report/test_report.py` の 505・506 行、`contract_answers.csv` の期待値の行）で `FS003 f-string missing prefix` を出して失敗する。文字列の中の `{"selection": 16}` のような波括弧が原因である。このファイルのほかの箇所と同じく行末の `# noqa: FS003` で抑えるか、文字列の組み立てを変えて、`flake8 --exclude=simulation/sample.py` を変更した Python のファイルに当てて通るようにする。上流の CI の `test_backend.yml` も同じ検査を流す。
+15. 2 回目の実行（2026-12-10、naoji の依頼）: 条件の表の各行で、条件の水準が実際の質問の流れと合っているかを確かめるテストを `dashboard/contract/contract.test.ts` に足す。たとえば「年齢: 聞かない」の行で年齢の質問が聞かれたら失敗、「年齢: 25歳」の行で聞かれなければ失敗とする。モード・世帯の型・人数・年齢・災害の状況・病気・障害のように、水準が質問を聞くかどうかや人数に表れる条件を対象にし、どの条件をどの質問で確かめるかは executor が決めて理由を個票の対応結果に書く。失敗の文面には、行の ID・条件・水準・実際に聞かれたかどうかと、`conditions.ts` の `constraints` と `answerFor` を見直すよう書く。質問の流れが変わって `constraints` が実際と合わなくなったときに失敗することを、使い捨ての変更（たとえば一時的に制約か流れを変える）で確かめ、結果を対応結果に書く。この変更をコミットに残さない。c01〜c32 の世帯の JSON と `cases.json` は変えない。
+16. 2 回目の実行（2026-12-10、naoji の依頼）: 開発ドキュメント（`docs/dev_note.md`）の「質問を足したとき」の節に、条件の表の条件と水準（`factors`・`constraints`）を見直すきっかけを書く。次の 4 つとする: 地域を限った制度が足されたとき（居住地の水準。答えを差し替えた世帯も同じ居住地を使うため自動にならない）、質問の流れが変わって起こりえない組み合わせが変わったとき（15 で足したテストが失敗して知らせる）、見積もりのモードが増えたとき、答えを 2 つ以上そろえないと着かない質問ができたとき（着かない質問として失敗して知らせる）。あわせて、質問を足すだけのときと、制度の金額や計算式が変わったときは見直さなくてよいことを書く。テストの文書（`docs/test_note.md`）の件数が変わる場合は数え直す。
+17. 2 回目の実行の確かめ: 11 の検査をすべて流し直す。`make check-style` は executor が流せなければ `requires_human` とし、統合のあとに orchestrator が流す。
 
 ## 4. 作業内容
 
