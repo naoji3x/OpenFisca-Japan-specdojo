@@ -293,7 +293,7 @@ merge（PR #517、2026-12-02 日本時間、Syuparn）: 上流の `develop` に�
 
 merge（PR #518、2026-12-05 日本時間、Syuparn）: レビューのコメントはなく、上流の `develop` に merge の commit `5966fdc` で入った。区切り 6.6 のブランチ `feature/frontend-backend-contract` は、`docs/frontend_test_note.md` と `appFlow.browser.test.tsx` を同じく変えているため、この merge を取り込んでから PR を出す。
 
-### 区切り 6.6: バックエンドとの結合（#519、2026-12-05 に提出、`feature/frontend-backend-contract` の `05b179f`）
+### 区切り 6.6: バックエンドとの結合（#519、2026-12-05 に提出、2026-12-12 に merge、`feature/frontend-backend-contract` の `05b179f`）
 
 変わること:
 
@@ -308,6 +308,8 @@ merge（PR #518、2026-12-05 日本時間、Syuparn）: レビューのコメン
 PR は #519（2026-12-05 に提出）。本文は、プロダクトのリポジトリの `tmp/pr-feature-frontend-backend-contract.md`（git の管理外）の下書きを使った。CI の 4 件（`test` 2 件・`visual`・`build`）は通り、バックエンドの契約テストとフロントエンドの契約の入力の確かめも CI で流れた。
 
 レビューへの対応（PJR-HF29）を 2026-12-10 に push した。CI の 4 件は `05b179f` でも通った。Syuparn への返信の文案は、プロダクトのリポジトリの `tmp/reply-519-syuparn.md`（git の管理外）に置き、レビューのスレッドへの reply で送ることを勧めた。
+
+merge（PR #519、2026-12-12 日本時間、Syuparn）: 上流の `develop` に、merge の commit `1952f3b` で入った。PR の先端は `05b179f` で、上流の `develop` の中身は `05b179f` と同じである。merge のときのコメントで、テストの追加が一通り終わったら、手で決めるもの（今は `factors`）を変換や自動生成の関数より目立つようにする（ディレクトリを分けるなど）とよいとの提案を受けた。テストの追加と依存の更新が一通り終わってから対応する（[[prj-0001:pjr-rp0r-contract-manual-inputs-layout\|PJR-RP0R]]、naoji の判断、2026-12-13）。
 
 ### 区切り 3 以降の計画（2026-11-15、specdojo-orchestrator）
 
