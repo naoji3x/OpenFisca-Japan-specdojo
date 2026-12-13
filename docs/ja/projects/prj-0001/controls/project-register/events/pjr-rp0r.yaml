@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_54598af2d52f497381f3daea37270cf2
+  ts: "2026-12-13T01:26:05Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 契約テストで人が決める条件の表を、自動で作るコードと分けて目立たせる
+    - field: description
+      from: ""
+      to: "上流の PR #519 のレビューで、テストの追加が終わった段階で、手で決めるもの（今は factors）を変換や自動生成の関数より目立つようにする（ディレクトリを分けるなど）とよいとの提案を受けた。これに対応する。"
+    - field: input
+      from: ""
+      to: '["上流の PR #519 の merge の後、レビューで次の提案を受けた: テストコードが充実してきたので、テスト追加が全部終わったタイミングで手動で指定が必要なもの（今回の場合は factors）が他の変換・自動生成関数よりも目立つようにしておくと良い（変換処理等はディレクトリを分ける等）。","実施の時期は、テストの追加と依存の更新が一通り終わってから（naoji の意向）。PJR-0WSW・PJR-G628 の修正より後に行う。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-13"
+    - field: due
+      from: ""
+      to: "2027-01-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HF29"]'
